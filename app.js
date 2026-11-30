@@ -76,7 +76,7 @@ const info = {
   newsletter: ['La newsletter Vivai Pontini', 'Novità, piante e ispirazioni.', 'Le iscrizioni apriranno prossimamente. Nel frattempo puoi scriverci per ricevere informazioni.']
 };
 const plants = {
-  dipladenia: {name:'Dipladenia (Mandevilla)',image:null,copy:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean tempus sem arcu, sit amet mattis ex tempor non.'},
+  dipladenia: {name:'Dipladenia (Mandevilla)',image:null,copy:'La Dipladenia (Mandevilla) rappresenta la sintesi ideale tra maestria colturale e innovazione tecnologica.'},
   monstera: {name:'Monstera',image:null,copy:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis massa purus, ornare et auctor eu, rutrum et turpis.'},
   phalaenopsis: {name:'Phalaenopsis',image:null,copy:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas scelerisque, ligula non imperdiet bibendum.'},
   pothos: {name:'Pothos',image:'pothos.webp',copy:'Foglie generose e sfumature di verde. Una delle piante protagoniste della nostra selezione.'},

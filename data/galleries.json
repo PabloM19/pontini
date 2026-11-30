@@ -1,23 +1,13 @@
 {
   "piante-verdi": [
     {
-      "name": "Beaucarnea",
-      "image": null,
+      "name": "Pothos",
+      "image": "pothos.webp",
       "reference_only": true
     },
     {
-      "name": "Ficus",
+      "name": "Monstera",
       "image": null,
-      "reference_only": true
-    },
-    {
-      "name": "Dracaena",
-      "image": null,
-      "reference_only": true
-    },
-    {
-      "name": "Sansevieria",
-      "image": "sansevieria-riferimento.png",
       "reference_only": true
     },
     {
@@ -26,22 +16,32 @@
       "reference_only": true
     },
     {
-      "name": "Strelitzia",
+      "name": "Anthurium",
+      "image": "anthurium.webp",
+      "reference_only": true
+    },
+    {
+      "name": "Sansevieria",
+      "image": "sansevieria-riferimento.png",
+      "reference_only": true
+    },
+    {
+      "name": "Zamioculcas",
       "image": null,
       "reference_only": true
     },
     {
-      "name": "Beaucarnea",
+      "name": "Dieffenbachia",
       "image": null,
       "reference_only": true
     },
     {
-      "name": "Ficus",
+      "name": "Philodendron",
       "image": null,
       "reference_only": true
     },
     {
-      "name": "Dracaena",
+      "name": "Cactus e piante grasse",
       "image": null,
       "reference_only": true
     }
