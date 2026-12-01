@@ -1,10 +1,10 @@
 {
-  "date": "2026-11-20T07:51:54.444Z",
+  "date": "2026-12-01T15:35:10.274Z",
   "pages": [
     {
       "file": "index.html",
       "source": "Home diseñada H + W 1",
-      "sectionsChecked": 8
+      "sectionsChecked": 9
     },
     {
       "file": "azienda.html",
@@ -79,7 +79,7 @@
     {
       "file": "vivai-produttori.html",
       "source": "W 12",
-      "sectionsChecked": 8
+      "sectionsChecked": 9
     },
     {
       "file": "garden-center.html",
@@ -94,7 +94,7 @@
     {
       "file": "capolavoro.html",
       "source": "W 15",
-      "sectionsChecked": 7
+      "sectionsChecked": 8
     }
   ],
   "layouts": [
@@ -124,6 +124,14 @@
     },
     {
       "file": "anthurium.html",
+      "width": 601,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "static",
+      "cardColumns": null
+    },
+    {
+      "file": "anthurium.html",
       "width": 768,
       "overflow": false,
       "broken": false,
@@ -132,7 +140,23 @@
     },
     {
       "file": "anthurium.html",
-      "width": 801,
+      "width": 820,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "static",
+      "cardColumns": null
+    },
+    {
+      "file": "anthurium.html",
+      "width": 960,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "static",
+      "cardColumns": null
+    },
+    {
+      "file": "anthurium.html",
+      "width": 961,
       "overflow": false,
       "broken": false,
       "sidebar": "sticky",
@@ -140,7 +164,15 @@
     },
     {
       "file": "anthurium.html",
-      "width": 1024,
+      "width": 1000,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "sticky",
+      "cardColumns": null
+    },
+    {
+      "file": "anthurium.html",
+      "width": 1001,
       "overflow": false,
       "broken": false,
       "sidebar": "sticky",
@@ -180,6 +212,14 @@
     },
     {
       "file": "azienda.html",
+      "width": 601,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "static",
+      "cardColumns": null
+    },
+    {
+      "file": "azienda.html",
       "width": 768,
       "overflow": false,
       "broken": false,
@@ -188,7 +228,23 @@
     },
     {
       "file": "azienda.html",
-      "width": 801,
+      "width": 820,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "static",
+      "cardColumns": null
+    },
+    {
+      "file": "azienda.html",
+      "width": 960,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "static",
+      "cardColumns": null
+    },
+    {
+      "file": "azienda.html",
+      "width": 961,
       "overflow": false,
       "broken": false,
       "sidebar": "sticky",
@@ -196,7 +252,15 @@
     },
     {
       "file": "azienda.html",
-      "width": 1024,
+      "width": 1000,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "sticky",
+      "cardColumns": null
+    },
+    {
+      "file": "azienda.html",
+      "width": 1001,
       "overflow": false,
       "broken": false,
       "sidebar": "sticky",
@@ -236,6 +300,14 @@
     },
     {
       "file": "capolavoro.html",
+      "width": 601,
+      "overflow": false,
+      "broken": false,
+      "sidebar": null,
+      "cardColumns": 3
+    },
+    {
+      "file": "capolavoro.html",
       "width": 768,
       "overflow": false,
       "broken": false,
@@ -244,7 +316,7 @@
     },
     {
       "file": "capolavoro.html",
-      "width": 801,
+      "width": 820,
       "overflow": false,
       "broken": false,
       "sidebar": null,
@@ -252,7 +324,31 @@
     },
     {
       "file": "capolavoro.html",
-      "width": 1024,
+      "width": 960,
+      "overflow": false,
+      "broken": false,
+      "sidebar": null,
+      "cardColumns": 3
+    },
+    {
+      "file": "capolavoro.html",
+      "width": 961,
+      "overflow": false,
+      "broken": false,
+      "sidebar": null,
+      "cardColumns": 3
+    },
+    {
+      "file": "capolavoro.html",
+      "width": 1000,
+      "overflow": false,
+      "broken": false,
+      "sidebar": null,
+      "cardColumns": 3
+    },
+    {
+      "file": "capolavoro.html",
+      "width": 1001,
       "overflow": false,
       "broken": false,
       "sidebar": null,
@@ -292,6 +388,14 @@
     },
     {
       "file": "contatti.html",
+      "width": 601,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "static",
+      "cardColumns": null
+    },
+    {
+      "file": "contatti.html",
       "width": 768,
       "overflow": false,
       "broken": false,
@@ -300,7 +404,23 @@
     },
     {
       "file": "contatti.html",
-      "width": 801,
+      "width": 820,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "static",
+      "cardColumns": null
+    },
+    {
+      "file": "contatti.html",
+      "width": 960,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "static",
+      "cardColumns": null
+    },
+    {
+      "file": "contatti.html",
+      "width": 961,
       "overflow": false,
       "broken": false,
       "sidebar": "sticky",
@@ -308,7 +428,15 @@
     },
     {
       "file": "contatti.html",
-      "width": 1024,
+      "width": 1000,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "sticky",
+      "cardColumns": null
+    },
+    {
+      "file": "contatti.html",
+      "width": 1001,
       "overflow": false,
       "broken": false,
       "sidebar": "sticky",
@@ -348,6 +476,14 @@
     },
     {
       "file": "dipladenia.html",
+      "width": 601,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "static",
+      "cardColumns": null
+    },
+    {
+      "file": "dipladenia.html",
       "width": 768,
       "overflow": false,
       "broken": false,
@@ -356,7 +492,23 @@
     },
     {
       "file": "dipladenia.html",
-      "width": 801,
+      "width": 820,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "static",
+      "cardColumns": null
+    },
+    {
+      "file": "dipladenia.html",
+      "width": 960,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "static",
+      "cardColumns": null
+    },
+    {
+      "file": "dipladenia.html",
+      "width": 961,
       "overflow": false,
       "broken": false,
       "sidebar": "sticky",
@@ -364,7 +516,15 @@
     },
     {
       "file": "dipladenia.html",
-      "width": 1024,
+      "width": 1000,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "sticky",
+      "cardColumns": null
+    },
+    {
+      "file": "dipladenia.html",
+      "width": 1001,
       "overflow": false,
       "broken": false,
       "sidebar": "sticky",
@@ -404,6 +564,14 @@
     },
     {
       "file": "eco-investimenti.html",
+      "width": 601,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "static",
+      "cardColumns": null
+    },
+    {
+      "file": "eco-investimenti.html",
       "width": 768,
       "overflow": false,
       "broken": false,
@@ -412,7 +580,23 @@
     },
     {
       "file": "eco-investimenti.html",
-      "width": 801,
+      "width": 820,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "static",
+      "cardColumns": null
+    },
+    {
+      "file": "eco-investimenti.html",
+      "width": 960,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "static",
+      "cardColumns": null
+    },
+    {
+      "file": "eco-investimenti.html",
+      "width": 961,
       "overflow": false,
       "broken": false,
       "sidebar": "sticky",
@@ -420,7 +604,15 @@
     },
     {
       "file": "eco-investimenti.html",
-      "width": 1024,
+      "width": 1000,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "sticky",
+      "cardColumns": null
+    },
+    {
+      "file": "eco-investimenti.html",
+      "width": 1001,
       "overflow": false,
       "broken": false,
       "sidebar": "sticky",
@@ -460,6 +652,14 @@
     },
     {
       "file": "garden-center.html",
+      "width": 601,
+      "overflow": false,
+      "broken": false,
+      "sidebar": null,
+      "cardColumns": 3
+    },
+    {
+      "file": "garden-center.html",
       "width": 768,
       "overflow": false,
       "broken": false,
@@ -468,7 +668,7 @@
     },
     {
       "file": "garden-center.html",
-      "width": 801,
+      "width": 820,
       "overflow": false,
       "broken": false,
       "sidebar": null,
@@ -476,7 +676,31 @@
     },
     {
       "file": "garden-center.html",
-      "width": 1024,
+      "width": 960,
+      "overflow": false,
+      "broken": false,
+      "sidebar": null,
+      "cardColumns": 3
+    },
+    {
+      "file": "garden-center.html",
+      "width": 961,
+      "overflow": false,
+      "broken": false,
+      "sidebar": null,
+      "cardColumns": 3
+    },
+    {
+      "file": "garden-center.html",
+      "width": 1000,
+      "overflow": false,
+      "broken": false,
+      "sidebar": null,
+      "cardColumns": 3
+    },
+    {
+      "file": "garden-center.html",
+      "width": 1001,
       "overflow": false,
       "broken": false,
       "sidebar": null,
@@ -516,6 +740,14 @@
     },
     {
       "file": "grossisti.html",
+      "width": 601,
+      "overflow": false,
+      "broken": false,
+      "sidebar": null,
+      "cardColumns": 3
+    },
+    {
+      "file": "grossisti.html",
       "width": 768,
       "overflow": false,
       "broken": false,
@@ -524,7 +756,7 @@
     },
     {
       "file": "grossisti.html",
-      "width": 801,
+      "width": 820,
       "overflow": false,
       "broken": false,
       "sidebar": null,
@@ -532,7 +764,31 @@
     },
     {
       "file": "grossisti.html",
-      "width": 1024,
+      "width": 960,
+      "overflow": false,
+      "broken": false,
+      "sidebar": null,
+      "cardColumns": 3
+    },
+    {
+      "file": "grossisti.html",
+      "width": 961,
+      "overflow": false,
+      "broken": false,
+      "sidebar": null,
+      "cardColumns": 3
+    },
+    {
+      "file": "grossisti.html",
+      "width": 1000,
+      "overflow": false,
+      "broken": false,
+      "sidebar": null,
+      "cardColumns": 3
+    },
+    {
+      "file": "grossisti.html",
+      "width": 1001,
       "overflow": false,
       "broken": false,
       "sidebar": null,
@@ -572,6 +828,14 @@
     },
     {
       "file": "index.html",
+      "width": 601,
+      "overflow": false,
+      "broken": false,
+      "sidebar": null,
+      "cardColumns": 3
+    },
+    {
+      "file": "index.html",
       "width": 768,
       "overflow": false,
       "broken": false,
@@ -580,7 +844,7 @@
     },
     {
       "file": "index.html",
-      "width": 801,
+      "width": 820,
       "overflow": false,
       "broken": false,
       "sidebar": null,
@@ -588,7 +852,31 @@
     },
     {
       "file": "index.html",
-      "width": 1024,
+      "width": 960,
+      "overflow": false,
+      "broken": false,
+      "sidebar": null,
+      "cardColumns": 3
+    },
+    {
+      "file": "index.html",
+      "width": 961,
+      "overflow": false,
+      "broken": false,
+      "sidebar": null,
+      "cardColumns": 3
+    },
+    {
+      "file": "index.html",
+      "width": 1000,
+      "overflow": false,
+      "broken": false,
+      "sidebar": null,
+      "cardColumns": 3
+    },
+    {
+      "file": "index.html",
+      "width": 1001,
       "overflow": false,
       "broken": false,
       "sidebar": null,
@@ -628,6 +916,14 @@
     },
     {
       "file": "monstera.html",
+      "width": 601,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "static",
+      "cardColumns": null
+    },
+    {
+      "file": "monstera.html",
       "width": 768,
       "overflow": false,
       "broken": false,
@@ -636,7 +932,23 @@
     },
     {
       "file": "monstera.html",
-      "width": 801,
+      "width": 820,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "static",
+      "cardColumns": null
+    },
+    {
+      "file": "monstera.html",
+      "width": 960,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "static",
+      "cardColumns": null
+    },
+    {
+      "file": "monstera.html",
+      "width": 961,
       "overflow": false,
       "broken": false,
       "sidebar": "sticky",
@@ -644,7 +956,15 @@
     },
     {
       "file": "monstera.html",
-      "width": 1024,
+      "width": 1000,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "sticky",
+      "cardColumns": null
+    },
+    {
+      "file": "monstera.html",
+      "width": 1001,
       "overflow": false,
       "broken": false,
       "sidebar": "sticky",
@@ -684,6 +1004,14 @@
     },
     {
       "file": "ortensia.html",
+      "width": 601,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "static",
+      "cardColumns": null
+    },
+    {
+      "file": "ortensia.html",
       "width": 768,
       "overflow": false,
       "broken": false,
@@ -692,7 +1020,23 @@
     },
     {
       "file": "ortensia.html",
-      "width": 801,
+      "width": 820,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "static",
+      "cardColumns": null
+    },
+    {
+      "file": "ortensia.html",
+      "width": 960,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "static",
+      "cardColumns": null
+    },
+    {
+      "file": "ortensia.html",
+      "width": 961,
       "overflow": false,
       "broken": false,
       "sidebar": "sticky",
@@ -700,7 +1044,15 @@
     },
     {
       "file": "ortensia.html",
-      "width": 1024,
+      "width": 1000,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "sticky",
+      "cardColumns": null
+    },
+    {
+      "file": "ortensia.html",
+      "width": 1001,
       "overflow": false,
       "broken": false,
       "sidebar": "sticky",
@@ -740,6 +1092,14 @@
     },
     {
       "file": "phalaenopsis.html",
+      "width": 601,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "static",
+      "cardColumns": null
+    },
+    {
+      "file": "phalaenopsis.html",
       "width": 768,
       "overflow": false,
       "broken": false,
@@ -748,7 +1108,23 @@
     },
     {
       "file": "phalaenopsis.html",
-      "width": 801,
+      "width": 820,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "static",
+      "cardColumns": null
+    },
+    {
+      "file": "phalaenopsis.html",
+      "width": 960,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "static",
+      "cardColumns": null
+    },
+    {
+      "file": "phalaenopsis.html",
+      "width": 961,
       "overflow": false,
       "broken": false,
       "sidebar": "sticky",
@@ -756,7 +1132,15 @@
     },
     {
       "file": "phalaenopsis.html",
-      "width": 1024,
+      "width": 1000,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "sticky",
+      "cardColumns": null
+    },
+    {
+      "file": "phalaenopsis.html",
+      "width": 1001,
       "overflow": false,
       "broken": false,
       "sidebar": "sticky",
@@ -796,6 +1180,14 @@
     },
     {
       "file": "piante-da-fiore.html",
+      "width": 601,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "static",
+      "cardColumns": null
+    },
+    {
+      "file": "piante-da-fiore.html",
       "width": 768,
       "overflow": false,
       "broken": false,
@@ -804,7 +1196,23 @@
     },
     {
       "file": "piante-da-fiore.html",
-      "width": 801,
+      "width": 820,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "static",
+      "cardColumns": null
+    },
+    {
+      "file": "piante-da-fiore.html",
+      "width": 960,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "static",
+      "cardColumns": null
+    },
+    {
+      "file": "piante-da-fiore.html",
+      "width": 961,
       "overflow": false,
       "broken": false,
       "sidebar": "sticky",
@@ -812,7 +1220,15 @@
     },
     {
       "file": "piante-da-fiore.html",
-      "width": 1024,
+      "width": 1000,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "sticky",
+      "cardColumns": null
+    },
+    {
+      "file": "piante-da-fiore.html",
+      "width": 1001,
       "overflow": false,
       "broken": false,
       "sidebar": "sticky",
@@ -852,6 +1268,14 @@
     },
     {
       "file": "piante-verdi.html",
+      "width": 601,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "static",
+      "cardColumns": null
+    },
+    {
+      "file": "piante-verdi.html",
       "width": 768,
       "overflow": false,
       "broken": false,
@@ -860,7 +1284,23 @@
     },
     {
       "file": "piante-verdi.html",
-      "width": 801,
+      "width": 820,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "static",
+      "cardColumns": null
+    },
+    {
+      "file": "piante-verdi.html",
+      "width": 960,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "static",
+      "cardColumns": null
+    },
+    {
+      "file": "piante-verdi.html",
+      "width": 961,
       "overflow": false,
       "broken": false,
       "sidebar": "sticky",
@@ -868,7 +1308,15 @@
     },
     {
       "file": "piante-verdi.html",
-      "width": 1024,
+      "width": 1000,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "sticky",
+      "cardColumns": null
+    },
+    {
+      "file": "piante-verdi.html",
+      "width": 1001,
       "overflow": false,
       "broken": false,
       "sidebar": "sticky",
@@ -908,6 +1356,14 @@
     },
     {
       "file": "pothos.html",
+      "width": 601,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "static",
+      "cardColumns": null
+    },
+    {
+      "file": "pothos.html",
       "width": 768,
       "overflow": false,
       "broken": false,
@@ -916,7 +1372,23 @@
     },
     {
       "file": "pothos.html",
-      "width": 801,
+      "width": 820,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "static",
+      "cardColumns": null
+    },
+    {
+      "file": "pothos.html",
+      "width": 960,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "static",
+      "cardColumns": null
+    },
+    {
+      "file": "pothos.html",
+      "width": 961,
       "overflow": false,
       "broken": false,
       "sidebar": "sticky",
@@ -924,7 +1396,15 @@
     },
     {
       "file": "pothos.html",
-      "width": 1024,
+      "width": 1000,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "sticky",
+      "cardColumns": null
+    },
+    {
+      "file": "pothos.html",
+      "width": 1001,
       "overflow": false,
       "broken": false,
       "sidebar": "sticky",
@@ -964,6 +1444,14 @@
     },
     {
       "file": "prodotti.html",
+      "width": 601,
+      "overflow": false,
+      "broken": false,
+      "sidebar": null,
+      "cardColumns": 3
+    },
+    {
+      "file": "prodotti.html",
       "width": 768,
       "overflow": false,
       "broken": false,
@@ -972,7 +1460,7 @@
     },
     {
       "file": "prodotti.html",
-      "width": 801,
+      "width": 820,
       "overflow": false,
       "broken": false,
       "sidebar": null,
@@ -980,7 +1468,31 @@
     },
     {
       "file": "prodotti.html",
-      "width": 1024,
+      "width": 960,
+      "overflow": false,
+      "broken": false,
+      "sidebar": null,
+      "cardColumns": 3
+    },
+    {
+      "file": "prodotti.html",
+      "width": 961,
+      "overflow": false,
+      "broken": false,
+      "sidebar": null,
+      "cardColumns": 3
+    },
+    {
+      "file": "prodotti.html",
+      "width": 1000,
+      "overflow": false,
+      "broken": false,
+      "sidebar": null,
+      "cardColumns": 3
+    },
+    {
+      "file": "prodotti.html",
+      "width": 1001,
       "overflow": false,
       "broken": false,
       "sidebar": null,
@@ -1020,6 +1532,14 @@
     },
     {
       "file": "team.html",
+      "width": 601,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "static",
+      "cardColumns": null
+    },
+    {
+      "file": "team.html",
       "width": 768,
       "overflow": false,
       "broken": false,
@@ -1028,7 +1548,23 @@
     },
     {
       "file": "team.html",
-      "width": 801,
+      "width": 820,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "static",
+      "cardColumns": null
+    },
+    {
+      "file": "team.html",
+      "width": 960,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "static",
+      "cardColumns": null
+    },
+    {
+      "file": "team.html",
+      "width": 961,
       "overflow": false,
       "broken": false,
       "sidebar": "sticky",
@@ -1036,7 +1572,15 @@
     },
     {
       "file": "team.html",
-      "width": 1024,
+      "width": 1000,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "sticky",
+      "cardColumns": null
+    },
+    {
+      "file": "team.html",
+      "width": 1001,
       "overflow": false,
       "broken": false,
       "sidebar": "sticky",
@@ -1076,6 +1620,14 @@
     },
     {
       "file": "tecnologie.html",
+      "width": 601,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "static",
+      "cardColumns": null
+    },
+    {
+      "file": "tecnologie.html",
       "width": 768,
       "overflow": false,
       "broken": false,
@@ -1084,7 +1636,23 @@
     },
     {
       "file": "tecnologie.html",
-      "width": 801,
+      "width": 820,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "static",
+      "cardColumns": null
+    },
+    {
+      "file": "tecnologie.html",
+      "width": 960,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "static",
+      "cardColumns": null
+    },
+    {
+      "file": "tecnologie.html",
+      "width": 961,
       "overflow": false,
       "broken": false,
       "sidebar": "sticky",
@@ -1092,7 +1660,15 @@
     },
     {
       "file": "tecnologie.html",
-      "width": 1024,
+      "width": 1000,
+      "overflow": false,
+      "broken": false,
+      "sidebar": "sticky",
+      "cardColumns": null
+    },
+    {
+      "file": "tecnologie.html",
+      "width": 1001,
       "overflow": false,
       "broken": false,
       "sidebar": "sticky",
@@ -1132,6 +1708,14 @@
     },
     {
       "file": "vivai-produttori.html",
+      "width": 601,
+      "overflow": false,
+      "broken": false,
+      "sidebar": null,
+      "cardColumns": 3
+    },
+    {
+      "file": "vivai-produttori.html",
       "width": 768,
       "overflow": false,
       "broken": false,
@@ -1140,7 +1724,7 @@
     },
     {
       "file": "vivai-produttori.html",
-      "width": 801,
+      "width": 820,
       "overflow": false,
       "broken": false,
       "sidebar": null,
@@ -1148,7 +1732,31 @@
     },
     {
       "file": "vivai-produttori.html",
-      "width": 1024,
+      "width": 960,
+      "overflow": false,
+      "broken": false,
+      "sidebar": null,
+      "cardColumns": 3
+    },
+    {
+      "file": "vivai-produttori.html",
+      "width": 961,
+      "overflow": false,
+      "broken": false,
+      "sidebar": null,
+      "cardColumns": 3
+    },
+    {
+      "file": "vivai-produttori.html",
+      "width": 1000,
+      "overflow": false,
+      "broken": false,
+      "sidebar": null,
+      "cardColumns": 3
+    },
+    {
+      "file": "vivai-produttori.html",
+      "width": 1001,
       "overflow": false,
       "broken": false,
       "sidebar": null,
@@ -1165,13 +1773,13 @@
   ],
   "interactions": [
     "18 gallery cards at desktop/mobile; previous, next, wrap, arrows, Escape and focus restoration",
-    "72 monthly labels, states and keyboard activation",
-    "40 page-level provisional video, contact and external-link controls",
+    "72 static month indicators with accessible labels and no hover color changes",
+    "35 page-level provisional video, contact and external-link controls",
     "Three editorial testimonial carousels, next and previous",
     "Mobile hamburger and all three dropdowns on all 19 pages",
     "Contact required/email validation and demonstrative non-sending submission"
   ],
   "errors": [],
-  "internalLinksChecked": 640,
+  "internalLinksChecked": 651,
   "status": "passed"
 }

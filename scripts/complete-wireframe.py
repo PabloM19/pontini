@@ -123,14 +123,32 @@ for slug, title, headline, specialty, range_title, medium in services:
     body += f'<section class="service-range container" aria-labelledby="range-title"><h2 class="section-title" id="range-title">{range_title}</h2><p class="reference-note">Selezione e immagini dimostrative.</p>{range_grid()}</section>{testimonials()}<div class="container">{downloads()}{certs()}</div>'
     page(slug + '.html', title, body, section='vivai-produttori')
 
-cap_hero = '''<section class="cap-brand-hero" aria-labelledby="cap-title"><h1 id="cap-title" class="sr-only">Capolavoro! The Art of Italian Plants</h1><img class="cap-hero-art" src="assets/capolavoro-banner.webp" width="2160" height="560" alt="Vivai Pontini Capolavoro! The Art of Italian Plants. Ogni esemplare è una vera opera maestra!" fetchpriority="high"><div class="container"><p>Il marchio di Vivai Pontini pensato per conquistare il consumatore</p><button class="button cap-video-button" data-info="video-capolavoro"><span class="play" aria-hidden="true"></span>Scopri di più</button></div></section>'''
+cap_hero = '''<section class="cap-brand-hero" aria-labelledby="cap-title"><h1 id="cap-title" class="sr-only">Capolavoro! The Art of Italian Plants</h1><img class="cap-hero-art" src="assets/capolavoro-banner.webp" width="2160" height="560" alt="Vivai Pontini Capolavoro! The Art of Italian Plants. Ogni esemplare è una vera opera maestra!" fetchpriority="high"><div class="capolavoro-mobile" aria-hidden="true"><img src="assets/capolavoro-wordmark.png" width="2745" height="764" alt=""><span class="cap-mobile-claim">The Art of Italian Plants</span></div><div class="container"><p>Il marchio di Vivai Pontini pensato per conquistare il consumatore</p><button class="button cap-video-button" data-info="video-capolavoro"><span class="play" aria-hidden="true"></span>Scopri di più</button></div></section>'''
 triptych = '<div class="cap-triptych container" aria-label="Immagini di riferimento Capolavoro!">'
 for src, alt in [('azienda-coltivazione.webp', 'La coltivazione'), ('azienda-vasi.webp', 'Dettaglio di vasi in terracotta'), ('anthurium.webp', 'Anthurium')]:
     triptych += f'<figure><img src="assets/{src}" alt="{alt}, immagine di riferimento" loading="lazy"></figure>'
 triptych += '</div>'
 label_img = '<figure class="cap-label-image"><img src="assets/sansevieria-riferimento.png" alt="Esempio di etichetta Capolavoro! applicata a una Sansevieria, dal manuale di marca" loading="lazy"></figure>'
+cap_gallery = '''<section class="tech-block" aria-labelledby="cap-gallery-title">
+  <h3 id="cap-gallery-title">Galleria Capolavoro!</h3>
+  <p class="reference-note">Immagini di riferimento dal manuale di marca.</p>
+  <div class="label-slider">
+    <button class="cap-gallery-card" type="button" data-lightbox-group="capolavoro" data-lightbox-name="Etichetta su Sansevieria" data-lightbox-image="assets/sansevieria-riferimento.png" aria-label="Ingrandisci: etichetta su Sansevieria">
+      <img class="cap-gallery-product" src="assets/sansevieria-riferimento.png" alt="" loading="lazy">
+      <span>Etichetta su Sansevieria</span>
+    </button>
+    <button class="cap-gallery-card" type="button" data-lightbox-group="capolavoro" data-lightbox-name="Motivo marmorizzato" data-lightbox-image="assets/marble.jpg" aria-label="Ingrandisci: motivo marmorizzato">
+      <img src="assets/marble.jpg" alt="" loading="lazy">
+      <span>Motivo marmorizzato</span>
+    </button>
+    <button class="cap-gallery-card" type="button" data-lightbox-group="capolavoro" data-lightbox-name="Finitura dorata" data-lightbox-image="assets/capolavoro-oro.png" aria-label="Ingrandisci: finitura dorata">
+      <img src="assets/capolavoro-oro.png" alt="" loading="lazy">
+      <span>Finitura dorata</span>
+    </button>
+  </div>
+</section>'''
 body = cap_hero + f'<div class="catalog-intro container"><p>{LOREM}</p></div>' + triptych
-body += f'<section class="cap-materials container" aria-labelledby="materials-title"><h2 class="section-title" id="materials-title">Etichettatura e cartellonistica per il punto vendita</h2><div class="tech-blocks"><section class="tech-block" aria-labelledby="label-title"><h3 id="label-title">Etichettatura</h3><div class="tech-row"><div class="company-copy"><p>{LOREM}</p><p>{MORE}</p></div><div class="tech-media">{label_img}</div></div></section><section class="tech-block" aria-labelledby="signage-title"><h3 id="signage-title">Cartellonistica</h3><div class="tech-row"><div class="company-copy"><p>{LOREM}</p><p>{MORE}</p></div>{placeholder('Cartellonistica per il punto vendita', 'tech-media')}</div></section></div></section>'
+body += f'<section class="cap-materials container" aria-labelledby="materials-title"><h2 class="section-title" id="materials-title">Etichettatura e materiali per il punto vendita</h2><div class="tech-blocks"><section class="tech-block" aria-labelledby="label-title"><h3 id="label-title">Etichettatura</h3><div class="tech-row"><div class="company-copy"><p>{LOREM}</p><p>{MORE}</p></div><div class="tech-media">{label_img}</div></div></section>{cap_gallery}</div></section>'
 body += f'<section class="service-range container" aria-labelledby="cap-range-title"><h2 class="section-title" id="cap-range-title">Gamma di piante Capolavoro!</h2><p class="reference-note">Selezione e immagini dimostrative.</p>{range_grid()}</section><div class="container cap-cta">{cta()}</div>'
 page('capolavoro.html', 'Capolavoro!', body, section='capolavoro')
 

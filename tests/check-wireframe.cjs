@@ -5,7 +5,7 @@ const { chromium } = require('playwright');
 const coverage = require('./wireframe-coverage.json');
 const root = path.resolve(__dirname, '..');
 const base = process.env.PONTINI_PREVIEW || 'http://127.0.0.1:4173/';
-const widths = [320, 390, 600, 768, 801, 1024, 1440];
+const widths = [320, 390, 600, 601, 768, 820, 960, 961, 1000, 1001, 1440];
 const report = { date: new Date().toISOString(), pages: [], layouts: [], interactions: [], errors: [] };
 function check(value, message) { assert.ok(value, message); }
 
@@ -74,13 +74,19 @@ function check(value, message) { assert.ok(value, message); }
         check(!state.overflow && !state.broken, `${file}: layout/assets at ${width}`);
         if (width <= 600 && state.cardColumns) assert.equal(state.cardColumns, 1, `${file}: mobile plant cards`);
         if (state.sidebar) {
-          assert.equal(state.sidebar, width > 800 ? 'sticky' : 'static', `${file}: sidebar at ${width}`);
-          if (width > 800) {
+          assert.equal(state.sidebar, width > 960 ? 'sticky' : 'static', `${file}: sidebar at ${width}`);
+          if (width > 960) {
             await p.evaluate(() => scrollTo(0, 400));
             check(Math.abs(await p.locator('.company-sidebar').evaluate(e => e.getBoundingClientRect().top) - 24) < 2, `${file}: sticky position`);
             await p.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
             check(await p.evaluate(() => document.querySelector('.company-sidebar').getBoundingClientRect().bottom <= document.querySelector('footer').getBoundingClientRect().top), `${file}: sidebar overlaps footer`);
           }
+        }
+        if (width <= 600) {
+          check(await p.locator('.numbers').evaluateAll(groups => groups.every(group => {
+            const rows = [...group.children].map(el => el.getBoundingClientRect());
+            return rows.every((row, i) => i === 0 || row.top >= rows[i - 1].bottom - 1);
+          })), `${file}: metric rows overlap at ${width}`);
         }
         await p.evaluate(() => scrollTo(0, 0));
         if ([1440,390].includes(width)) await p.screenshot({ path: path.join(output, `${file.slice(0,-5)}-${width}.png`), fullPage:true });
@@ -119,17 +125,20 @@ function check(value, message) { assert.ok(value, message); }
       }
     }
     report.interactions.push('18 gallery cards at desktop/mobile; previous, next, wrap, arrows, Escape and focus restoration');
-    // Demonstrative months still provide accurate full labels and keyboard/touch detail.
+    // Months communicate availability as static, accessible list items.
     for(const slug of ['pothos','ortensia','anthurium','dipladenia','monstera','phalaenopsis']) {
       await p.goto(base+slug+'.html');
       for(let i=0;i<12;i++) {
         const month=p.locator('.availability-month').nth(i);
-        const name=await month.getAttribute('data-month-name');
-        await month.focus(); await p.keyboard.press('Enter');
-        check((await p.locator('.month-feedback').innerText()).includes(name), `${slug}: month ${i}`);
+        check(await month.locator('.sr-only').textContent(), `${slug}: missing month label ${i}`);
+        assert.equal(await month.evaluate(el => el.tagName), 'LI');
+        assert.equal(await month.evaluate(el => el.tabIndex), -1);
+        const color = await month.evaluate(el => getComputedStyle(el).backgroundColor);
+        await month.hover();
+        assert.equal(await month.evaluate(el => getComputedStyle(el).backgroundColor), color, `${slug}: month ${i} must stay static on hover`);
       }
     }
-    report.interactions.push('72 monthly labels, states and keyboard activation');
+    report.interactions.push('72 static month indicators with accessible labels and no hover color changes');
     // Exercise every pending action: no dead controls or broken promises of real integrations.
     let actions=0;
     for(const file of expectedFiles) {

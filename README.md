@@ -12,7 +12,7 @@ HTML estático, `styles.css` y `app.js` compartidos; imágenes y fuentes en `ass
 
 ## Estado verificado
 
-Se han contrastado las páginas con los bloques del PDF y revisado capturas de escritorio y móvil. La comprobación automatizada cubre 19 páginas a 320, 390, 600, 768, 801, 1024 y 1440 px: **133 layouts y 640 enlaces internos**. Revisa recursos, desbordamientos, bloques esperados, laterales, desplegables, galerías, meses, testimonios y validación del formulario. Informe y capturas en [investigacion/qa/completo](investigacion/qa/completo/).
+Se han contrastado las páginas con los bloques del PDF y revisado las 19 páginas en capturas completas a 390, 820 y 1440 px. La comprobación automatizada cubre 11 anchos entre 320 y 1440 px, incluidos los cambios de distribución: **209 vistas y 651 enlaces internos**. Revisa recursos, desbordamientos, bloques esperados, laterales, desplegables, galerías, meses, testimonios y validación del formulario. Informe y capturas en [investigacion/qa/completo](investigacion/qa/completo/).
 
 `npm run check` valida la sintaxis de JavaScript. `npm run qa` ejecuta `tests/check-wireframe.cjs`: necesita Playwright y Chromium disponibles en Node y el servidor local arrancado. En esta sesión se ha utilizado el runtime de Node/Playwright de Codex mediante `NODE_PATH`. El origen se puede cambiar con `PONTINI_PREVIEW`.
 

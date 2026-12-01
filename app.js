@@ -70,9 +70,8 @@ const info = {
   eco: ['ECO investimenti', 'Coltivare guardando al futuro.', 'La sezione dedicata a sostenibilità, acqua ed energia è in preparazione.'],
   team: ['Il team', 'Le persone dietro ogni pianta.', 'Presto potrai conoscere il team del Consorzio Vivai Pontini.'],
   privacy: ['Privacy Policy', 'Informativa in preparazione.', 'Il testo definitivo sarà inserito prima della pubblicazione del sito.'],
-  cookies: ['Cookie Policy', 'Informativa in preparazione.', 'Questa anteprima utilizza risorse locali, senza strumenti di analisi o contenuti esterni incorporati.'],
+  cookies: ['Cookie Policy', 'Informativa in preparazione.', 'La pagina Contatti incorpora una mappa di Google Maps, un servizio esterno.'],
   preferenze: ['Preferenze cookie', 'Nessuna preferenza da configurare.', 'Questa anteprima non installa cookie di analisi o pubblicità.'],
-  social: ['Restiamo in contatto', 'Seguici, cresciamo insieme.', 'I collegamenti ai profili ufficiali saranno disponibili prossimamente.'],
   newsletter: ['La newsletter Vivai Pontini', 'Novità, piante e ispirazioni.', 'Le iscrizioni apriranno prossimamente. Nel frattempo puoi scriverci per ricevere informazioni.']
 };
 const plants = {
@@ -116,13 +115,6 @@ dialog.addEventListener('close', () => {
   dialog.classList.remove('gallery-dialog');
   lightboxItems = [];
   returnFocus?.focus();
-});
-
-document.querySelectorAll('.availability-month').forEach(button => {
-  button.addEventListener('click', () => {
-    const feedback = button.closest('.plant-availability').querySelector('.month-feedback');
-    feedback.textContent = `${button.dataset.monthName}: ${button.dataset.monthState}. Dato dimostrativo, da confermare.`;
-  });
 });
 
 // A single accessible lightbox covers real photographs and missing-image slots.
