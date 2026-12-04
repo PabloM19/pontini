@@ -41,12 +41,44 @@
   </nav>
 </header>
 <main id="contenuto">
-  <section class="hero catalog-hero" aria-labelledby="catalog-title"><img class="hero-photo" src="assets/hero.jpg" width="1500" height="524" alt="Coltivazione di piante ornamentali nelle serre Vivai Pontini" fetchpriority="high"><div class="hero-shade"></div><div class="hero-content container"><h1 id="catalog-title">Produzione di<br>piante ornamentali</h1><div class="hero-rule"></div><button class="button video-button" data-info="disponibilita">Disponibilità settimanale</button></div></section>
+  <section class="hero catalog-hero catalog-hero-left" aria-labelledby="catalog-title"><img class="hero-photo" src="assets/hero.jpg" width="1500" height="524" alt="Coltivazione di piante ornamentali nelle serre Vivai Pontini" fetchpriority="high"><div class="hero-shade"></div><div class="hero-content container"><h1 id="catalog-title">Produzione di piante ornamentali</h1><div class="hero-rule"></div><button class="button video-button" data-info="disponibilita">Disponibilità settimanale</button></div></section>
   <div class="container catalog-intro"><p>La produzione di piante ornamentali è il cuore dell’attività del Consorzio Vivai Pontini. Specializzato nella coltivazione in vaso di piante verdi e fiorite, il Consorzio è un partner produttivo per vivai, garden center e grossisti in Italia e in Europa.</p><p>Con una superficie complessiva di 19 ettari produttivi, di cui 13 ettari coperti da serre riscaldate ad alta tecnologia, il Consorzio dispone di una struttura produttiva organizzata per rispondere alle esigenze di un mercato dinamico e diversificato.</p><p>La produzione annuale di circa 3,5 milioni di vasi e oltre 300 varietà coltivate testimonia una capacità produttiva che unisce ampiezza dell’assortimento, qualità e attenzione alle esigenze dei clienti.</p><p>Grazie alla gestione controllata delle condizioni climatiche, all’automazione e alla pianificazione dei cicli colturali, il Consorzio è in grado di garantire continuità produttiva, uniformità e affidabilità delle forniture durante tutto l’anno.</p></div>
   <section class="catalog-section container" id="prodotti-featured" aria-labelledby="featured-title"><h2 class="section-title" id="featured-title">Prodotti Featured</h2><div class="product-grid catalog-grid"><a class="product" href="pothos.html"><span class="product-image"><img src="assets/pothos.webp" width="352" height="242" alt="Foglie variegate di Pothos" loading="lazy"></span><h3>Pothos</h3></a><a class="product" href="ortensia.html"><span class="product-image"><img src="assets/ortensia.webp" width="355" height="242" alt="Ortensie in fiore" loading="lazy"></span><h3>Ortensia (Hydrangea)</h3></a><a class="product" href="anthurium.html"><span class="product-image"><img src="assets/anthurium.webp" width="355" height="242" alt="Anthurium dai fiori rossi" loading="lazy"></span><h3>Anthurium</h3></a></div></section>
   <section class="catalog-section container" id="collezione-speciale" aria-labelledby="special-title"><h2 class="section-title" id="special-title">Collezione Speciale</h2><div class="product-grid catalog-grid"><a class="product" href="dipladenia.html"><span class="product-image catalog-placeholder"><svg aria-hidden="true"><use href="#i-leaf"/></svg><span>Immagine da inserire</span></span><h3>Dipladenia (Mandevilla)</h3></a><a class="product" href="monstera.html"><span class="product-image catalog-placeholder"><svg aria-hidden="true"><use href="#i-leaf"/></svg><span>Immagine da inserire</span></span><h3>Monstera</h3></a><a class="product" href="phalaenopsis.html"><span class="product-image catalog-placeholder"><svg aria-hidden="true"><use href="#i-leaf"/></svg><span>Immagine da inserire</span></span><h3>Phalaenopsis</h3></a></div></section>
-  <section class="category-banner" id="piante-verdi" aria-labelledby="green-title"><img src="assets/catalogo-verdi.webp" width="496" height="330" alt="" loading="lazy"><div class="category-overlay"></div><div class="container category-copy"><h2 id="green-title">Piante verdi</h2><p>Assortimento sano, omogeneo e disponibile con continuità 12 mesi l’anno</p><a class="button category-button" href="piante-verdi.html">Scopri le piante verdi<svg class="arrow"><use href="#i-arrow"/></svg></a></div></section>
-  <section class="category-banner" id="piante-da-fiore" aria-labelledby="flower-title"><img src="assets/ortensia.webp" width="355" height="242" alt="" loading="lazy"><div class="category-overlay"></div><div class="container category-copy"><h2 id="flower-title">Piante da fiore</h2><p>Ortensie, Dipladenie e varietà stagionali selezionate per una resa impeccabile a banco.</p><a class="button category-button" href="piante-da-fiore.html">Scopri le piante da fiore<svg class="arrow"><use href="#i-arrow"/></svg></a></div></section>
+  <section class="catalog-section catalog-category container" id="piante-verdi" aria-labelledby="green-title">
+    <h2 class="section-title" id="green-title">Piante verdi</h2>
+    <p class="catalog-category-intro">Assortimento sano, omogeneo e disponibile con continuità 12 mesi l’anno</p>
+    <div class="photo-carousel" data-photo-carousel role="group" aria-roledescription="carosello" aria-labelledby="green-title">
+      <div class="photo-carousel-track catalog-grid" id="piante-verdi-carousel" data-carousel-track tabindex="0" role="group" aria-label="Immagini scorrevoli">
+        <article class="product"><span class="product-image"><img src="assets/pothos.webp" alt="Foglie variegate di Pothos" loading="lazy"></span><h3>Pothos</h3></article>
+        <article class="product"><span class="product-image product-image-contain"><img src="assets/sansevieria-riferimento.png" alt="Sansevieria in vaso" loading="lazy"></span><h3>Sansevieria</h3></article>
+        <article class="product"><span class="product-image catalog-placeholder"><svg aria-hidden="true"><use href="#i-leaf"/></svg><span>Immagine da inserire</span></span><h3>Monstera</h3></article>
+      </div>
+      <div class="photo-carousel-nav" data-carousel-nav hidden>
+        <button type="button" data-carousel-prev aria-controls="piante-verdi-carousel" aria-label="Immagine precedente"><span aria-hidden="true">‹</span></button>
+        <span class="photo-carousel-count" data-carousel-count role="status"></span>
+        <button type="button" data-carousel-next aria-controls="piante-verdi-carousel" aria-label="Immagine successiva"><span aria-hidden="true">›</span></button>
+      </div>
+    </div>
+    <a class="button gold-button" href="piante-verdi.html">Scopri le piante verdi<svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </section>
+  <section class="catalog-section catalog-category container" id="piante-da-fiore" aria-labelledby="flower-title">
+    <h2 class="section-title" id="flower-title">Piante da fiore</h2>
+    <p class="catalog-category-intro">Ortensie, Dipladenie e varietà stagionali selezionate per una resa impeccabile a banco.</p>
+    <div class="photo-carousel" data-photo-carousel role="group" aria-roledescription="carosello" aria-labelledby="flower-title">
+      <div class="photo-carousel-track catalog-grid" id="piante-da-fiore-carousel" data-carousel-track tabindex="0" role="group" aria-label="Immagini scorrevoli">
+        <article class="product"><span class="product-image"><img src="assets/ortensia.webp" alt="Ortensie in fiore" loading="lazy"></span><h3>Ortensia</h3></article>
+        <article class="product"><span class="product-image"><img src="assets/anthurium.webp" alt="Anthurium dai fiori rossi" loading="lazy"></span><h3>Anthurium</h3></article>
+        <article class="product"><span class="product-image catalog-placeholder"><svg aria-hidden="true"><use href="#i-leaf"/></svg><span>Immagine da inserire</span></span><h3>Dipladenia</h3></article>
+      </div>
+      <div class="photo-carousel-nav" data-carousel-nav hidden>
+        <button type="button" data-carousel-prev aria-controls="piante-da-fiore-carousel" aria-label="Immagine precedente"><span aria-hidden="true">‹</span></button>
+        <span class="photo-carousel-count" data-carousel-count role="status"></span>
+        <button type="button" data-carousel-next aria-controls="piante-da-fiore-carousel" aria-label="Immagine successiva"><span aria-hidden="true">›</span></button>
+      </div>
+    </div>
+    <a class="button gold-button" href="piante-da-fiore.html">Scopri le piante da fiore<svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </section>
   <section class="catalog-downloads container" aria-label="Disponibilità e cataloghi"><button class="button gold-button" data-info="disponibilita">Disponibilità settimanale</button><button class="button outline-button" data-info="download-catalogo">Download catalogo<svg class="arrow"><use href="#i-arrow"/></svg></button></section>
   <section class="catalog-certifications container" aria-labelledby="catalog-certs-title"><h2 id="catalog-certs-title">Certificazioni di qualità</h2><div class="certification-logos"><img src="assets/grasp.jpg" width="202" height="235" alt="GRASP Global G.A.P." loading="lazy"><img src="assets/globalgap.png" width="300" height="300" alt="GLOBALG.A.P." loading="lazy"></div></section>
 </main>

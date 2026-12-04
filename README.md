@@ -20,7 +20,7 @@ Se han contrastado las páginas con los bloques del PDF y revisado las 19 págin
 
 Lorem Ipsum, imágenes de referencia y huecos identificados donde falta material. Los meses son demostrativos; cifras, nombres botánicos y variedad definitiva requieren validación. Se han implementado las seis especies identificadas en los materiales: no se han inventado más fichas para alcanzar una estimación de catálogo. Piante da fiore reutiliza la estructura de Piante verdi porque no tiene pantalla propia en el PDF.
 
-Outfit se sirve localmente con licencia OFL. Georgia sustituye provisionalmente a Acta Display Bold. Logotipos, mármol y arte Capolavoro proceden de los materiales suministrados. Los vídeos, descargas y servicios externos sin destino muestran un aviso. El formulario valida en el navegador y **no envía ni guarda mensajes**. Testimonios y personas son muestras, sin atribuciones inventadas.
+Outfit se sirve localmente con licencia OFL. Playfair Display Bold se sirve localmente con licencia OFL como alternativa provisional a Acta Display Bold. El token `--serif` centraliza la tipografía de titulares. Logotipos, mármol y arte Capolavoro proceden de los materiales suministrados. Los vídeos, descargas y servicios externos sin destino muestran un aviso. El formulario valida en el navegador y **no envía ni guarda mensajes**. Testimonios y personas son muestras, sin atribuciones inventadas.
 
 La siguiente etapa es revisar diseño y textos italianos, sustituir contenido provisional e integrar el diseño en WordPress de pruebas. Inglés después de validar italiano. Esta entrega no publica ni carga páginas en staging. El entorno previamente preparado se documenta en [staging/estado-servidor.md](staging/estado-servidor.md).
 
