@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none" role="img" aria-labelledby="linkedin-title linkedin-desc">
+  <title id="linkedin-title">LinkedIn</title>
+  <desc id="linkedin-desc">Simbolo de LinkedIn en un marco circular.</desc>
+  <g fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <circle id="marco" cx="64" cy="64" r="40"/>
+  </g>
+  <g fill="#FFFFFF" stroke="none">
+    <circle id="punto-i" cx="44" cy="44" r="5"/>
+    <path id="letra-i" d="M39 54 H49 V86 H39 Z"/>
+    <path id="letra-n" d="M58 54 H68 V58 C70 55 74 53 79 53 C88 53 91 59 91 69 V86 H81 V70 C81 65 79 62 75 62 C71 62 68 65 68 70 V86 H58 Z"/>
+  </g>
+</svg>

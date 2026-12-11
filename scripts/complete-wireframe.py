@@ -15,7 +15,7 @@ LOREM = ('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae
 MORE = ('Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae. '
         'Aliquam erat volutpat. Morbi commodo, erat ut consequat finibus, tortor lorem posuere nisl.')
 template = (ROOT / 'prodotti.html').read_text()
-prefix = template[:template.index('<main id="contenuto">')]
+prefix = template[:template.index('</header>') + len('</header>')]
 suffix = template[template.index('</main>') + len('</main>'):]
 plant_template = (ROOT / 'ortensia.html').read_text()
 sidebar = re.search(r'<aside class="company-sidebar plant-sidebar"[\s\S]*?</aside>', plant_template)[0]
@@ -28,29 +28,28 @@ def page(filename, title, body, section='prodotti', with_sidebar=False):
     head = head.replace(f'href="{section}.html">', f'href="{section}.html" class="current">', 1)
     if with_sidebar:
         side = sidebar.replace(' aria-current="page"', '')
-        # Normalization below makes category links point to the new pages.
-        side = side.replace(f'href="prodotti.html#{filename[:-5]}"', f'href="{filename}" aria-current="page"')
+        side = side.replace(f'href="{filename}"', f'href="{filename}" aria-current="page"')
         category_variant = " category-green" if filename == "piante-verdi.html" else ""
         body = f'<main id="contenuto" class="company-layout container">{side}<div class="company-content category-content{category_variant}">{body}</div></main>'
     else:
         body = '<main id="contenuto">' + body + '</main>'
-    (ROOT / filename).write_text(head + body + suffix)
+    target = ROOT / filename
+    current = target.read_text()
+    navigation = current[current.index('</header>') + len('</header>'):current.index('<main id="contenuto"')]
+    target.write_text(head + navigation + body + suffix)
 
 
 def placeholder(label, extra=''):
     return f'<div class="catalog-placeholder {extra}" role="img" aria-label="{escape(label)} — immagine da inserire"><svg aria-hidden="true"><use href="#i-leaf"/></svg><span>{escape(label)}</span><small>Immagine da inserire</small></div>'
 
 
-def downloads():
-    return '<section class="catalog-downloads" aria-label="Disponibilità e cataloghi"><button class="button gold-button" data-info="disponibilita">Disponibilità settimanale</button><button class="button outline-button" data-info="download-catalogo">Download catalogo<svg class="arrow"><use href="#i-arrow"/></svg></button></section>'
+def catalog_offer():
+    markup = (ROOT / 'components/catalog-offer.html').read_text().strip()
+    return f'<!-- Catalog offer -->\n{markup}\n<!-- /Catalog offer -->'
 
 
-def certs():
-    return '<section class="catalog-certifications" aria-labelledby="quality-title"><h2 id="quality-title">Certificazioni di qualità</h2><div class="certification-logos"><img src="assets/grasp.jpg" width="202" height="235" alt="GRASP Global G.A.P." loading="lazy"><img src="assets/globalgap.png" width="300" height="300" alt="GLOBALG.A.P." loading="lazy"></div></section>'
-
-
-def cta():
-    return '<section class="company-cta" aria-labelledby="cta-title"><div><h2 id="cta-title">Parli con noi</h2><p>Il nostro staff è a tua disposizione per informazioni e preventivi.</p></div><a class="button white-button" href="contatti.html">Contattaci<svg class="arrow"><use href="#i-arrow"/></svg></a></section>'
+def cta(style=''):
+    return f'<section class="company-cta{style}" aria-labelledby="cta-title"><div><h2 id="cta-title">Parli con noi</h2><p>Il nostro staff è a tua disposizione per informazioni e preventivi.</p></div><a class="button white-button" href="contatti.html">Contattaci<svg class="arrow"><use href="#i-arrow"/></svg></a></section>'
 
 
 def hero(title, left_aligned=False):
@@ -67,23 +66,17 @@ for original, name in [('p14-I2.jpg', 'logistica-europa.jpg')]:
 shutil.copy(ROOT / 'investigacion/brand/recursos-referencia/p31-Im0.png', ROOT / 'assets/sansevieria-riferimento.png')
 
 galleries = json.loads((ROOT / 'data/galleries.json').read_text())
-for slug, title, values in [
-    ('piante-verdi', 'Piante verdi', ['1.100', '270.000', '43']),
-    ('piante-da-fiore', 'Piante da fiore', ['—', '—', '—'])
-]:
+for slug, title in [('piante-verdi', 'Piante verdi'), ('piante-da-fiore', 'Piante da fiore')]:
     items = galleries[slug]
-    stats = '<dl class="numbers company-numbers">' + ''.join(
-        f'<div><span class="round-icon"><svg aria-hidden="true"><use href="#{icon}"/></svg></span><dt>{value}</dt><dd>{label}</dd></div>'
-        for value, icon, label in zip(values, ['i-field', 'i-leaf', 'i-greenhouse'], ['m² di superficie<br>produttiva', 'piante prodotte<br>ogni anno', 'formati<br>disponibili'])
-    ) + '</dl>'
+    existing = (ROOT / f'{slug}.html').read_text()
+    intro = re.search(r'<h1>.*?(?=<section class="category-gallery")', existing, re.S).group()
     cards = ''
     for i, item in enumerate(items, start=1):
         image = f'assets/{escape(item["image"])}'
         name = escape(item['name'])
         media = f'<img src="{image}" width="{item["width"]}" height="{item["height"]}" alt="" loading="lazy" decoding="async">'
         cards += f'<button class="category-plant" type="button" data-lightbox-group="{slug}" data-lightbox-name="{name}" data-lightbox-image="{image}" aria-label="Ingrandisci: {name}, foto {i} di {len(items)}"><span class="category-plant-media">{media}</span><span class="category-plant-name">{name}</span></button>'
-    note = 'Valori del wireframe, da confermare.' if slug == 'piante-verdi' else 'Dati tecnici e selezione in aggiornamento.'
-    body = f'<h1>{title}</h1>{stats}<p class="plant-data-note">{note}</p><div class="company-copy category-intro"><p>{LOREM}</p></div><p class="reference-note">Seleziona una foto per ingrandirla.</p><section class="category-gallery" aria-label="Galleria {title.lower()}">{cards}</section>{downloads()}{certs()}'
+    body = f'{intro}<section class="category-gallery" aria-label="Galleria {title.lower()}">{cards}</section>{catalog_offer()}'
     page(slug + '.html', title, body, with_sidebar=True)
 
 plants = [('pothos', 'Pothos'), ('ortensia', 'Ortensia (Hydrangea)'), ('anthurium', 'Anthurium')]
@@ -117,20 +110,20 @@ for slug, title, headline, specialty, range_title, medium in services:
     action = '<a href="capolavoro.html" class="button gold-button">Scopri di più<svg class="arrow"><use href="#i-arrow"/></svg></a>' if slug == 'garden-center' else ''
     body = hero(headline, left_aligned=slug in ('vivai-produttori', 'garden-center')) + f'<div class="catalog-intro container"><p><strong>Vivai Pontini</strong> — {LOREM}</p></div>'
     body += f'<section class="service-specialty container" aria-labelledby="specialty-title"><h2 class="section-title" id="specialty-title">{specialty}</h2><div class="service-split"><div class="company-copy"><p>{LOREM}</p><p>{MORE}</p>{action}</div>{medium}</div></section>'
-    body += f'<section class="service-range container" aria-labelledby="range-title"><h2 class="section-title" id="range-title">{range_title}</h2><p class="reference-note">Selezione e immagini dimostrative.</p>{range_grid()}</section>{testimonials()}<div class="container">{downloads()}{certs()}</div>'
+    body += f'<section class="service-range container" aria-labelledby="range-title"><h2 class="section-title" id="range-title">{range_title}</h2><p class="reference-note">Selezione e immagini dimostrative.</p>{range_grid()}</section>{testimonials()}<div class="container">{catalog_offer()}</div>'
     page(slug + '.html', title, body, section='vivai-produttori')
 
-cap_hero = '''<section class="cap-brand-hero" aria-labelledby="cap-title"><h1 id="cap-title" class="sr-only">Capolavoro! The Art of Italian Plants</h1><img class="cap-hero-art" src="assets/capolavoro-banner.webp" width="2160" height="560" alt="Vivai Pontini Capolavoro! The Art of Italian Plants. Ogni esemplare è una vera opera maestra!" fetchpriority="high"><div class="capolavoro-mobile" aria-hidden="true"><img src="assets/capolavoro-wordmark.png" width="2745" height="764" alt=""><span class="cap-mobile-claim">The Art of Italian Plants</span></div><div class="container"><p>Il marchio di Vivai Pontini pensato per conquistare il consumatore</p><button class="button gold-button cap-video-button" data-info="video-capolavoro"><span class="play" aria-hidden="true"></span>Scopri di più</button></div></section>'''
+cap_hero = '''<section class="cap-brand-hero" aria-labelledby="cap-title"><h1 id="cap-title" class="sr-only">Capolavoro! The Art of Italian Plants</h1><img class="cap-hero-art" src="assets/capolavoro-banner.webp" width="2160" height="560" alt="Vivai Pontini Capolavoro! The Art of Italian Plants. Ogni esemplare è una vera opera maestra!" fetchpriority="high"><div class="capolavoro-mobile" aria-hidden="true"><img src="assets/capolavoro-wordmark.png" width="2745" height="764" alt=""><span class="cap-mobile-claim">The Art of Italian Plants</span></div><div class="container"><p>Il marchio di Vivai Pontini pensato per conquistare il consumatore</p><button class="button gold-button cap-video-button" type="button" data-info="video-capolavoro"><span class="play" aria-hidden="true"></span>Guarda il video</button></div></section>'''
 triptych = '<div class="cap-triptych container" aria-label="Immagini di riferimento Capolavoro!">'
 for src, alt in [('azienda-coltivazione.webp', 'La coltivazione'), ('azienda-vasi.webp', 'Dettaglio di vasi in terracotta'), ('anthurium.webp', 'Anthurium')]:
     triptych += f'<figure><img src="assets/{src}" alt="{alt}, immagine di riferimento" loading="lazy"></figure>'
 triptych += '</div>'
 label_img = '<figure class="cap-label-image"><img src="assets/sansevieria-riferimento.png" alt="Esempio di etichetta Capolavoro! applicata a una Sansevieria, dal manuale di marca" loading="lazy"></figure>'
-cap_gallery = '''<section class="tech-block" aria-labelledby="cap-gallery-title" data-lightbox-note="Immagine di riferimento · Contenuto provvisorio.">
-  <h3 id="cap-gallery-title">Galleria Capolavoro!</h3>
+cap_gallery = '''<section class="cap-gallery container" aria-labelledby="cap-gallery-title" data-lightbox-note="Immagine di riferimento · Contenuto provvisorio.">
+  <h2 class="section-title" id="cap-gallery-title">L’universo Capolavoro!</h2>
   <p class="reference-note">Immagini di riferimento dal manuale di marca.</p>
-  <div class="photo-carousel" data-photo-carousel role="group" aria-roledescription="carosello" aria-labelledby="cap-gallery-title">
-    <div class="photo-carousel-track label-slider" id="cap-gallery-carousel" data-carousel-track tabindex="0" role="group" aria-label="Immagini scorrevoli">
+  <div class="photo-carousel" data-photo-carousel role="group" aria-labelledby="cap-gallery-title">
+    <div class="photo-carousel-track" id="cap-gallery-carousel" data-carousel-track role="group" aria-label="Fotografie">
       <button class="cap-gallery-card" type="button" data-lightbox-group="capolavoro" data-lightbox-name="Etichetta su Sansevieria" data-lightbox-image="assets/sansevieria-riferimento.png" aria-label="Ingrandisci: etichetta su Sansevieria">
         <img class="cap-gallery-product" src="assets/sansevieria-riferimento.png" alt="" loading="lazy">
         <span>Etichetta su Sansevieria</span>
@@ -146,14 +139,14 @@ cap_gallery = '''<section class="tech-block" aria-labelledby="cap-gallery-title"
     </div>
     <div class="photo-carousel-nav" data-carousel-nav hidden>
       <button type="button" data-carousel-prev aria-controls="cap-gallery-carousel" aria-label="Immagine precedente"><span aria-hidden="true">‹</span></button>
-      <span class="photo-carousel-count" data-carousel-count role="status"></span>
+      <span class="sr-only" data-carousel-count role="status"></span>
       <button type="button" data-carousel-next aria-controls="cap-gallery-carousel" aria-label="Immagine successiva"><span aria-hidden="true">›</span></button>
     </div>
   </div>
 </section>'''
-body = cap_hero + f'<div class="catalog-intro container"><p>{LOREM}</p></div>' + triptych
-body += f'<section class="cap-materials container" aria-labelledby="materials-title"><h2 class="section-title" id="materials-title">Etichettatura e materiali per il punto vendita</h2><div class="tech-blocks"><section class="tech-block" aria-labelledby="label-title"><h3 id="label-title">Etichettatura</h3><div class="tech-row"><div class="company-copy"><p>{LOREM}</p><p>{MORE}</p></div><div class="tech-media">{label_img}</div></div></section>{cap_gallery}</div></section>'
-body += f'<section class="service-range container" aria-labelledby="cap-range-title"><h2 class="section-title" id="cap-range-title">Gamma di piante Capolavoro!</h2><p class="reference-note">Selezione e immagini dimostrative.</p>{range_grid()}</section><div class="container cap-cta">{cta()}</div>'
+body = cap_hero + f'<div class="catalog-intro container copy-aligned"><p>{LOREM}</p></div>' + triptych
+body += f'<section class="cap-materials container" aria-labelledby="materials-title"><h2 class="section-title" id="materials-title">Etichettatura e materiali per il punto vendita</h2><div class="tech-blocks"><section class="tech-block" aria-labelledby="label-title"><h3 id="label-title">Etichettatura</h3><div class="tech-row"><div class="company-copy"><p>{LOREM}</p><p>{MORE}</p></div><div class="tech-media">{label_img}</div></div></section></div></section>{cap_gallery}'
+body += f'<section class="service-range container" aria-labelledby="cap-range-title"><h2 class="section-title" id="cap-range-title">Gamma di piante Capolavoro!</h2><p class="reference-note">Selezione e immagini dimostrative.</p>{range_grid()}</section><div class="container cap-cta">{cta(" banner-ink")}</div>'
 page('capolavoro.html', 'Capolavoro!', body, section='capolavoro')
 
 # Shared destinations: make every existing page enter the real route.

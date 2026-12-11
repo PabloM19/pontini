@@ -35,8 +35,17 @@ function check(value, message) { assert.ok(value, message); }
       assert.equal(doc.emptyButtons, 0, `${file}: unlabeled controls`);
       assert.equal(new Set(doc.ids).size, doc.ids.length, `${file}: duplicate IDs`);
       const credit = p.locator('.site-footer .footer-credit');
-      assert.equal(await credit.innerText(), '© Copyright Consorzio Vivai Pontini. Fotografie di piante e sviluppo web: Floramedia');
-      assert.equal(await credit.getByRole('link', {name:'Floramedia', exact:true}).getAttribute('href'), 'https://floramedia.es');
+      assert.equal(await credit.innerText(), '© 2026 Consorzio Vivai Pontini | Fotografie di piante e sviluppo web: Floramedia');
+      assert.equal(await credit.getByRole('link', {name:'Floramedia', exact:true}).getAttribute('href'), 'https://floramedia.it/');
+      const trail = p.locator('.breadcrumbs');
+      assert.equal(await trail.count(), file === 'index.html' ? 0 : 1);
+      if (file !== 'index.html') {
+        const breadcrumbs = JSON.parse(await p.locator('script[type="application/ld+json"]').textContent());
+        assert.equal(breadcrumbs['@type'], 'BreadcrumbList');
+        assert.equal(breadcrumbs.itemListElement.length, await trail.locator('li').count());
+        assert.equal(breadcrumbs.itemListElement.at(-1).name, await trail.locator('li[aria-current="page"]').textContent());
+        assert.equal(await trail.locator('li[aria-current="page"] a').count(), 0);
+      }
       for (const [selector, count] of Object.entries(entry.sections)) {
         assert.equal(await p.locator(selector).count(), count, `${file}: ${selector}`);
       }
@@ -71,16 +80,21 @@ function check(value, message) { assert.ok(value, message); }
         const state = await p.evaluate(() => ({
           overflow: document.documentElement.scrollWidth > innerWidth,
           broken: [...document.images].some(i => !i.complete || !i.naturalWidth),
-          sidebar: document.querySelector('.company-sidebar') ? getComputedStyle(document.querySelector('.company-sidebar')).position : null,
+          sidebar: document.querySelector('.company-sidebar .sidebar-panel') ? getComputedStyle(document.querySelector('.company-sidebar .sidebar-panel')).position : null,
           cardColumns: document.querySelector('.product-grid') ? getComputedStyle(document.querySelector('.product-grid')).gridTemplateColumns.split(' ').length : null
         }));
         check(!state.overflow && !state.broken, `${file}: layout/assets at ${width}`);
         if (width <= 600 && state.cardColumns) assert.equal(state.cardColumns, 1, `${file}: mobile plant cards`);
         if (state.sidebar) {
           assert.equal(state.sidebar, width > 960 ? 'sticky' : 'static', `${file}: sidebar at ${width}`);
+          assert.equal(await p.locator('.sidebar-brand').isVisible(), width > 960);
           if (width > 960) {
             await p.evaluate(() => scrollTo(0, 400));
-            check(Math.abs(await p.locator('.company-sidebar').evaluate(e => e.getBoundingClientRect().top) - 24) < 2, `${file}: sticky position`);
+            check(await p.evaluate(() => {
+              const header = document.querySelector('.site-header').getBoundingClientRect();
+              const sidebar = document.querySelector('.company-sidebar .sidebar-panel').getBoundingClientRect();
+              return header.top === 0 && Math.abs(sidebar.top - header.bottom - 16) < 2;
+            }), `${file}: sticky position below header`);
             await p.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
             check(await p.evaluate(() => document.querySelector('.company-sidebar').getBoundingClientRect().bottom <= document.querySelector('footer').getBoundingClientRect().top), `${file}: sidebar overlaps footer`);
           }
@@ -183,7 +197,7 @@ function check(value, message) { assert.ok(value, message); }
       await p.setViewportSize({width:390,height:844}); await p.goto(base+file);
       await p.locator('.menu-toggle').click();
       assert.equal(await p.locator('.menu-toggle').getAttribute('aria-expanded'),'true');
-      for(const name of ['Chi siamo','Prodotti','Servizi']) {
+      for(const name of ['Chi siamo','Prodotti','Per chi lavoriamo']) {
         const control=p.getByRole('button',{name:`Apri sottomenu ${name}`,exact:true});
         await control.click(); assert.equal(await control.getAttribute('aria-expanded'),'true');
         const id=await control.getAttribute('aria-controls');
@@ -209,13 +223,18 @@ function check(value, message) { assert.ok(value, message); }
     check(!await p.locator('#contact-name').evaluate(e=>e.validity.valid),'Required name');
     await p.locator('#contact-name').fill('Prova locale');
     await p.locator('#contact-email').fill('non-email');
-    await p.locator('#contact-subject').fill('Prova');
     await p.locator('#contact-message').fill('Messaggio dimostrativo');
     check(!await p.locator('#contact-email').evaluate(e=>e.validity.valid),'Email validation');
-    await p.locator('#contact-email').fill('preview@example.com'); await p.locator('[name=privacy]').check();
+    await p.locator('#contact-email').fill('preview@example.com');
+    await p.locator('[name=privacy]').check();
+    check(await p.locator('#contact-company').evaluate(e => e.validity.valueMissing), 'Required company');
+    await p.locator('#contact-form button[type=submit]').click();
+    assert.equal(await p.locator('.form-status').textContent(), '');
+    await p.locator('#contact-company').fill('Azienda di prova');
+    assert.equal(await p.locator('#contact-subject').inputValue(), '');
     await p.locator('#contact-form button[type=submit]').click();
     check((await p.locator('.form-status').innerText()).includes('non è stato inviato'),'Local-only submit');
-    report.interactions.push('Contact form focus, privacy dialog, validation and demonstrative non-sending submission');
+    report.interactions.push('Contact form focus, privacy dialog, required company, optional subject and demonstrative non-sending submission');
 
     await p.setViewportSize({width:667,height:375});
     await p.goto(base+'capolavoro.html');
@@ -244,7 +263,8 @@ function check(value, message) { assert.ok(value, message); }
     await p.goto(base+'ortensia.html');
     await p.evaluate(() => window.scrollTo({top:750, behavior:'instant'}));
     const plantIndex = p.locator('.plant-sidebar .sidebar-panel');
-    check(Math.abs((await plantIndex.boundingBox()).y - 24) < 2, 'Short-screen plant index stays sticky');
+    const header = await p.locator('.site-header').boundingBox();
+    check(Math.abs((await plantIndex.boundingBox()).y - header.height - 16) < 2, 'Short-screen plant index stays below the header');
     const bounds = await plantIndex.boundingBox();
     await p.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
     await p.mouse.wheel(0, 195);

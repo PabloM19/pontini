@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Garden Center</title>
+  <desc id="desc">Icono lineal de tienda para Garden Center.</desc>
+  <g fill="none" stroke="#B0943D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 45 H98"/>
+    <path d="M36 45 L31 60 C31 66 36 70 42 70 C46 70 50 67 52 64 C54 67 58 70 64 70 C70 70 74 67 76 64 C78 67 82 70 86 70 C92 70 97 66 97 60 L92 45"/>
+    <path d="M37 70 V95 H91 V70"/>
+    <path d="M53 95 V80 C53 75 57 72 64 72 C71 72 75 75 75 80 V95"/>
+  </g>
+</svg>

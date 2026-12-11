@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Capa_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 128 128">
+  <!-- Generator: Adobe Illustrator 31.0.0, SVG Export Plug-In . SVG Version: 2.1.5 Build 84)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: none;
+        stroke: #b0943d;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 3px;
+      }
+    </style>
+  </defs>
+  <circle class="st0" cx="64" cy="64" r="56"/>
+  <g>
+    <circle class="st0" cx="64" cy="48.94" r="13.5"/>
+    <circle class="st0" cx="41.51" cy="55.69" r="9"/>
+    <circle class="st0" cx="86.49" cy="55.69" r="9"/>
+    <path class="st0" d="M41.51,90.56c0-11.25,8.99-19.12,22.49-19.12s22.49,7.87,22.49,19.12"/>
+    <path class="st0" d="M25.76,88.31c0-9,6.75-15.75,16.87-15.75"/>
+    <path class="st0" d="M102.24,88.31c0-9-6.75-15.75-16.87-15.75"/>
+  </g>
+</svg>

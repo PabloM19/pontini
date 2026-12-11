@@ -1,4 +1,7 @@
 const header = document.querySelector('.site-header');
+new ResizeObserver(() => {
+  document.documentElement.style.setProperty('--header-height', `${header.offsetHeight}px`);
+}).observe(header);
 const menuButton = document.querySelector('.menu-toggle');
 const dropdowns = [...document.querySelectorAll('.dropdown')];
 function closeDropdowns(except) {
@@ -27,12 +30,12 @@ dropdowns.forEach(item => {
     button.setAttribute('aria-expanded', String(open));
   };
   button.addEventListener('click', () => { setOpen(openedByHover || !item.classList.contains('open')); openedByHover = false; });
-  item.addEventListener('mouseenter', () => { if (matchMedia('(hover: hover) and (min-width: 1001px)').matches) { setOpen(true); openedByHover = true; } });
-  item.addEventListener('mouseleave', () => { if (matchMedia('(hover: hover) and (min-width: 1001px)').matches) { setOpen(false); openedByHover = false; } });
+  item.addEventListener('mouseenter', () => { if (matchMedia('(hover: hover) and (min-width: 1101px)').matches) { setOpen(true); openedByHover = true; } });
+  item.addEventListener('mouseleave', () => { if (matchMedia('(hover: hover) and (min-width: 1101px)').matches) { setOpen(false); openedByHover = false; } });
   item.addEventListener('focusout', event => {
     // On mobile, collapsing a group during pointer focus moves the next button
     // before its click can finish. Explicit controls close the accordion there.
-    if (matchMedia('(min-width: 1001px)').matches && !item.contains(event.relatedTarget)) setOpen(false);
+    if (matchMedia('(min-width: 1101px)').matches && !item.contains(event.relatedTarget)) setOpen(false);
   });
 });
 document.addEventListener('click', event => {
@@ -49,7 +52,7 @@ document.addEventListener('keydown', event => {
   closeMenu();
   focusTarget.focus();
 });
-matchMedia('(min-width: 1001px)').addEventListener('change', closeMenu);
+matchMedia('(min-width: 1101px)').addEventListener('change', closeMenu);
 
 const dialog = document.getElementById('preview-dialog');
 const content = document.getElementById('dialog-content');
@@ -57,8 +60,7 @@ const info = {
   'video-ortensie': ['Ortensie prefinite', 'Video in preparazione.', 'Il video dedicato alla coltivazione delle ortensie sarà inserito dopo la consegna del materiale definitivo.'],
   'video-capolavoro': ['Capolavoro!', 'The Art of Italian Plants', 'Il video dedicato al marchio Capolavoro! sarà inserito prossimamente.'],
   disponibilita: ['Disponibilità settimanale', 'Elenco in aggiornamento.', 'Il collegamento al servizio di disponibilità settimanale sarà inserito prossimamente. Per conoscere le piante disponibili puoi contattarci ai recapiti qui sotto.'],
-  'download-catalogo': ['Download catalogo', 'Catalogo in preparazione.', 'Il catalogo PDF sarà disponibile prossimamente. Nel frattempo puoi richiedere informazioni al Consorzio.'],
-  'contatto-team': ['Contatti del team', 'Recapiti in aggiornamento.', 'I nomi, i ruoli e i recapiti individuali saranno inseriti prossimamente. Nel frattempo puoi contattare il Consorzio ai recapiti generali qui sotto.'],
+  'download-catalogo': ['Scarica il catalogo', 'Catalogo in preparazione.', 'Il catalogo PDF sarà disponibile prossimamente. Nel frattempo puoi richiedere informazioni al Consorzio.'],
   'video-acqua': ['Riutilizzo dell’acqua di irrigazione', 'Video in preparazione.', 'Il video dedicato al riutilizzo dell’acqua sarà inserito prossimamente.'],
   'video-irrigazione': ['Sistema a flusso e riflusso', 'Video in preparazione.', 'Il video dedicato al sistema di irrigazione sarà inserito prossimamente.'],
   'video-rfid': ['Gestione e logistica RFID', 'Video in preparazione.', 'Il video dedicato alla gestione delle scorte e delle spedizioni sarà inserito prossimamente.'],
@@ -90,7 +92,7 @@ function openDialog(html, trigger, { gallery = false } = {}) {
   dialog.classList.toggle('gallery-dialog', gallery);
   returnFocus = trigger;
   if (header.contains(returnFocus)) {
-    returnFocus = matchMedia('(max-width: 1000px)').matches ? menuButton : (returnFocus.closest('.dropdown')?.querySelector('.submenu-toggle') || returnFocus);
+    returnFocus = matchMedia('(max-width: 1100px)').matches ? menuButton : (returnFocus.closest('.dropdown')?.querySelector('.submenu-toggle') || returnFocus);
     closeMenu();
   }
   content.innerHTML = html;
@@ -123,14 +125,47 @@ dialog.addEventListener('close', () => {
 // A single accessible lightbox covers real photographs and missing-image slots.
 let lightboxItems = [];
 let lightboxIndex = 0;
+const lightboxSize = new ResizeObserver(updateLightboxZoom);
+dialog.addEventListener('close', () => lightboxSize.disconnect());
+
+function updateLightboxZoom() {
+  const media = document.getElementById('lightbox-media');
+  if (!dialog.open || !media) return;
+  const image = media.querySelector('img');
+  const zoom = dialog.querySelector('.lightbox-zoom');
+  zoom.disabled = !image?.naturalWidth ||
+    (image.naturalWidth <= media.clientWidth && image.naturalHeight <= media.clientHeight);
+  if (zoom.disabled) setLightboxZoom(false);
+}
+
+function setLightboxZoom(active) {
+  const media = document.getElementById('lightbox-media');
+  const zoom = dialog.querySelector('.lightbox-zoom');
+  media.classList.toggle('is-zoomed', active);
+  zoom.setAttribute('aria-pressed', String(active));
+  media.tabIndex = active ? 0 : -1;
+  const image = media.querySelector('img');
+  if (active) {
+    image.style.width = `${image.naturalWidth}px`;
+    media.scrollLeft = (media.scrollWidth - media.clientWidth) / 2;
+    media.scrollTop = (media.scrollHeight - media.clientHeight) / 2;
+  } else {
+    image?.style.removeProperty('width');
+    media.scrollTo(0, 0);
+    if (document.activeElement === media) dialog.querySelector('.dialog-close').focus();
+  }
+}
+
 function showLightboxItem() {
   const item = lightboxItems[lightboxIndex];
   const media = document.getElementById('lightbox-media');
+  setLightboxZoom(false);
   media.replaceChildren();
   if (item.image) {
     const img = document.createElement('img');
-    img.src = item.image;
     img.alt = item.name;
+    img.addEventListener('load', updateLightboxZoom);
+    img.src = item.image;
     media.append(img);
   } else {
     const placeholder = document.createElement('div');
@@ -148,6 +183,7 @@ function showLightboxItem() {
   document.getElementById('dialog-title').textContent = item.name;
   const counter = document.getElementById('lightbox-counter');
   if (counter) counter.textContent = `${lightboxIndex + 1} / ${lightboxItems.length}`;
+  updateLightboxZoom();
 }
 function moveLightbox(step) {
   lightboxIndex = (lightboxIndex + step + lightboxItems.length) % lightboxItems.length;
@@ -162,13 +198,28 @@ function openLightbox(items, index, trigger) {
     <p id="lightbox-counter" role="status"></p>
     <button type="button" aria-label="Immagine successiva" data-lightbox-step="1">›</button>
   </div>` : '';
-  openDialog(`<div class="lightbox-body">
-    <div id="lightbox-media"></div>
-    <div class="lightbox-caption"><h2 id="dialog-title"></h2>${note ? '<p></p>' : ''}</div>
-  </div>${controls}`, trigger, { gallery: true });
+  openDialog(`<div id="lightbox-media" role="region" aria-label="Fotografia" tabindex="-1"></div>
+    <div class="lightbox-bar">
+      <div class="lightbox-caption"><h2 id="dialog-title"></h2>${note ? '<p></p>' : ''}</div>
+      <div class="lightbox-tools">
+        ${controls}
+        <button type="button" class="lightbox-zoom" aria-controls="lightbox-media" aria-pressed="false" disabled>Ingrandisci 1:1</button>
+      </div>
+    </div>`, trigger, { gallery: true });
   if (note) dialog.querySelector('.lightbox-caption p').textContent = note;
+  const media = document.getElementById('lightbox-media');
+  const zoom = dialog.querySelector('.lightbox-zoom');
+  zoom.addEventListener('click', () => {
+    setLightboxZoom(zoom.getAttribute('aria-pressed') === 'false');
+  });
+  media.addEventListener('click', event => {
+    if (event.target.matches('img') && !zoom.disabled && zoom.getAttribute('aria-pressed') === 'false') {
+      setLightboxZoom(true);
+    }
+  });
   dialog.querySelectorAll('[data-lightbox-step]').forEach(button => button.addEventListener('click', () => moveLightbox(Number(button.dataset.lightboxStep))));
   showLightboxItem();
+  lightboxSize.observe(media);
 }
 document.querySelectorAll('[data-lightbox-group]').forEach(button => {
   button.addEventListener('click', () => {
@@ -180,7 +231,7 @@ document.querySelectorAll('[data-gallery-image]').forEach(button => {
   button.addEventListener('click', () => openLightbox([{ name: button.dataset.galleryAlt, image: button.dataset.galleryImage }], 0, button));
 });
 dialog.addEventListener('keydown', event => {
-  if (lightboxItems.length < 2) return;
+  if (lightboxItems.length < 2 || event.target.matches('#lightbox-media.is-zoomed')) return;
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
     event.preventDefault();
     moveLightbox(event.key === 'ArrowLeft' ? -1 : 1);
@@ -198,6 +249,18 @@ document.querySelectorAll('[data-photo-carousel]').forEach(carousel => {
   const maxScroll = () => Math.max(0, track.scrollWidth - track.clientWidth);
 
   function updateNavigation() {
+    const scrollable = maxScroll() > 2;
+    if (navigation.hidden === scrollable) {
+      navigation.hidden = !scrollable;
+      if (scrollable) {
+        carousel.setAttribute('aria-roledescription', 'carosello');
+        track.tabIndex = 0;
+      } else {
+        carousel.removeAttribute('aria-roledescription');
+        track.removeAttribute('tabindex');
+      }
+    }
+    if (!scrollable) return;
     const left = track.scrollLeft;
     const right = left + track.clientWidth;
     const visible = slides.flatMap((slide, index) =>
@@ -212,7 +275,6 @@ document.querySelectorAll('[data-photo-carousel]').forEach(carousel => {
     }
     previous.setAttribute('aria-disabled', String(left <= 2));
     next.setAttribute('aria-disabled', String(left >= maxScroll() - 2));
-    navigation.hidden = maxScroll() <= 2;
   }
 
   function goTo(left) {
