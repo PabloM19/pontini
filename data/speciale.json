@@ -3,7 +3,7 @@
     "slug": "dipladenia",
     "name": "Dipladenia",
     "botanical": "Mandevilla",
-    "image": null,
+    "image": "prodotti/schede/dipladenia.jpg",
     "stats": [
       "+ 350.000",
       "+ 250.000",
@@ -24,7 +24,7 @@
     "slug": "monstera",
     "name": "Monstera",
     "botanical": "Monstera",
-    "image": null,
+    "image": "prodotti/schede/monstera.jpg",
     "stats": [
       "—",
       "—",
@@ -50,7 +50,7 @@
     "slug": "phalaenopsis",
     "name": "Phalaenopsis",
     "botanical": "Phalaenopsis",
-    "image": null,
+    "image": "prodotti/schede/phalaenopsis.jpg",
     "stats": [
       "—",
       "—",

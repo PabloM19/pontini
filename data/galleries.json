@@ -2,95 +2,347 @@
   "piante-verdi": [
     {
       "name": "Pothos",
-      "image": "pothos.webp",
-      "reference_only": true
+      "image": "prodotti/galleria/pothos-14269313.jpg",
+      "width": 1000,
+      "height": 1500
     },
     {
       "name": "Monstera",
-      "image": null,
-      "reference_only": true
+      "image": "prodotti/galleria/monstera-60011662.jpg",
+      "width": 1000,
+      "height": 1500
     },
     {
       "name": "Spathiphyllum",
-      "image": null,
-      "reference_only": true
-    },
-    {
-      "name": "Anthurium",
-      "image": "anthurium.webp",
-      "reference_only": true
+      "image": "prodotti/galleria/spathiphyllum-14237131.jpg",
+      "width": 1000,
+      "height": 1501
     },
     {
       "name": "Sansevieria",
-      "image": "sansevieria-riferimento.png",
-      "reference_only": true
+      "image": "prodotti/galleria/sansevieria-60043255.jpg",
+      "width": 1000,
+      "height": 1500
     },
     {
       "name": "Zamioculcas",
-      "image": null,
-      "reference_only": true
+      "image": "prodotti/galleria/zamioculcas-14245244.jpg",
+      "width": 1000,
+      "height": 1500
+    },
+    {
+      "name": "Aglaonema",
+      "image": "prodotti/galleria/aglaonema-14252341.jpg",
+      "width": 1000,
+      "height": 1500
+    },
+    {
+      "name": "Aptenia",
+      "image": "prodotti/galleria/aptenia-14252327.jpg",
+      "width": 1000,
+      "height": 1331
+    },
+    {
+      "name": "Beaucarnea",
+      "image": "prodotti/galleria/beaucarnea-14133043.jpg",
+      "width": 1000,
+      "height": 1503
+    },
+    {
+      "name": "Cactus",
+      "image": "prodotti/galleria/cactus-14259854.jpg",
+      "width": 1000,
+      "height": 1500
+    },
+    {
+      "name": "Chamaedorea",
+      "image": "prodotti/galleria/chamaedorea-14245221.jpg",
+      "width": 1000,
+      "height": 1500
+    },
+    {
+      "name": "Chlorophytum",
+      "image": "prodotti/galleria/chlorophytum-14236971.jpg",
+      "width": 1000,
+      "height": 1500
     },
     {
       "name": "Dieffenbachia",
-      "image": null,
-      "reference_only": true
+      "image": "prodotti/galleria/dieffenbachia-14264313.jpg",
+      "width": 1000,
+      "height": 1500
+    },
+    {
+      "name": "Dracaena",
+      "image": "prodotti/galleria/dracaena-14133458.jpg",
+      "width": 1000,
+      "height": 1503
+    },
+    {
+      "name": "Ederina",
+      "image": "prodotti/galleria/ederina-60006665.jpg",
+      "width": 1000,
+      "height": 1498
+    },
+    {
+      "name": "Epipremnum",
+      "image": "prodotti/galleria/epipremnum-14244983.jpg",
+      "width": 1000,
+      "height": 1500
+    },
+    {
+      "name": "Ficus",
+      "image": "prodotti/galleria/ficus-60019268.jpg",
+      "width": 1000,
+      "height": 1500
+    },
+    {
+      "name": "Graminacee",
+      "image": "prodotti/galleria/graminacee-60009360.jpg",
+      "width": 1000,
+      "height": 1498
+    },
+    {
+      "name": "Hoya",
+      "image": "prodotti/galleria/hoya-14240524.jpg",
+      "width": 1000,
+      "height": 1503
+    },
+    {
+      "name": "Kentia",
+      "image": "prodotti/galleria/kentia-14245240.jpg",
+      "width": 1000,
+      "height": 1500
+    },
+    {
+      "name": "Nephrolepis",
+      "image": "prodotti/galleria/nephrolepis-14120021.jpg",
+      "width": 1000,
+      "height": 1503
+    },
+    {
+      "name": "Pachira",
+      "image": "prodotti/galleria/pachira-14237095.jpg",
+      "width": 1000,
+      "height": 1500
     },
     {
       "name": "Philodendron",
-      "image": null,
-      "reference_only": true
+      "image": "prodotti/galleria/philodendron-60024630.jpg",
+      "width": 1000,
+      "height": 1500
     },
     {
-      "name": "Cactus e piante grasse",
-      "image": null,
-      "reference_only": true
+      "name": "Polystichum",
+      "image": "prodotti/galleria/polystichum-14295415.jpg",
+      "width": 1000,
+      "height": 1500
+    },
+    {
+      "name": "Sansevieria Laurentii",
+      "image": "prodotti/galleria/sansevieria-laurentii-14303720.jpg",
+      "width": 1000,
+      "height": 1498
+    },
+    {
+      "name": "Schefflera",
+      "image": "prodotti/galleria/schefflera-60018020.jpg",
+      "width": 1000,
+      "height": 1500
+    },
+    {
+      "name": "Scindapsus",
+      "image": "prodotti/galleria/scindapsus-14233694.jpg",
+      "width": 1000,
+      "height": 1501
+    },
+    {
+      "name": "Syngonium",
+      "image": "prodotti/galleria/syngonium-60011471.jpg",
+      "width": 1000,
+      "height": 1500
+    },
+    {
+      "name": "Tradescantia",
+      "image": "prodotti/galleria/tradescantia-60033536.jpg",
+      "width": 1000,
+      "height": 1500
+    },
+    {
+      "name": "Trichodiadema",
+      "image": "prodotti/galleria/trichodiadema-14201768.jpg",
+      "width": 1000,
+      "height": 1500
     }
   ],
   "piante-da-fiore": [
     {
       "name": "Ortensia",
-      "image": "ortensia.webp",
-      "reference_only": true
+      "image": "prodotti/galleria/ortensia-60047419.jpg",
+      "width": 1000,
+      "height": 1500
     },
     {
       "name": "Anthurium",
-      "image": "anthurium.webp",
-      "reference_only": true
+      "image": "prodotti/galleria/anthurium-14259821.jpg",
+      "width": 1000,
+      "height": 1500
     },
     {
       "name": "Dipladenia",
-      "image": null,
-      "reference_only": true
+      "image": "prodotti/galleria/dipladenia-60006847.jpg",
+      "width": 1000,
+      "height": 1498
     },
     {
       "name": "Phalaenopsis",
-      "image": null,
-      "reference_only": true
+      "image": "prodotti/galleria/phalaenopsis-14330719.jpg",
+      "width": 1000,
+      "height": 1498
     },
     {
-      "name": "Ortensia",
-      "image": "ortensia.webp",
-      "reference_only": true
+      "name": "Adenium",
+      "image": "prodotti/galleria/adenium-14252198.jpg",
+      "width": 1000,
+      "height": 1500
     },
     {
-      "name": "Anthurium",
-      "image": "anthurium.webp",
-      "reference_only": true
+      "name": "Barba di Giove",
+      "image": "prodotti/galleria/barba-di-giove-14317620.jpg",
+      "width": 1000,
+      "height": 1500
     },
     {
-      "name": "Dipladenia",
-      "image": null,
-      "reference_only": true
+      "name": "Begonia",
+      "image": "prodotti/galleria/begonia-14253770.jpg",
+      "width": 1000,
+      "height": 1500
     },
     {
-      "name": "Phalaenopsis",
-      "image": null,
-      "reference_only": true
+      "name": "Bougainvillea",
+      "image": "prodotti/galleria/bougainvillea-14253688.jpg",
+      "width": 1000,
+      "height": 1500
     },
     {
-      "name": "Ortensia",
-      "image": "ortensia.webp",
-      "reference_only": true
+      "name": "Calla",
+      "image": "prodotti/galleria/calla-60002113.jpg",
+      "width": 1000,
+      "height": 1498
+    },
+    {
+      "name": "Cyclamen",
+      "image": "prodotti/galleria/cyclamen-14261264.jpg",
+      "width": 1000,
+      "height": 1500
+    },
+    {
+      "name": "Cymbidium",
+      "image": "prodotti/galleria/cymbidium-14230944.jpg",
+      "width": 1000,
+      "height": 1501
+    },
+    {
+      "name": "Gardenia",
+      "image": "prodotti/galleria/gardenia-14328114.jpg",
+      "width": 1000,
+      "height": 1500
+    },
+    {
+      "name": "Garofanino",
+      "image": "prodotti/galleria/garofanino-60038800.jpg",
+      "width": 1000,
+      "height": 1500
+    },
+    {
+      "name": "Gazania",
+      "image": "prodotti/galleria/gazania-60046767.jpg",
+      "width": 1000,
+      "height": 1500
+    },
+    {
+      "name": "Geranio",
+      "image": "prodotti/galleria/geranio-16206500.jpg",
+      "width": 1000,
+      "height": 1500
+    },
+    {
+      "name": "Hibiscus",
+      "image": "prodotti/galleria/hibiscus-60028702.jpg",
+      "width": 1000,
+      "height": 1500
+    },
+    {
+      "name": "Impatiens",
+      "image": "prodotti/galleria/impatiens-14271379.jpg",
+      "width": 1000,
+      "height": 1500
+    },
+    {
+      "name": "Kalanchoe",
+      "image": "prodotti/galleria/kalanchoe-14256125.jpg",
+      "width": 1000,
+      "height": 1500
+    },
+    {
+      "name": "Kalanchoe",
+      "image": "prodotti/galleria/kalanchoe-60040586.jpg",
+      "width": 1000,
+      "height": 1500
+    },
+    {
+      "name": "Lantana",
+      "image": "prodotti/galleria/lantana-60033106.jpg",
+      "width": 1000,
+      "height": 1500
+    },
+    {
+      "name": "Mesembriantemo",
+      "image": "prodotti/galleria/mesembriantemo-14311321.jpg",
+      "width": 1000,
+      "height": 1498
+    },
+    {
+      "name": "Ornithogalum",
+      "image": "prodotti/galleria/ornithogalum-14283624.jpg",
+      "width": 1000,
+      "height": 1503
+    },
+    {
+      "name": "Poinsettia",
+      "image": "prodotti/galleria/poinsettia-14119258.jpg",
+      "width": 1000,
+      "height": 1503
+    },
+    {
+      "name": "Princettia",
+      "image": "prodotti/galleria/princettia-14230196.jpg",
+      "width": 1000,
+      "height": 1501
+    },
+    {
+      "name": "Rose",
+      "image": "prodotti/galleria/rose-60036146.jpg",
+      "width": 1000,
+      "height": 1500
+    },
+    {
+      "name": "Strelitzia",
+      "image": "prodotti/galleria/strelitzia-14313537.jpg",
+      "width": 1000,
+      "height": 1498
+    },
+    {
+      "name": "Sunpatiens",
+      "image": "prodotti/galleria/sunpatiens-60042204.jpg",
+      "width": 1000,
+      "height": 1500
+    },
+    {
+      "name": "Surfinia",
+      "image": "prodotti/galleria/surfinia-60021631.jpg",
+      "width": 1000,
+      "height": 1500
     }
   ]
 }

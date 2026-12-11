@@ -66,30 +66,25 @@ for original, name in [('p14-I2.jpg', 'logistica-europa.jpg')]:
     shutil.copy(ROOT / 'investigacion/wireframe/resources' / original, ROOT / 'assets' / name)
 shutil.copy(ROOT / 'investigacion/brand/recursos-referencia/p31-Im0.png', ROOT / 'assets/sansevieria-riferimento.png')
 
-green_names = ['Beaucarnea', 'Ficus', 'Dracaena', 'Sansevieria', 'Spathiphyllum', 'Strelitzia', 'Beaucarnea', 'Ficus', 'Dracaena']
-flower_names = ['Ortensia', 'Anthurium', 'Dipladenia', 'Phalaenopsis', 'Ortensia', 'Anthurium', 'Dipladenia', 'Phalaenopsis', 'Ortensia']
-galleries = {}
-for slug, title, names, values in [
-    ('piante-verdi', 'Piante verdi', green_names, ['1.100', '270.000', '43']),
-    ('piante-da-fiore', 'Piante da fiore', flower_names, ['—', '—', '—'])
+galleries = json.loads((ROOT / 'data/galleries.json').read_text())
+for slug, title, values in [
+    ('piante-verdi', 'Piante verdi', ['1.100', '270.000', '43']),
+    ('piante-da-fiore', 'Piante da fiore', ['—', '—', '—'])
 ]:
-    items = []
-    for i, name in enumerate(names):
-        image = ('sansevieria-riferimento.png' if name == 'Sansevieria' else None) if slug == 'piante-verdi' else {'Ortensia': 'ortensia.webp', 'Anthurium': 'anthurium.webp'}.get(name)
-        items.append({'name': name, 'image': image, 'reference_only': True})
-    galleries[slug] = items
+    items = galleries[slug]
     stats = '<dl class="numbers company-numbers">' + ''.join(
         f'<div><span class="round-icon"><svg aria-hidden="true"><use href="#{icon}"/></svg></span><dt>{value}</dt><dd>{label}</dd></div>'
         for value, icon, label in zip(values, ['i-field', 'i-leaf', 'i-greenhouse'], ['m² di superficie<br>produttiva', 'piante prodotte<br>ogni anno', 'formati<br>disponibili'])
     ) + '</dl>'
     cards = ''
-    for i, item in enumerate(items):
-        media = f'<img src="assets/{item["image"]}" alt="" loading="lazy">' if item['image'] else placeholder(item['name']).replace('<div ', '<span ').replace('</div>', '</span>')
-        cards += f'<button class="category-plant" data-lightbox-group="{slug}" data-lightbox-name="{item["name"]}" data-lightbox-image="{("assets/" + item["image"]) if item["image"] else ""}" aria-label="Apri immagine di {item["name"]}, posizione {i+1}"><span class="category-plant-media">{media}</span><span class="category-plant-name">{item["name"]}</span></button>'
+    for i, item in enumerate(items, start=1):
+        image = f'assets/{escape(item["image"])}'
+        name = escape(item['name'])
+        media = f'<img src="{image}" width="{item["width"]}" height="{item["height"]}" alt="" loading="lazy" decoding="async">'
+        cards += f'<button class="category-plant" type="button" data-lightbox-group="{slug}" data-lightbox-name="{name}" data-lightbox-image="{image}" aria-label="Ingrandisci: {name}, foto {i} di {len(items)}"><span class="category-plant-media">{media}</span><span class="category-plant-name">{name}</span></button>'
     note = 'Valori del wireframe, da confermare.' if slug == 'piante-verdi' else 'Dati tecnici e selezione in aggiornamento.'
-    body = f'<h1>{title}</h1>{stats}<p class="plant-data-note">{note}</p><div class="company-copy category-intro"><p>{LOREM}</p></div><p class="reference-note">Selezione dimostrativa · Immagini di riferimento e segnaposto. Tocca una pianta per ingrandirla.</p><section class="category-gallery" aria-label="Galleria {title.lower()}">{cards}</section>{downloads()}{certs()}'
+    body = f'<h1>{title}</h1>{stats}<p class="plant-data-note">{note}</p><div class="company-copy category-intro"><p>{LOREM}</p></div><p class="reference-note">Seleziona una foto per ingrandirla.</p><section class="category-gallery" aria-label="Galleria {title.lower()}">{cards}</section>{downloads()}{certs()}'
     page(slug + '.html', title, body, with_sidebar=True)
-(ROOT / 'data/galleries.json').write_text(json.dumps(galleries, ensure_ascii=False, indent=2))
 
 plants = [('pothos', 'Pothos'), ('ortensia', 'Ortensia (Hydrangea)'), ('anthurium', 'Anthurium')]
 
@@ -131,7 +126,7 @@ for src, alt in [('azienda-coltivazione.webp', 'La coltivazione'), ('azienda-vas
     triptych += f'<figure><img src="assets/{src}" alt="{alt}, immagine di riferimento" loading="lazy"></figure>'
 triptych += '</div>'
 label_img = '<figure class="cap-label-image"><img src="assets/sansevieria-riferimento.png" alt="Esempio di etichetta Capolavoro! applicata a una Sansevieria, dal manuale di marca" loading="lazy"></figure>'
-cap_gallery = '''<section class="tech-block" aria-labelledby="cap-gallery-title">
+cap_gallery = '''<section class="tech-block" aria-labelledby="cap-gallery-title" data-lightbox-note="Immagine di riferimento · Contenuto provvisorio.">
   <h3 id="cap-gallery-title">Galleria Capolavoro!</h3>
   <p class="reference-note">Immagini di riferimento dal manuale di marca.</p>
   <div class="photo-carousel" data-photo-carousel role="group" aria-roledescription="carosello" aria-labelledby="cap-gallery-title">

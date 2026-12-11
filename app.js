@@ -40,11 +40,14 @@ document.addEventListener('click', event => {
   if (event.target.closest('nav a')) closeMenu();
 });
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && !dialog.open) {
-    const focusTarget = matchMedia('(max-width: 1000px)').matches ? menuButton : header.querySelector('.dropdown.open .submenu-toggle');
-    closeMenu();
-    focusTarget?.focus();
-  }
+  if (event.key !== 'Escape' || dialog.open) return;
+  const focusTarget = header.classList.contains('menu-open')
+    ? menuButton
+    : header.querySelector('.dropdown.open .submenu-toggle');
+  if (!focusTarget) return;
+  event.preventDefault();
+  closeMenu();
+  focusTarget.focus();
 });
 matchMedia('(min-width: 1001px)').addEventListener('change', closeMenu);
 
@@ -83,8 +86,8 @@ const plants = {
   anthurium: {name:'Anthurium',image:'anthurium.webp',copy:'Forme eleganti e colori intensi. Una presenza distintiva nella nostra selezione di piante ornamentali.'}
 };
 let returnFocus;
-function openDialog(html, trigger = document.activeElement) {
-  dialog.classList.remove('gallery-dialog');
+function openDialog(html, trigger, { gallery = false } = {}) {
+  dialog.classList.toggle('gallery-dialog', gallery);
   returnFocus = trigger;
   if (header.contains(returnFocus)) {
     returnFocus = matchMedia('(max-width: 1000px)').matches ? menuButton : (returnFocus.closest('.dropdown')?.querySelector('.submenu-toggle') || returnFocus);
@@ -96,14 +99,14 @@ function openDialog(html, trigger = document.activeElement) {
 }
 document.querySelectorAll('[data-info]').forEach(button => button.addEventListener('click', () => {
   const [title, lead, description] = info[button.dataset.info];
-  openDialog(`<p class="eyebrow">Vivai Pontini</p><h2 id="dialog-title">${title}</h2><p><strong>${lead}</strong></p><p>${description}</p><div class="dialog-links"><a href="mailto:info@vivaipontini.it">Scrivici</a><a href="tel:+390773852003">+39 0773 852003</a></div>`);
+  openDialog(`<p class="eyebrow">Vivai Pontini</p><h2 id="dialog-title">${title}</h2><p><strong>${lead}</strong></p><p>${description}</p><div class="dialog-links"><a href="mailto:info@vivaipontini.it">Scrivici</a><a href="tel:+390773852003">+39 0773 852003</a></div>`, button);
 }));
 document.querySelectorAll('[data-plant]').forEach(button => button.addEventListener('click', () => {
   const plant = plants[button.dataset.plant];
   const media = plant.image
     ? `<img class="dialog-image" src="assets/${plant.image}" alt="${plant.name}">`
     : '<div class="catalog-placeholder dialog-placeholder"><svg aria-hidden="true"><use href="#i-leaf"/></svg><span>Immagine da inserire</span></div>';
-  openDialog(`${media}<p class="eyebrow">Selezione di piante ornamentali</p><h2 id="dialog-title">${plant.name}</h2><p>${plant.copy}</p><p>La scheda completa sarà disponibile prossimamente. Contattaci per maggiori informazioni.</p><div class="dialog-links"><a href="mailto:info@vivaipontini.it">Richiedi informazioni</a></div>`);
+  openDialog(`${media}<p class="eyebrow">Selezione di piante ornamentali</p><h2 id="dialog-title">${plant.name}</h2><p>${plant.copy}</p><p>La scheda completa sarà disponibile prossimamente. Contattaci per maggiori informazioni.</p><div class="dialog-links"><a href="mailto:info@vivaipontini.it">Richiedi informazioni</a></div>`, button);
 }));
 document.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => {
@@ -143,17 +146,27 @@ function showLightboxItem() {
     media.append(placeholder);
   }
   document.getElementById('dialog-title').textContent = item.name;
-  document.getElementById('lightbox-counter').textContent = `${lightboxIndex + 1} / ${lightboxItems.length}`;
+  const counter = document.getElementById('lightbox-counter');
+  if (counter) counter.textContent = `${lightboxIndex + 1} / ${lightboxItems.length}`;
 }
 function moveLightbox(step) {
   lightboxIndex = (lightboxIndex + step + lightboxItems.length) % lightboxItems.length;
   showLightboxItem();
 }
 function openLightbox(items, index, trigger) {
-  openDialog('<div id="lightbox-media"></div><div class="lightbox-caption"><h2 id="dialog-title"></h2><p>Immagine di riferimento · Contenuto provvisorio.</p></div><div class="lightbox-controls"><button type="button" aria-label="Immagine precedente" data-lightbox-step="-1">‹</button><p id="lightbox-counter" role="status"></p><button type="button" aria-label="Immagine successiva" data-lightbox-step="1">›</button></div>', trigger);
   lightboxItems = items;
   lightboxIndex = index;
-  dialog.classList.add('gallery-dialog');
+  const note = trigger.closest('[data-lightbox-note]')?.dataset.lightboxNote;
+  const controls = items.length > 1 ? `<div class="lightbox-controls">
+    <button type="button" aria-label="Immagine precedente" data-lightbox-step="-1">‹</button>
+    <p id="lightbox-counter" role="status"></p>
+    <button type="button" aria-label="Immagine successiva" data-lightbox-step="1">›</button>
+  </div>` : '';
+  openDialog(`<div class="lightbox-body">
+    <div id="lightbox-media"></div>
+    <div class="lightbox-caption"><h2 id="dialog-title"></h2>${note ? '<p></p>' : ''}</div>
+  </div>${controls}`, trigger, { gallery: true });
+  if (note) dialog.querySelector('.lightbox-caption p').textContent = note;
   dialog.querySelectorAll('[data-lightbox-step]').forEach(button => button.addEventListener('click', () => moveLightbox(Number(button.dataset.lightboxStep))));
   showLightboxItem();
 }
@@ -167,7 +180,7 @@ document.querySelectorAll('[data-gallery-image]').forEach(button => {
   button.addEventListener('click', () => openLightbox([{ name: button.dataset.galleryAlt, image: button.dataset.galleryImage }], 0, button));
 });
 dialog.addEventListener('keydown', event => {
-  if (!lightboxItems.length) return;
+  if (lightboxItems.length < 2) return;
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
     event.preventDefault();
     moveLightbox(event.key === 'ArrowLeft' ? -1 : 1);

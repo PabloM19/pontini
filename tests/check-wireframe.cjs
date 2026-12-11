@@ -34,6 +34,9 @@ function check(value, message) { assert.ok(value, message); }
       assert.equal(doc.lang, 'it', `${file}: Italian`);
       assert.equal(doc.emptyButtons, 0, `${file}: unlabeled controls`);
       assert.equal(new Set(doc.ids).size, doc.ids.length, `${file}: duplicate IDs`);
+      const credit = p.locator('.site-footer .footer-credit');
+      assert.equal(await credit.innerText(), '© Copyright Consorzio Vivai Pontini. Fotografie di piante e sviluppo web: Floramedia');
+      assert.equal(await credit.getByRole('link', {name:'Floramedia', exact:true}).getAttribute('href'), 'https://floramedia.es');
       for (const [selector, count] of Object.entries(entry.sections)) {
         assert.equal(await p.locator(selector).count(), count, `${file}: ${selector}`);
       }
@@ -94,40 +97,53 @@ function check(value, message) { assert.ok(value, message); }
       }
       process.stdout.write(`Layout OK: ${file}\n`);
     }
-    // Full green/flower gallery sequences: placeholders and actual photos obey identical controls.
+    // Full green/flower gallery sequences, including each supplied image.
     for (const file of ['piante-verdi.html','piante-da-fiore.html']) {
+      const total = coverage[file].sections['.category-plant'];
       for (const width of [390,1440]) {
         await p.setViewportSize({width,height:900});
         await p.goto(base+file);
         const cards = p.locator('[data-lightbox-group]');
-        for(let i=0;i<9;i++) {
+        for(let i=0;i<total;i++) {
           const trigger=cards.nth(i);
           const name=await trigger.getAttribute('data-lightbox-name');
+          const thumbnail = trigger.locator('img');
+          const image = await thumbnail.getAttribute('src');
+          check(image.startsWith('assets/prodotti/galleria/'), `${file}: supplied gallery photo ${i}`);
+          assert.equal(await thumbnail.evaluate(img => getComputedStyle(img).objectFit), 'contain');
           await trigger.click();
           check(await p.locator('dialog').isVisible(), `${file}: lightbox ${i}`);
           assert.equal(await p.locator('#dialog-title').innerText(), name);
-          assert.equal(await p.locator('#lightbox-counter').innerText(), `${i+1} / 9`);
+          assert.equal(await p.locator('#lightbox-counter').innerText(), `${i+1} / ${total}`);
+          assert.equal(await p.locator('dialog img').getAttribute('src'), image);
           await p.keyboard.press('Escape');
           check(await trigger.evaluate(e => e===document.activeElement), `${file}: return focus`);
         }
         await cards.first().click();
         await p.getByRole('button',{name:'Immagine successiva',exact:true}).click();
-        assert.equal(await p.locator('#lightbox-counter').innerText(),'2 / 9');
+        assert.equal(await p.locator('#lightbox-counter').innerText(),`2 / ${total}`);
         await p.keyboard.press('ArrowRight');
-        assert.equal(await p.locator('#lightbox-counter').innerText(),'3 / 9');
+        assert.equal(await p.locator('#lightbox-counter').innerText(),`3 / ${total}`);
         await p.keyboard.press('ArrowLeft');
         await p.getByRole('button',{name:'Immagine precedente',exact:true}).click();
-        assert.equal(await p.locator('#lightbox-counter').innerText(),'1 / 9');
+        assert.equal(await p.locator('#lightbox-counter').innerText(),`1 / ${total}`);
         await p.getByRole('button',{name:'Immagine precedente',exact:true}).click();
-        assert.equal(await p.locator('#lightbox-counter').innerText(),'9 / 9');
+        assert.equal(await p.locator('#lightbox-counter').innerText(),`${total} / ${total}`);
         await p.screenshot({path:path.join(output,`${file.slice(0,-5)}-lightbox-${width}.png`)});
         await p.getByRole('button',{name:'Chiudi finestra',exact:true}).click();
       }
     }
-    report.interactions.push('18 gallery cards at desktop/mobile; previous, next, wrap, arrows, Escape and focus restoration');
+    report.interactions.push('57 gallery cards at desktop/mobile; previous, next, wrap, arrows, Escape and focus restoration');
     // Months communicate availability as static, accessible list items.
     for(const slug of ['pothos','ortensia','anthurium','dipladenia','monstera','phalaenopsis']) {
       await p.goto(base+slug+'.html');
+      const mainPhoto = p.locator('.plant-main-photo img');
+      assert.equal(await mainPhoto.getAttribute('src'), `assets/prodotti/schede/${slug}.jpg`);
+      await mainPhoto.evaluate(img => img.decode());
+      check(await mainPhoto.evaluate(img => {
+        const bounds = img.getBoundingClientRect();
+        return Math.abs(bounds.height - bounds.width * img.naturalHeight / img.naturalWidth) < 1;
+      }), `${slug}: product image keeps its native proportions`);
       for(let i=0;i<12;i++) {
         const month=p.locator('.availability-month').nth(i);
         check(await month.locator('.sr-only').textContent(), `${slug}: missing month label ${i}`);
@@ -178,6 +194,17 @@ function check(value, message) { assert.ok(value, message); }
     }
     report.interactions.push('Mobile hamburger and all three dropdowns on all 19 pages');
     await p.goto(base+'contatti.html');
+    const email = p.locator('#contact-email');
+    await email.scrollIntoViewIfNeeded();
+    await email.focus();
+    const formScroll = await p.evaluate(() => scrollY);
+    await p.keyboard.press('Escape');
+    check(await email.evaluate(el => el === document.activeElement), 'Escape with the menu closed keeps form focus');
+    assert.equal(await p.evaluate(() => scrollY), formScroll);
+    const privacy = p.locator('#contact-form [data-info="privacy"]');
+    await privacy.click();
+    await p.getByRole('button', {name:'Chiudi finestra', exact:true}).click();
+    await p.waitForFunction(() => document.activeElement === document.querySelector('#contact-form [data-info="privacy"]'));
     await p.locator('#contact-form button[type=submit]').click();
     check(!await p.locator('#contact-name').evaluate(e=>e.validity.valid),'Required name');
     await p.locator('#contact-name').fill('Prova locale');
@@ -188,10 +215,68 @@ function check(value, message) { assert.ok(value, message); }
     await p.locator('#contact-email').fill('preview@example.com'); await p.locator('[name=privacy]').check();
     await p.locator('#contact-form button[type=submit]').click();
     check((await p.locator('.form-status').innerText()).includes('non è stato inviato'),'Local-only submit');
-    report.interactions.push('Contact required/email validation and demonstrative non-sending submission');
-    // One extra short desktop viewport: the entire sidebar remains reachable by scrolling it.
-    await p.setViewportSize({width:1366,height:600}); await p.goto(base+'piante-verdi.html');
-    check(await p.locator('.company-sidebar').evaluate(e=>e.scrollHeight>e.clientHeight),'Short-screen sidebar scrolling');
+    report.interactions.push('Contact form focus, privacy dialog, validation and demonstrative non-sending submission');
+
+    await p.setViewportSize({width:667,height:375});
+    await p.goto(base+'capolavoro.html');
+    const galleryCard = p.locator('.cap-gallery-card').first();
+    await galleryCard.click();
+    const galleryDialog = p.locator('.gallery-dialog');
+    const galleryClose = galleryDialog.getByRole('button', {name:'Chiudi finestra', exact:true});
+    const galleryNext = galleryDialog.getByRole('button', {name:'Immagine successiva', exact:true});
+    for (const control of [galleryClose, galleryNext]) {
+      check(await control.evaluate(el => {
+        const bounds = el.getBoundingClientRect();
+        const dialogBounds = el.closest('dialog').getBoundingClientRect();
+        return bounds.top >= dialogBounds.top && bounds.bottom <= dialogBounds.bottom;
+      }), 'Short-screen gallery controls fit inside the dialog');
+    }
+    await galleryNext.click();
+    assert.equal(await galleryDialog.getByRole('status').textContent(), '2 / 3');
+    await galleryClose.click();
+    check(await galleryCard.evaluate(el => el === document.activeElement), 'Gallery close restores focus');
+    await p.goto(base+'ortensia.html');
+    await p.locator('[data-gallery-image]').first().click();
+    assert.equal(await galleryDialog.locator('[data-lightbox-step]').count(), 0, 'Single-image gallery has no navigation');
+    report.interactions.push('Short-screen gallery controls, focus restoration and single-image preview');
+
+    await p.setViewportSize({width:1024,height:600});
+    await p.goto(base+'ortensia.html');
+    await p.evaluate(() => window.scrollTo({top:750, behavior:'instant'}));
+    const plantIndex = p.locator('.plant-sidebar .sidebar-panel');
+    check(Math.abs((await plantIndex.boundingBox()).y - 24) < 2, 'Short-screen plant index stays sticky');
+    const bounds = await plantIndex.boundingBox();
+    await p.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
+    await p.mouse.wheel(0, 195);
+    await p.waitForFunction(() => window.scrollY > 750);
+    check(await plantIndex.evaluate(el =>
+      el.getBoundingClientRect().bottom < innerHeight && getComputedStyle(el.nextElementSibling).position === 'static'
+    ), 'Plant index links fit and banner scrolls in the page');
+    report.interactions.push('Short-screen sticky plant index scrolls with the page');
+
+    for (const width of [320, 768, 1440]) {
+      await p.setViewportSize({width,height:844});
+      await p.goto(base+'prodotti.html');
+      const catalogIndex = p.locator('.section-index');
+      assert.equal(await catalogIndex.isVisible(), width <= 960, 'Catalog index is available on small screens');
+      if (width > 960) continue;
+      await p.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; });
+      await catalogIndex.locator('summary').click();
+      const categoryLinks = catalogIndex.getByRole('link');
+      assert.equal(await categoryLinks.count(), 4);
+      if (width === 768) {
+        const rows = await categoryLinks.evaluateAll(links => links.map(link => link.getBoundingClientRect().top));
+        check(rows[0] === rows[1] && rows[2] === rows[3] && rows[0] < rows[2], 'Catalog index is balanced on tablet');
+      }
+      for (const link of await categoryLinks.all()) {
+        const target = await link.getAttribute('href');
+        await link.click();
+        assert.equal(new URL(p.url()).hash, target);
+        const heading = await p.locator(target + ' h2').boundingBox();
+        check(heading.y >= 0 && heading.y + heading.height <= 844, `Catalog heading in view: ${target}`);
+      }
+    }
+    report.interactions.push('Catalog index navigates to all four sections on phone and tablet');
     check(!report.errors.length, report.errors.join('\n'));
     report.status='passed';
     fs.writeFileSync(path.join(output,'verifica-completa.json'),JSON.stringify(report,null,2));

@@ -3,7 +3,7 @@
     "slug": "ortensia",
     "name": "Ortensia",
     "botanical": "Hydrangea macrophylla",
-    "image": "ortensia.webp",
+    "image": "prodotti/schede/ortensia.jpg",
     "stats": [
       "+ 880.000",
       "+ 180.000",
@@ -26,7 +26,7 @@
     "slug": "pothos",
     "name": "Pothos",
     "botanical": "Nome botanico da confermare",
-    "image": "pothos.webp",
+    "image": "prodotti/schede/pothos.jpg",
     "stats": [
       "—",
       "—",
@@ -52,7 +52,7 @@
     "slug": "anthurium",
     "name": "Anthurium",
     "botanical": "Anthurium",
-    "image": "anthurium.webp",
+    "image": "prodotti/schede/anthurium.jpg",
     "stats": [
       "—",
       "—",
