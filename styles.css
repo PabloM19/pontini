@@ -1326,6 +1326,15 @@ html {
   max-width: none;
   text-align: left;
 }
+
+.catalog-intro.cap-intro {
+  max-inline-size: var(--reading-width);
+  padding-block-start: 16px;
+}
+
+.cap-intro > .breadcrumbs-inline {
+  margin-block-end: 14px;
+}
 .category-banner {
   position: relative;
   display: flex;

@@ -144,7 +144,12 @@ cap_gallery = '''<section class="cap-gallery container" aria-labelledby="cap-gal
     </div>
   </div>
 </section>'''
-body = cap_hero + f'<div class="catalog-intro container copy-aligned"><p>{LOREM}</p></div>' + triptych
+cap_breadcrumbs = re.search(
+    r'<nav class="breadcrumbs breadcrumbs-inline"[^>]*>.*?</nav>',
+    (ROOT / 'capolavoro.html').read_text(),
+    re.S,
+)[0]
+body = cap_hero + f'<div class="catalog-intro container copy-aligned cap-intro">{cap_breadcrumbs}<p>{LOREM}</p></div>' + triptych
 body += f'<section class="cap-materials container" aria-labelledby="materials-title"><h2 class="section-title" id="materials-title">Etichettatura e materiali per il punto vendita</h2><div class="tech-blocks"><section class="tech-block" aria-labelledby="label-title"><h3 id="label-title">Etichettatura</h3><div class="tech-row"><div class="company-copy"><p>{LOREM}</p><p>{MORE}</p></div><div class="tech-media">{label_img}</div></div></section></div></section>{cap_gallery}'
 body += f'<section class="service-range container" aria-labelledby="cap-range-title"><h2 class="section-title" id="cap-range-title">Gamma di piante Capolavoro!</h2><p class="reference-note">Selezione e immagini dimostrative.</p>{range_grid()}</section><div class="container cap-cta">{cta(" banner-ink")}</div>'
 page('capolavoro.html', 'Capolavoro!', body, section='capolavoro')
