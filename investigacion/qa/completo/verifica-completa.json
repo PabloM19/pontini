@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-01T15:35:10.274Z",
+  "date": "2026-12-12T09:39:44.373Z",
   "pages": [
     {
       "file": "index.html",
@@ -29,12 +29,12 @@
     {
       "file": "contatti.html",
       "source": "W 6",
-      "sectionsChecked": 9
+      "sectionsChecked": 10
     },
     {
       "file": "prodotti.html",
       "source": "W 7",
-      "sectionsChecked": 8
+      "sectionsChecked": 10
     },
     {
       "file": "ortensia.html",
@@ -1772,14 +1772,17 @@
     }
   ],
   "interactions": [
-    "18 gallery cards at desktop/mobile; previous, next, wrap, arrows, Escape and focus restoration",
+    "57 gallery cards at desktop/mobile; previous, next, wrap, arrows, Escape and focus restoration",
     "72 static month indicators with accessible labels and no hover color changes",
-    "35 page-level provisional video, contact and external-link controls",
+    "34 page-level provisional video, contact and external-link controls",
     "Three editorial testimonial carousels, next and previous",
     "Mobile hamburger and all three dropdowns on all 19 pages",
-    "Contact required/email validation and demonstrative non-sending submission"
+    "Contact form focus, privacy dialog, required company, optional subject and demonstrative non-sending submission",
+    "Short-screen gallery controls, focus restoration and single-image preview",
+    "Short-screen sticky plant index keeps the banner visible while the page scrolls",
+    "Catalog index navigates to all four sections on phone and tablet"
   ],
   "errors": [],
-  "internalLinksChecked": 651,
+  "internalLinksChecked": 698,
   "status": "passed"
 }

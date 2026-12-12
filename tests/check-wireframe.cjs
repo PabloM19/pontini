@@ -80,7 +80,7 @@ function check(value, message) { assert.ok(value, message); }
         const state = await p.evaluate(() => ({
           overflow: document.documentElement.scrollWidth > innerWidth,
           broken: [...document.images].some(i => !i.complete || !i.naturalWidth),
-          sidebar: document.querySelector('.company-sidebar .sidebar-panel') ? getComputedStyle(document.querySelector('.company-sidebar .sidebar-panel')).position : null,
+          sidebar: document.querySelector('.company-sidebar') ? getComputedStyle(document.querySelector('.company-sidebar')).position : null,
           cardColumns: document.querySelector('.product-grid') ? getComputedStyle(document.querySelector('.product-grid')).gridTemplateColumns.split(' ').length : null
         }));
         check(!state.overflow && !state.broken, `${file}: layout/assets at ${width}`);
@@ -92,7 +92,7 @@ function check(value, message) { assert.ok(value, message); }
             await p.evaluate(() => scrollTo(0, 400));
             check(await p.evaluate(() => {
               const header = document.querySelector('.site-header').getBoundingClientRect();
-              const sidebar = document.querySelector('.company-sidebar .sidebar-panel').getBoundingClientRect();
+              const sidebar = document.querySelector('.company-sidebar').getBoundingClientRect();
               return header.top === 0 && Math.abs(sidebar.top - header.bottom - 16) < 2;
             }), `${file}: sticky position below header`);
             await p.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
@@ -263,16 +263,18 @@ function check(value, message) { assert.ok(value, message); }
     await p.goto(base+'ortensia.html');
     await p.evaluate(() => window.scrollTo({top:750, behavior:'instant'}));
     const plantIndex = p.locator('.plant-sidebar .sidebar-panel');
+    const sidebarBrand = p.locator('.plant-sidebar .sidebar-brand');
     const header = await p.locator('.site-header').boundingBox();
     check(Math.abs((await plantIndex.boundingBox()).y - header.height - 16) < 2, 'Short-screen plant index stays below the header');
+    const brandBefore = await sidebarBrand.boundingBox();
     const bounds = await plantIndex.boundingBox();
     await p.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
     await p.mouse.wheel(0, 195);
     await p.waitForFunction(() => window.scrollY > 750);
-    check(await plantIndex.evaluate(el =>
-      el.getBoundingClientRect().bottom < innerHeight && getComputedStyle(el.nextElementSibling).position === 'static'
-    ), 'Plant index links fit and banner scrolls in the page');
-    report.interactions.push('Short-screen sticky plant index scrolls with the page');
+    const brandAfter = await sidebarBrand.boundingBox();
+    check(brandAfter.height > 0 && brandAfter.y + brandAfter.height <= 600 &&
+      Math.abs(brandAfter.y - brandBefore.y) < 2, 'Plant index and banner stay together in the viewport');
+    report.interactions.push('Short-screen sticky plant index keeps the banner visible while the page scrolls');
 
     for (const width of [320, 768, 1440]) {
       await p.setViewportSize({width,height:844});
