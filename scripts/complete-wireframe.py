@@ -26,17 +26,20 @@ def page(filename, title, body, section='prodotti', with_sidebar=False):
     head = re.sub(r'<body[^>]*>', '<body class="wireframe-page">', head)
     head = head.replace(' aria-current="page"', '').replace(' class="current"', '')
     head = head.replace(f'href="{section}.html">', f'href="{section}.html" class="current">', 1)
+    current = (ROOT / filename).read_text()
+    breadcrumbs = re.search(r'<nav class="breadcrumbs breadcrumbs-inline"[^>]*>.*?</nav>', current, re.S).group()
     if with_sidebar:
+        body = breadcrumbs + body
         side = sidebar.replace(' aria-current="page"', '')
         side = side.replace(f'href="{filename}"', f'href="{filename}" aria-current="page"')
         category_variant = " category-green" if filename == "piante-verdi.html" else ""
         body = f'<main id="contenuto" class="company-layout container">{side}<div class="company-content category-content{category_variant}">{body}</div></main>'
     else:
+        intro = '<div class="catalog-intro container copy-aligned intro-with-breadcrumbs">'
+        body = body.replace(intro, intro + breadcrumbs, 1)
         body = '<main id="contenuto">' + body + '</main>'
-    target = ROOT / filename
-    current = target.read_text()
     navigation = current[current.index('</header>') + len('</header>'):current.index('<main id="contenuto"')]
-    target.write_text(head + navigation + body + suffix)
+    (ROOT / filename).write_text(head + navigation + body + suffix)
 
 
 def placeholder(label, extra=''):
@@ -108,7 +111,7 @@ services = [
 ]
 for slug, title, headline, specialty, range_title, medium in services:
     action = '<a href="capolavoro.html" class="button gold-button">Scopri di più<svg class="arrow"><use href="#i-arrow"/></svg></a>' if slug == 'garden-center' else ''
-    body = hero(headline, left_aligned=slug in ('vivai-produttori', 'garden-center')) + f'<div class="catalog-intro container"><p><strong>Vivai Pontini</strong> — {LOREM}</p></div>'
+    body = hero(headline, left_aligned=slug in ('vivai-produttori', 'garden-center')) + f'<div class="catalog-intro container copy-aligned intro-with-breadcrumbs"><p><strong>Vivai Pontini</strong> — {LOREM}</p></div>'
     body += f'<section class="service-specialty container" aria-labelledby="specialty-title"><h2 class="section-title" id="specialty-title">{specialty}</h2><div class="service-split"><div class="company-copy"><p>{LOREM}</p><p>{MORE}</p>{action}</div>{medium}</div></section>'
     body += f'<section class="service-range container" aria-labelledby="range-title"><h2 class="section-title" id="range-title">{range_title}</h2><p class="reference-note">Selezione e immagini dimostrative.</p>{range_grid()}</section>{testimonials()}<div class="container">{catalog_offer()}</div>'
     page(slug + '.html', title, body, section='vivai-produttori')
@@ -144,12 +147,7 @@ cap_gallery = '''<section class="cap-gallery container" aria-labelledby="cap-gal
     </div>
   </div>
 </section>'''
-cap_breadcrumbs = re.search(
-    r'<nav class="breadcrumbs breadcrumbs-inline"[^>]*>.*?</nav>',
-    (ROOT / 'capolavoro.html').read_text(),
-    re.S,
-)[0]
-body = cap_hero + f'<div class="catalog-intro container copy-aligned cap-intro">{cap_breadcrumbs}<p>{LOREM}</p></div>' + triptych
+body = cap_hero + f'<div class="catalog-intro container copy-aligned intro-with-breadcrumbs"><p>{LOREM}</p></div>' + triptych
 body += f'<section class="cap-materials container" aria-labelledby="materials-title"><h2 class="section-title" id="materials-title">Etichettatura e materiali per il punto vendita</h2><div class="tech-blocks"><section class="tech-block" aria-labelledby="label-title"><h3 id="label-title">Etichettatura</h3><div class="tech-row"><div class="company-copy"><p>{LOREM}</p><p>{MORE}</p></div><div class="tech-media">{label_img}</div></div></section></div></section>{cap_gallery}'
 body += f'<section class="service-range container" aria-labelledby="cap-range-title"><h2 class="section-title" id="cap-range-title">Gamma di piante Capolavoro!</h2><p class="reference-note">Selezione e immagini dimostrative.</p>{range_grid()}</section><div class="container cap-cta">{cta(" banner-ink")}</div>'
 page('capolavoro.html', 'Capolavoro!', body, section='capolavoro')

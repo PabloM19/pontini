@@ -1327,12 +1327,12 @@ html {
   text-align: left;
 }
 
-.catalog-intro.cap-intro {
+.catalog-intro.intro-with-breadcrumbs {
   max-inline-size: var(--reading-width);
   padding-block-start: 16px;
 }
 
-.cap-intro > .breadcrumbs-inline {
+.intro-with-breadcrumbs > .breadcrumbs-inline {
   margin-block-end: 14px;
 }
 .category-banner {
