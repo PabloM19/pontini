@@ -81,7 +81,18 @@ if (sidebar) {
     toggle.setAttribute('aria-expanded', 'false');
     toggle.focus();
   });
+  const collapse = () => toggle.setAttribute('aria-expanded', 'false');
+  document.addEventListener('click', event => {
+    if (!sidebar.contains(event.target) || event.target.closest('a')) collapse();
+  });
+  sidebar.addEventListener('focusout', event => {
+    if (event.relatedTarget && !sidebar.contains(event.relatedTarget)) collapse();
+  });
   sidebar.prepend(toggle);
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty('--section-toggle-height', toggle.offsetHeight + 'px');
+    if (!toggle.offsetHeight) collapse();
+  }).observe(toggle);
 }
 
 const dialog = document.getElementById('preview-dialog');

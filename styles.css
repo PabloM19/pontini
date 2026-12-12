@@ -407,10 +407,6 @@ dialog{border:0;padding:48px;max-width:600px;width:calc(100% - 36px);color:var(-
   .language { display: inline-flex; }
 }
 
-.category-index {
-  margin-bottom: 20px;
-}
-
 .category-varieties {
   margin-block: 12px 0;
   padding-inline-start: 22px;
@@ -785,7 +781,7 @@ dialog{border:0;padding:48px;max-width:600px;width:calc(100% - 36px);color:var(-
 }
 
 html {
-  scroll-padding-top: calc(var(--header-height) + 12px);
+  scroll-padding-top: calc(var(--header-height) + var(--section-toggle-height, 0px) + 12px);
 }
 
 .site-header {
@@ -934,21 +930,44 @@ main, .site-footer, dialog {
 .sidebar-toggle { display: none; }
 
 @media (max-width: 960px) {
+  .company-layout:has(.sidebar-toggle) {
+    padding-block-start: 0;
+    row-gap: 20px;
+  }
   .company-sidebar {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
+  }
+  .company-sidebar:has(.sidebar-toggle) {
+    position: sticky;
+    top: var(--header-height);
+    z-index: 10;
+    order: -1;
+    align-self: start;
+  }
+  .sidebar-toggle + .sidebar-panel {
+    position: absolute;
+    inset: 100% 0 auto;
+    max-height: calc(100dvh - var(--header-height) - var(--section-toggle-height, 52px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    box-shadow: 0 12px 20px #0002;
   }
 
   .sidebar-toggle {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 14px 20px;
+    padding: 14px 0;
     background: var(--black);
     color: #fff;
     font-size: var(--type-nav);
     text-align: start;
+    box-shadow: 0 0 0 100vw var(--black);
+    clip-path: inset(0 -100vw);
+    border-top: 1px solid #353535;
   }
+  .sidebar-toggle:focus-visible { outline-offset: -3px; }
   .sidebar-toggle::after {
     content: "";
     width: 8px;
@@ -1348,8 +1367,11 @@ main, .site-footer, dialog {
   margin-inline: auto;
 }
 
-.service-split-vertical .company-copy > p,
 .category-intro > p {
+  margin-inline: 0;
+  max-inline-size: none;
+}
+.service-split-vertical .company-copy > p {
   margin-inline: 0;
   max-inline-size: var(--reading-width);
 }
@@ -1606,21 +1628,28 @@ dialog:has(.cap-film) h2 { margin-right:40px; }
   .catalog-hero:has(#catalog-title) { min-height: clamp(270px, 40svh, 340px); }
 }
 
-/* Product pages: a single available detail image next to the description. */
+/* Allow a portrait to grow noticeably when opened on a short, wide screen. */
+@media (orientation: landscape) and (max-height: 800px) {
+  .category-gallery {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, clamp(112px, 30dvh, 230px)), 1fr));
+    gap: 16px 12px;
+  }
+  .cap-gallery-card img { max-height: 48dvh; }
+}
+@media (orientation: landscape) and (max-width: 700px) {
+  .plant-detail-layout .plant-gallery {
+    max-width: min(100%, 38dvh);
+    justify-self: center;
+  }
+}
+
+/* Align both paragraphs with the main photograph, then group the actions. */
 .plant-content h1:has(+ .plant-main-photo) { margin-bottom: 26px; }
 .numbers .catalog-symbol { width: 44px; height: 44px; max-width: 100%; max-height: 100%; stroke-width: 3; }
 .plant-detail-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) min(27%, 195px);
-  align-items: start;
-  gap: clamp(24px, 3vw, 44px);
+  gap: 24px;
   margin-block: 32px;
-}
-@media (min-width: 1101px) {
-  .plant-main-photo + .plant-detail-layout {
-    grid-template-columns: minmax(0, 1fr) 165px;
-    align-items: center;
-  }
 }
 .plant-detail-layout .plant-description {
   max-inline-size: none;
@@ -1628,6 +1657,26 @@ dialog:has(.cap-film) h2 { margin-right:40px; }
 }
 .plant-detail-layout .plant-gallery {
   grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 701px) {
+  .plant-detail-layout {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    row-gap: 14px;
+  }
+  .plant-detail-layout .plant-description { display: contents; }
+  .plant-detail-layout .plant-description > p {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  .plant-detail-layout .plant-requests { margin: 0; }
+  .plant-gallery-photo {
+    display: flex;
+    align-items: center;
+    background: var(--ink);
+  }
+  .plant-gallery-photo img { width: 58px; }
+  .plant-gallery-photo:is(:hover, :focus-visible) { background: var(--gold); }
 }
 .plant-gallery-photo > span { background: var(--ink); }
 .plant-gallery-photo:is(:hover, :focus-visible) > span { background: var(--gold); color: var(--ink); }

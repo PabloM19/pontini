@@ -96,9 +96,19 @@ function check(value, message) { assert.ok(value, message); }
         check(!state.overflow && !state.broken, `${file}: layout/assets at ${width}`);
         if (width <= 600 && state.cardColumns) assert.equal(state.cardColumns, 1, `${file}: mobile plant cards`);
         if (state.sidebar) {
-          assert.equal(state.sidebar, width > 960 ? 'sticky' : 'static', `${file}: sidebar at ${width}`);
+          assert.equal(state.sidebar, 'sticky', `${file}: sidebar at ${width}`);
           assert.equal(await p.locator('.sidebar-brand').isVisible(), width > 960);
-          if (width > 960) {
+          if (width <= 960) {
+            const toggle = p.locator('.sidebar-toggle');
+            await p.evaluate(() => scrollTo(0, 420));
+            check(await toggle.evaluate(el => Math.abs(el.getBoundingClientRect().top -
+              document.querySelector('.site-header').getBoundingClientRect().bottom) < 2), file + ': section navigation below header');
+            await toggle.click();
+            check(await p.locator('.sidebar-panel').evaluate(el =>
+              el.getBoundingClientRect().bottom <= innerHeight + 1), file + ': section links fit');
+            await p.keyboard.press('Escape');
+            check(!await p.locator('.sidebar-panel').isVisible(), file + ': section navigation closes');
+          } else {
             await p.evaluate(() => scrollTo(0, 160));
             check(await p.evaluate(() => {
               const header = document.querySelector('.site-header').getBoundingClientRect();
