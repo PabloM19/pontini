@@ -4,6 +4,7 @@ new ResizeObserver(() => {
 }).observe(header);
 const menuButton = document.querySelector('.menu-toggle');
 const dropdowns = [...document.querySelectorAll('.dropdown')];
+const compactMenu = () => menuButton.offsetWidth > 0;
 function closeDropdowns(except) {
   dropdowns.forEach(item => {
     if (item === except) return;
@@ -30,12 +31,12 @@ dropdowns.forEach(item => {
     button.setAttribute('aria-expanded', String(open));
   };
   button.addEventListener('click', () => { setOpen(openedByHover || !item.classList.contains('open')); openedByHover = false; });
-  item.addEventListener('mouseenter', () => { if (matchMedia('(hover: hover) and (min-width: 1101px)').matches) { setOpen(true); openedByHover = true; } });
-  item.addEventListener('mouseleave', () => { if (matchMedia('(hover: hover) and (min-width: 1101px)').matches) { setOpen(false); openedByHover = false; } });
+  item.addEventListener('mouseenter', () => { if (!compactMenu() && matchMedia('(hover: hover)').matches) { setOpen(true); openedByHover = true; } });
+  item.addEventListener('mouseleave', () => { if (!compactMenu() && matchMedia('(hover: hover)').matches) { setOpen(false); openedByHover = false; } });
   item.addEventListener('focusout', event => {
     // On mobile, collapsing a group during pointer focus moves the next button
     // before its click can finish. Explicit controls close the accordion there.
-    if (matchMedia('(min-width: 1101px)').matches && !item.contains(event.relatedTarget)) setOpen(false);
+    if (!compactMenu() && !item.contains(event.relatedTarget)) setOpen(false);
   });
 });
 document.addEventListener('click', event => {
@@ -52,47 +53,49 @@ document.addEventListener('keydown', event => {
   closeMenu();
   focusTarget.focus();
 });
-matchMedia('(min-width: 1101px)').addEventListener('change', closeMenu);
+// The menu can collapse on text enlargement without a viewport resize.
+let compact = compactMenu();
+new ResizeObserver(() => {
+  if (compact === compactMenu()) return;
+  compact = compactMenu();
+  closeMenu();
+}).observe(menuButton);
+
+// Preserve the full list if scripting is unavailable. On narrow screens the
+// sidebar is a single disclosure, with social links kept in the footer.
+const sidebar = document.querySelector('.company-sidebar');
+if (sidebar) {
+  const panel = sidebar.querySelector('.sidebar-panel');
+  const toggle = document.createElement('button');
+  panel.id = 'section-navigation';
+  toggle.type = 'button';
+  toggle.className = 'sidebar-toggle';
+  toggle.textContent = sidebar.getAttribute('aria-label');
+  toggle.setAttribute('aria-controls', panel.id);
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.addEventListener('click', () => {
+    toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
+  });
+  sidebar.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !toggle.offsetWidth) return;
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.focus();
+  });
+  sidebar.prepend(toggle);
+}
 
 const dialog = document.getElementById('preview-dialog');
 const content = document.getElementById('dialog-content');
 const info = {
-  'video-ortensie': ['Ortensie prefinite', 'Video in preparazione.', 'Il video dedicato alla coltivazione delle ortensie sarà inserito dopo la consegna del materiale definitivo.'],
-  'video-capolavoro': ['Capolavoro!', 'The Art of Italian Plants', 'Il video dedicato al marchio Capolavoro! sarà inserito prossimamente.'],
-  disponibilita: ['Disponibilità settimanale', 'Elenco in aggiornamento.', 'Il collegamento al servizio di disponibilità settimanale sarà inserito prossimamente. Per conoscere le piante disponibili puoi contattarci ai recapiti qui sotto.'],
-  'download-catalogo': ['Scarica il catalogo', 'Catalogo in preparazione.', 'Il catalogo PDF sarà disponibile prossimamente. Nel frattempo puoi richiedere informazioni al Consorzio.'],
-  'video-acqua': ['Riutilizzo dell’acqua di irrigazione', 'Video in preparazione.', 'Il video dedicato al riutilizzo dell’acqua sarà inserito prossimamente.'],
-  'video-irrigazione': ['Sistema a flusso e riflusso', 'Video in preparazione.', 'Il video dedicato al sistema di irrigazione sarà inserito prossimamente.'],
-  'video-rfid': ['Gestione e logistica RFID', 'Video in preparazione.', 'Il video dedicato alla gestione delle scorte e delle spedizioni sarà inserito prossimamente.'],
-  whatsapp: ['WhatsApp', 'Restiamo in contatto.', 'Il collegamento WhatsApp sarà disponibile dopo la conferma del numero dedicato. Nel frattempo puoi chiamarci o scriverci via email.'],
-  video: ['Video corporate', 'La nostra passione, ogni giorno.', 'Il video di presentazione del Consorzio Vivai Pontini sarà disponibile prossimamente.'],
-  b2b: ['Area riservata B2B', 'Uno spazio dedicato ai nostri partner.', 'L’accesso all’area riservata sarà disponibile prossimamente. Per informazioni puoi contattarci direttamente.'],
-  catalogo: ['Il nostro catalogo', 'Una selezione coltivata con passione.', 'Prodotti Featured, Collezione Speciale, Piante verdi e Piante da fiore: il catalogo completo e i PDF da scaricare saranno disponibili prossimamente.'],
-  speciale: ['Collezione Speciale', 'Varietà dal carattere unico.', 'La selezione completa è in preparazione. Contattaci per conoscere le nostre piante e la loro disponibilità.'],
-  verdi: ['Piante verdi', 'La natura, in tutte le sue forme.', 'La galleria completa delle nostre piante verdi sarà disponibile prossimamente.'],
-  fiore: ['Piante da fiore', 'Il colore prende vita.', 'La galleria completa delle nostre piante da fiore sarà disponibile prossimamente.'],
-  tecnologie: ['Tecnologie adottate', 'Tradizione e innovazione si incontrano.', 'Una sezione dedicata alle nostre serre, ai sistemi di irrigazione e alle tecnologie di coltivazione. Contenuti in preparazione.'],
-  eco: ['ECO investimenti', 'Coltivare guardando al futuro.', 'La sezione dedicata a sostenibilità, acqua ed energia è in preparazione.'],
-  team: ['Il team', 'Le persone dietro ogni pianta.', 'Presto potrai conoscere il team del Consorzio Vivai Pontini.'],
-  privacy: ['Privacy Policy', 'Informativa in preparazione.', 'Il testo definitivo sarà inserito prima della pubblicazione del sito.'],
-  cookies: ['Cookie Policy', 'Informativa in preparazione.', 'La pagina Contatti incorpora una mappa di Google Maps, un servizio esterno.'],
-  preferenze: ['Preferenze cookie', 'Nessuna preferenza da configurare.', 'Questa anteprima non installa cookie di analisi o pubblicità.'],
-  newsletter: ['La newsletter Vivai Pontini', 'Novità, piante e ispirazioni.', 'Le iscrizioni apriranno prossimamente. Nel frattempo puoi scriverci per ricevere informazioni.']
-};
-const plants = {
-  dipladenia: {name:'Dipladenia (Mandevilla)',image:null,copy:'La Dipladenia (Mandevilla) rappresenta la sintesi ideale tra maestria colturale e innovazione tecnologica.'},
-  monstera: {name:'Monstera',image:null,copy:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis massa purus, ornare et auctor eu, rutrum et turpis.'},
-  phalaenopsis: {name:'Phalaenopsis',image:null,copy:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas scelerisque, ligula non imperdiet bibendum.'},
-  pothos: {name:'Pothos',image:'pothos.webp',copy:'Foglie generose e sfumature di verde. Una delle piante protagoniste della nostra selezione.'},
-  ortensia: {name:'Ortensia',image:'ortensia.webp',copy:'Fioriture ricche e una palette naturale di colori, dal rosa all’azzurro. Scopri la nostra passione per le ortensie.'},
-  anthurium: {name:'Anthurium',image:'anthurium.webp',copy:'Forme eleganti e colori intensi. Una presenza distintiva nella nostra selezione di piante ornamentali.'}
+  privacy: ['Informativa sulla privacy', 'Il modulo prepara una bozza nel browser. I dati non vengono inviati dal modulo al server di questo sito. Se invii l’email, il Consorzio Vivai Pontini riceverà il nome, l’azienda, l’indirizzo email e il messaggio per rispondere alla richiesta.', 'Per informazioni sul trattamento dei dati o per esercitare i tuoi diritti, contatta il Consorzio Vivai Pontini, Via Migliara 53 1/2 DX n°245, 04014 Pontinia (LT).'],
+  cookies: ['Cookie e servizi esterni', 'Queste pagine non utilizzano cookie pubblicitari o di analisi. Le immagini, i video e i caratteri sono ospitati sul sito.', 'La mappa in Contatti si collega a Google solo se scegli di mostrarla. Google, il portale B2B e i social network gestiscono i dati secondo le proprie informative.']
 };
 let returnFocus;
 function openDialog(html, trigger, { gallery = false } = {}) {
   dialog.classList.toggle('gallery-dialog', gallery);
   returnFocus = trigger;
   if (header.contains(returnFocus)) {
-    returnFocus = matchMedia('(max-width: 1100px)').matches ? menuButton : (returnFocus.closest('.dropdown')?.querySelector('.submenu-toggle') || returnFocus);
+    returnFocus = compactMenu() ? menuButton : (returnFocus.closest('.dropdown')?.querySelector('.submenu-toggle') || returnFocus);
     closeMenu();
   }
   content.innerHTML = html;
@@ -100,16 +103,19 @@ function openDialog(html, trigger, { gallery = false } = {}) {
   document.body.style.overflow = 'hidden';
 }
 document.querySelectorAll('[data-info]').forEach(button => button.addEventListener('click', () => {
+  if (button.dataset.info === 'video-capolavoro') {
+    openDialog(`<h2 id="dialog-title">Capolavoro!</h2>
+      <video class="cap-film" controls playsinline preload="metadata" poster="assets/capolavoro-poster.jpg" aria-label="Capolavoro! Dalle serre al punto vendita, video senza audio">
+        <source src="assets/capolavoro.mp4" type="video/mp4"><source src="assets/capolavoro.webm" type="video/webm">
+        <a href="assets/capolavoro.mp4">Guarda il video</a>
+      </video><p>Dalle serre al punto vendita, le piante di Capolavoro! si riconoscono dalle etichette con il motivo del marmo e la finitura dorata.</p>`, button);
+    content.querySelector('video').play().catch(() => {});
+    return;
+  }
   const [title, lead, description] = info[button.dataset.info];
-  openDialog(`<p class="eyebrow">Vivai Pontini</p><h2 id="dialog-title">${title}</h2><p><strong>${lead}</strong></p><p>${description}</p><div class="dialog-links"><a href="mailto:info@vivaipontini.it">Scrivici</a><a href="tel:+390773852003">+39 0773 852003</a></div>`, button);
+  openDialog(`<p class="eyebrow">Vivai Pontini</p><h2 id="dialog-title">${title}</h2><p>${lead}</p><p>${description}</p><div class="dialog-links"><a href="mailto:info@vivaipontini.it">Scrivici</a><a href="tel:+390773852003">+39 0773 852003</a></div>`, button);
 }));
-document.querySelectorAll('[data-plant]').forEach(button => button.addEventListener('click', () => {
-  const plant = plants[button.dataset.plant];
-  const media = plant.image
-    ? `<img class="dialog-image" src="assets/${plant.image}" alt="${plant.name}">`
-    : '<div class="catalog-placeholder dialog-placeholder"><svg aria-hidden="true"><use href="#i-leaf"/></svg><span>Immagine da inserire</span></div>';
-  openDialog(`${media}<p class="eyebrow">Selezione di piante ornamentali</p><h2 id="dialog-title">${plant.name}</h2><p>${plant.copy}</p><p>La scheda completa sarà disponibile prossimamente. Contattaci per maggiori informazioni.</p><div class="dialog-links"><a href="mailto:info@vivaipontini.it">Richiedi informazioni</a></div>`, button);
-}));
+dialog.addEventListener('close', () => content.querySelector('video')?.pause());
 document.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => {
   const rect = dialog.getBoundingClientRect();
@@ -304,24 +310,59 @@ document.querySelectorAll('[data-photo-carousel]').forEach(carousel => {
   updateNavigation();
 });
 
-document.querySelectorAll('.testimonials').forEach(section => {
-  const quotes = [
-    'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae purus eget sapien feugiat sollicitudin. Nulla facilisi. Donec tincidunt, sapien sed dignissim consequat, neque arcu malesuada justo.',
-    'Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae. Aliquam erat volutpat. Morbi commodo, erat ut consequat finibus, tortor lorem posuere nisl.'
-  ];
-  let current = 0;
-  section.querySelectorAll('[data-testimonial-step]').forEach(button => button.addEventListener('click', () => {
-    current = (current + Number(button.dataset.testimonialStep) + quotes.length) % quotes.length;
-    section.querySelector('[data-testimonial-quote]').textContent = quotes[current];
-    section.querySelector('[data-testimonial-counter]').textContent = `${current + 1} / ${quotes.length}`;
-  }));
+document.querySelector('#load-map')?.addEventListener('click', event => {
+  const map = document.querySelector('.location-map');
+  map.src = map.dataset.src;
+  map.hidden = false;
+  event.currentTarget.closest('.map-choice').hidden = true;
+  document.querySelector('.location-address').hidden = false;
+  map.focus();
 });
 
 const contactForm = document.getElementById('contact-form');
-contactForm?.addEventListener('submit', event => {
-  event.preventDefault();
-  if (!contactForm.reportValidity()) return;
+if (contactForm) {
+  const params = new URLSearchParams(location.search);
+  const plant = params.get('pianta');
+  const species = ['Pothos', 'Anthurium', 'Ortensia', 'Monstera', 'Phalaenopsis', 'Dipladenia'];
+  const topic = params.get('richiesta');
+  const subject = contactForm.elements.oggetto;
+  if (topic === 'disponibilita') subject.value = 'Disponibilità settimanale';
+  if (topic === 'novita') subject.value = 'Aggiornamenti sul catalogo';
+  if (species.includes(plant)) subject.value = (subject.value || 'Informazioni') + ' · ' + plant;
+  const preview = contactForm.querySelector('.mail-preview');
+  const draft = contactForm.querySelector('#mail-draft');
+  const launch = contactForm.querySelector('.mail-launch');
   const status = contactForm.querySelector('.form-status');
-  status.textContent = 'Anteprima completata. Il messaggio non è stato inviato: per contattarci, scrivi a info@vivaipontini.it.';
-  status.focus();
-});
+  contactForm.addEventListener('input', () => {
+    preview.hidden = true;
+    status.textContent = '';
+    draft.value = '';
+    launch.removeAttribute('href');
+  });
+  contactForm.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!contactForm.reportValidity()) return;
+    const data = new FormData(contactForm);
+    const title = subject.value.trim() || 'Richiesta di informazioni';
+    const body = [data.get('messaggio').trim(), '', data.get('nome').trim(),
+      data.get('azienda').trim(), data.get('email').trim()].join('\r\n');
+    draft.value = body;
+    const uri = 'mailto:info@vivaipontini.it?subject=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
+    const long = uri.length > 1900;
+    launch.href = long ? uri.split('&body=')[0] : uri;
+    status.textContent = long
+      ? 'Copia il testo e incollalo nella tua app di posta. Invia la richiesta a info@vivaipontini.it.'
+      : 'Bozza pronta. Apri la tua app di posta per inviarla a info@vivaipontini.it, oppure copia il testo.';
+    preview.hidden = false;
+    status.focus();
+  });
+  contactForm.querySelector('.copy-draft').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(draft.value);
+      status.textContent = 'Testo copiato. Incollalo nella tua email a info@vivaipontini.it.';
+    } catch {
+      draft.select();
+      status.textContent = 'Testo selezionato. Usa il comando Copia del dispositivo.';
+    }
+  });
+}

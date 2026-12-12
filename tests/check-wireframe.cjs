@@ -11,10 +11,10 @@ function check(value, message) { assert.ok(value, message); }
 
 (async () => {
   const browser = await chromium.launch({ headless: true });
-  const output = path.join(root, 'investigacion/qa/completo');
+  const output = process.env.PONTINI_QA_OUTPUT || path.join(root, 'tmp/qa');
   fs.mkdirSync(output, { recursive: true });
   try {
-    const p = await browser.newPage();
+    const p = await browser.newPage({ reducedMotion: 'reduce' });
     p.setDefaultTimeout(6000);
     p.on('pageerror', error => report.errors.push(error.message));
     p.on('response', response => { if (response.status() >= 400) report.errors.push(`${response.status()} ${response.url()}`); });
@@ -60,6 +60,16 @@ function check(value, message) { assert.ok(value, message); }
         const url = new URL(href, base + file);
         if (url.origin !== new URL(base).origin) continue;
         const target = decodeURIComponent(url.pathname.slice(1)) || 'index.html';
+        if (target === 'assets/capolavoro.mp4') {
+          check(fs.statSync(path.join(root,target)).size > 0, 'Capolavoro film');
+          linkCount++;
+          continue;
+        }
+        if (target === 'assets/catalogo-pontini.pdf') {
+          check(fs.readFileSync(path.join(root,target)).subarray(0,5).toString()==='%PDF-', 'Downloadable catalogue');
+          linkCount++;
+          continue;
+        }
         check(documents[target], `${file}: unknown route ${href}`);
         if (url.hash) check(documents[target].ids.includes(decodeURIComponent(url.hash.slice(1))), `${file}: missing anchor ${href}`);
         linkCount++;
@@ -89,7 +99,7 @@ function check(value, message) { assert.ok(value, message); }
           assert.equal(state.sidebar, width > 960 ? 'sticky' : 'static', `${file}: sidebar at ${width}`);
           assert.equal(await p.locator('.sidebar-brand').isVisible(), width > 960);
           if (width > 960) {
-            await p.evaluate(() => scrollTo(0, 400));
+            await p.evaluate(() => scrollTo(0, 160));
             check(await p.evaluate(() => {
               const header = document.querySelector('.site-header').getBoundingClientRect();
               const sidebar = document.querySelector('.company-sidebar').getBoundingClientRect();
@@ -158,6 +168,7 @@ function check(value, message) { assert.ok(value, message); }
         const bounds = img.getBoundingClientRect();
         return Math.abs(bounds.height - bounds.width * img.naturalHeight / img.naturalWidth) < 1;
       }), `${slug}: product image keeps its native proportions`);
+      await p.locator('.plant-availability summary').click();
       for(let i=0;i<12;i++) {
         const month=p.locator('.availability-month').nth(i);
         check(await month.locator('.sr-only').textContent(), `${slug}: missing month label ${i}`);
@@ -169,7 +180,7 @@ function check(value, message) { assert.ok(value, message); }
       }
     }
     report.interactions.push('72 static month indicators with accessible labels and no hover color changes');
-    // Exercise every pending action: no dead controls or broken promises of real integrations.
+    // Exercise all remaining modal controls.
     let actions=0;
     for(const file of expectedFiles) {
       await p.setViewportSize({width:1440,height:900});
@@ -182,17 +193,19 @@ function check(value, message) { assert.ok(value, message); }
         await p.keyboard.press('Escape'); actions++;
       }
     }
-    report.interactions.push(`${actions} page-level provisional video, contact and external-link controls`);
-    for(const file of ['vivai-produttori.html','garden-center.html','grossisti.html']) {
-      await p.goto(base+file);
-      const quote=await p.locator('[data-testimonial-quote]').innerText();
-      await p.getByRole('button',{name:'Testimonianza successiva'}).click();
-      check((await p.locator('[data-testimonial-quote]').innerText())!==quote, 'Testimonial change');
-      assert.equal(await p.locator('[data-testimonial-counter]').innerText(),'2 / 2');
-      await p.getByRole('button',{name:'Testimonianza precedente'}).click();
-      assert.equal(await p.locator('[data-testimonial-counter]').innerText(),'1 / 2');
+    report.interactions.push(`${actions} contact and video controls`);
+    for (const file of expectedFiles) {
+      await p.goto(base + file);
+      assert.equal(await p.locator('a[href="https://shop.vivaipontini.com/"]').count(), 2);
+      check(!/Lorem ipsum|Immagine da inserire|Foto da inserire|Video in preparazione/i.test(await p.locator('main').innerText()), file + ': placeholder');
+      if (coverage[file].sections['.catalog-downloads']) {
+        assert.equal(await p.locator('.catalog-downloads a[download]').getAttribute('href'), 'assets/catalogo-pontini.pdf');
+        assert.equal(await p.locator('.catalog-downloads a.gold-button').getAttribute('href'), 'contatti.html?richiesta=disponibilita#scrivici');
+      }
     }
-    report.interactions.push('Three editorial testimonial carousels, next and previous');
+    await p.goto(base+'contatti.html?richiesta=disponibilita&pianta=Ortensia#scrivici');
+    assert.equal(await p.locator('#contact-subject').inputValue(), 'Disponibilità settimanale · Ortensia');
+    report.interactions.push('B2B, catalogue downloads and weekly availability enquiries');
     for(const file of expectedFiles) {
       await p.setViewportSize({width:390,height:844}); await p.goto(base+file);
       await p.locator('.menu-toggle').click();
@@ -233,8 +246,14 @@ function check(value, message) { assert.ok(value, message); }
     await p.locator('#contact-company').fill('Azienda di prova');
     assert.equal(await p.locator('#contact-subject').inputValue(), '');
     await p.locator('#contact-form button[type=submit]').click();
-    check((await p.locator('.form-status').innerText()).includes('non è stato inviato'),'Local-only submit');
-    report.interactions.push('Contact form focus, privacy dialog, required company, optional subject and demonstrative non-sending submission');
+    check((await p.locator('.form-status').innerText()).includes('Bozza pronta'),'Draft is ready');
+    const draft = new URL(await p.locator('.mail-launch').getAttribute('href'));
+    assert.equal(draft.protocol,'mailto:');
+    assert.equal(draft.pathname,'info@vivaipontini.it');
+    check(draft.searchParams.get('body').includes('Azienda di prova'),'Company copied into email');
+    await p.locator('#contact-message').fill('Revisione');
+    check(!await p.locator('.mail-launch').isVisible(), 'Edits invalidate old email');
+    report.interactions.push('Contact form focus, privacy dialog, required company, optional subject and draft for email app');
 
     await p.setViewportSize({width:667,height:375});
     await p.goto(base+'capolavoro.html');

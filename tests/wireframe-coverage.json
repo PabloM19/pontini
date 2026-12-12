@@ -16,13 +16,13 @@
   "azienda.html": {
     "source": "W 2",
     "sections": {
-      ".company-video": 1,
       ".company-numbers>div": 5,
       ".family-block": 1,
-      ".company-gallery .gallery-landscape": 1,
       ".gallery-portraits figure": 3,
       ".company-closing": 1,
-      ".company-cta": 1
+      ".company-cta": 1,
+      ".company-overview": 1,
+      ".company-history": 1
     }
   },
   "tecnologie.html": {
@@ -30,8 +30,8 @@
     "sections": {
       ".tech-intro": 1,
       ".tech-block": 6,
-      ".tech-video": 2,
-      ".tech-placeholder": 2,
+      ".tech-video": 0,
+      ".tech-placeholder": 0,
       ".tech-media img": 2,
       ".company-cta": 1
     },
@@ -49,9 +49,9 @@
     "source": "W 4",
     "sections": {
       ".tech-block": 4,
-      ".tech-video": 1,
-      ".eco-energy .tech-media": 2,
-      ".company-cta": 1
+      ".tech-video": 0,
+      ".company-cta": 1,
+      ".eco-logos": 1
     },
     "headings": [
       "ECO investimenti",
@@ -64,7 +64,7 @@
   "team.html": {
     "source": "W 5",
     "sections": {
-      ".team-group-photo": 1,
+      ".team-group-photo": 0,
       ".team-intro": 1,
       ".team-card": 3,
       ".team-contacts a[href^=mailto]": 3,
@@ -109,35 +109,38 @@
       ".plant-main-photo": 1,
       ".availability-month": 12,
       ".plant-description": 1,
-      ".plant-gallery>*": 6,
+      ".plant-gallery>*": 1,
       ".catalog-downloads": 1,
-      ".catalog-certifications": 1
+      ".catalog-certifications": 1,
+      ".plant-gallery [data-gallery-image]": 1
     }
   },
   "pothos.html": {
     "source": "W 8: plantilla Featured",
     "sections": {
-      ".botanical-name": 1,
-      ".plant-numbers>div": 3,
+      ".botanical-name": 0,
+      ".plant-numbers>div": 0,
       ".plant-main-photo": 1,
       ".availability-month": 12,
       ".plant-description": 1,
-      ".plant-gallery>*": 6,
+      ".plant-gallery>*": 1,
       ".catalog-downloads": 1,
-      ".catalog-certifications": 1
+      ".catalog-certifications": 1,
+      ".plant-gallery [data-gallery-image]": 1
     }
   },
   "anthurium.html": {
     "source": "W 8: plantilla Featured",
     "sections": {
-      ".botanical-name": 1,
-      ".plant-numbers>div": 3,
+      ".botanical-name": 0,
+      ".plant-numbers>div": 0,
       ".plant-main-photo": 1,
       ".availability-month": 12,
       ".plant-description": 1,
-      ".plant-gallery>*": 6,
+      ".plant-gallery>*": 1,
       ".catalog-downloads": 1,
-      ".catalog-certifications": 1
+      ".catalog-certifications": 1,
+      ".plant-gallery [data-gallery-image]": 1
     }
   },
   "dipladenia.html": {
@@ -148,35 +151,38 @@
       ".plant-main-photo": 1,
       ".availability-month": 12,
       ".plant-description": 1,
-      ".plant-gallery>*": 6,
+      ".plant-gallery>*": 1,
       ".catalog-downloads": 1,
-      ".catalog-certifications": 1
+      ".catalog-certifications": 1,
+      ".plant-gallery [data-gallery-image]": 1
     }
   },
   "monstera.html": {
     "source": "W 9: plantilla Speciale",
     "sections": {
-      ".botanical-name": 1,
-      ".plant-numbers>div": 3,
+      ".botanical-name": 0,
+      ".plant-numbers>div": 0,
       ".plant-main-photo": 1,
       ".availability-month": 12,
       ".plant-description": 1,
-      ".plant-gallery>*": 6,
+      ".plant-gallery>*": 1,
       ".catalog-downloads": 1,
-      ".catalog-certifications": 1
+      ".catalog-certifications": 1,
+      ".plant-gallery [data-gallery-image]": 1
     }
   },
   "phalaenopsis.html": {
     "source": "W 9: plantilla Speciale",
     "sections": {
-      ".botanical-name": 1,
-      ".plant-numbers>div": 3,
+      ".botanical-name": 0,
+      ".plant-numbers>div": 0,
       ".plant-main-photo": 1,
       ".availability-month": 12,
       ".plant-description": 1,
-      ".plant-gallery>*": 6,
+      ".plant-gallery>*": 1,
       ".catalog-downloads": 1,
-      ".catalog-certifications": 1
+      ".catalog-certifications": 1,
+      ".plant-gallery [data-gallery-image]": 1
     }
   },
   "piante-verdi.html": {
@@ -193,7 +199,7 @@
   "piante-da-fiore.html": {
     "source": "Categoría requerida por reunión, reutilización W 10 + W 11",
     "sections": {
-      ".company-numbers>div": 3,
+      ".company-numbers>div": 0,
       ".category-intro": 1,
       ".category-plant": 28,
       ".catalog-downloads": 1,
@@ -205,11 +211,9 @@
     "sections": {
       ".catalog-hero": 1,
       ".catalog-intro": 1,
-      ".service-specialty .tech-video": 1,
       ".service-benefits": 1,
-      ".range-grid .product": 6,
-      ".testimonials": 1,
-      ".testimonial-controls button": 2,
+      ".range-grid .product": 2,
+      ".testimonials": 0,
       ".catalog-downloads": 1,
       ".catalog-certifications": 1
     },
@@ -219,8 +223,7 @@
       "Dormienza controllata in cella frigorifera",
       "Uniformità di lotto e radici strutturate",
       "Affidabilità e continuità industriale",
-      "Gamma di specie semilavorate",
-      "Testimonianze"
+      "Gamma di piante semilavorate"
     ]
   },
   "garden-center.html": {
@@ -228,18 +231,17 @@
     "sections": {
       ".catalog-hero": 1,
       ".catalog-intro": 1,
-      ".service-specialty .tech-video": 1,
       ".service-specialty a[href='capolavoro.html']": 1,
-      ".range-grid .product": 6,
-      ".testimonials": 1,
+      ".range-grid .product": 3,
+      ".testimonials": 0,
       ".catalog-downloads": 1,
-      ".catalog-certifications": 1
+      ".catalog-certifications": 1,
+      ".service-specialty .cap-film": 1
     },
     "headings": [
       "Piante finite per garden center",
       "Capolavoro! L’eccellenza italiana pronta per lo scaffale del tuo garden center",
-      "Gamma di piante per garden center",
-      "Testimonianze"
+      "Gamma di piante per garden center"
     ]
   },
   "grossisti.html": {
@@ -248,16 +250,15 @@
       ".catalog-hero": 1,
       ".catalog-intro": 1,
       ".service-map": 1,
-      ".range-grid .product": 6,
-      ".testimonials": 1,
+      ".range-grid .product": 3,
+      ".testimonials": 0,
       ".catalog-downloads": 1,
       ".catalog-certifications": 1
     },
     "headings": [
       "Fornitura di piante per grossisti",
       "Il miglior servizio logistico",
-      "Gamma di piante per grossisti",
-      "Testimonianze"
+      "Gamma di piante per grossisti"
     ]
   },
   "capolavoro.html": {
@@ -266,11 +267,10 @@
       ".cap-brand-hero": 1,
       ".cap-video-button": 1,
       ".catalog-intro": 1,
-      ".cap-triptych figure": 3,
       ".cap-materials .tech-block": 1,
       ".cap-gallery .cap-gallery-card": 3,
-      ".range-grid .product": 6,
-      ".company-cta": 1
+      ".company-cta": 1,
+      "[data-info=\"video-capolavoro\"]": 1
     },
     "headings": [
       "Capolavoro! The Art of Italian Plants",
