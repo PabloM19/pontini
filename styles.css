@@ -1818,3 +1818,162 @@ dialog:has(.cap-film) h2 { margin-right:40px; }
 }
 .breadcrumbs-top { padding-block: 14px; }
 .catalog-intro.intro-with-breadcrumbs { padding-block-start: clamp(24px, 3vw, 42px); }
+
+/* Pontini — variante de revisión. Hasta 960 px, la lectura sigue el margen
+   del contenido. Las cifras se centran por grupo, las marcas por pieza. */
+@media (max-width: 960px) {
+  :root { --rail: clamp(20px, 4vw, 36px); --space: clamp(42px, 7vw, 64px); }
+  .site-header { padding-inline: var(--rail); }
+  .site-footer { padding-inline: 0; }
+  .container, .company-layout.container, .site-footer .footer-inner, .site-footer .footer-credit {
+    width: calc(100% - var(--rail) * 2);
+    margin-inline: auto;
+  }
+  main .section-title, main .section-title.plant-subtitle {
+    max-width: none;
+    text-align: start;
+    margin-inline: 0;
+    font-size: clamp(1.38rem, 3.6vw, 1.78rem);
+    line-height: 1.15;
+    text-wrap: pretty;
+  }
+  main .section-title::after, main .section-title.plant-subtitle::after {
+    width: 84px;
+    margin: 12px 0 22px;
+    background-position: -3px 0;
+  }
+  main :is(h1,h2,h3,p) { overflow-wrap: anywhere; }
+  .intro-copy, .catalog-intro > p, .certifications > p, .service-split-vertical .company-copy > p {
+    text-align: start;
+    margin-inline: 0;
+    text-wrap: pretty;
+    max-inline-size: none;
+    line-height: 1.55;
+  }
+  .hero:has(#hero-title) .hero-content, .catalog-hero .hero-content { text-align: start; }
+  .hero .hero-content .hero-rule { width: min(112px, 40%); margin: 20px 0 24px; }
+  .introduction { padding-top: 30px; }
+  .introduction .intro-copy { margin-top: 28px; }
+  .products, .services, .certifications { padding-block: var(--space); text-align: start; }
+  .products .product h3, .range-grid .product h3, .catalog-grid .product h3 {
+    text-align: start; line-height: 1.18; margin-top: 10px;
+  }
+  .products .product-grid { gap: 20px 14px; margin-bottom: 24px; }
+  .products .product-image { aspect-ratio: 1.46; }
+  .products .product img { object-fit: cover; }
+  .certifications .membership, .catalog-certifications { text-align: center; }
+  .services .service-card-link p { line-height: 1.55; }
+  .company-cta, .contact-inner, .company-cta > div, .contact-inner > div {
+    text-align: start; align-items: start;
+  }
+  .category-banner .category-banner-content { text-align: start; align-items: flex-start; }
+  .catalog-offer .catalog-offer-content { text-align: start; padding: 26px var(--rail); }
+  .catalog-offer-content h2 { font-size: clamp(1.38rem, 3.6vw, 1.78rem); text-wrap: pretty; }
+  .catalog-offer-content p { margin-inline: 0; max-width: none; line-height: 1.5; }
+  .catalog-offer .catalog-downloads { justify-content: flex-start; }
+  .range-links { justify-content: start; }
+  .category-shortcuts { gap: 0 16px; }
+  .category-content h1 { margin-bottom: 6px; }
+  .category-content .category-shortcuts a { font-size: .96rem; }
+  .company-content .company-cta { padding: 28px var(--rail); }
+  .hero h1, .company-cta h2, .contact-inner h2 { text-wrap: pretty; }
+  .site-footer .footer-inner, .site-footer .footer-credit { padding-inline: 0; }
+  .site-footer .footer-credit { text-align: start; line-height: 1.5; }
+
+  /* Las dos superficies suman una fila. Los otros tres indicadores comparten
+     la siguiente. En tablet hay espacio para una sola línea de cinco. */
+  main .numbers, main .company-numbers:has(> :nth-child(4)) {
+    display: grid;
+    grid-template-columns: repeat(6,minmax(0,1fr));
+    width: 100%; max-width: none; margin-inline: 0;
+    gap: 24px 0; text-align: center;
+    align-items: stretch;
+  }
+  main .numbers > div:nth-child(n) {
+    display: block; grid-column: span 2;
+    text-align: center; padding: 0 5px;
+    min-width: 0; border: 0;
+  }
+  main .numbers:has(> :nth-child(5)) > div:nth-child(-n+2) { grid-column: span 3; }
+  main .numbers > div:nth-child(n+2) { border-inline-start: 1px solid #e0d9c6; }
+  main .numbers:has(> :nth-child(5)) > div:nth-child(3) { border-inline-start: 0; }
+  main .numbers .round-icon {
+    position: static; transform: none; display: grid; place-items: center;
+    width: 46px; height: 46px; margin: 0 auto 8px;
+  }
+  main .numbers .round-icon :is(img,svg) { width: 37px; height: 37px; }
+  main .numbers dt, main .category-content .company-numbers dt {
+    font-size: clamp(1.375rem, 5.9vw, 1.85rem);
+    letter-spacing: -.025em; line-height: 1.18;
+    white-space: normal; overflow-wrap: anywhere;
+  }
+  main .numbers dd {
+    font-size: clamp(.9rem, 2.4vw, 1rem);
+    line-height: 1.28; margin: 6px auto 0; max-width: 18ch;
+    text-wrap: balance; overflow-wrap: anywhere; hyphens: manual;
+  }
+  main .numbers dd br { display: none; }
+  .company-content .company-numbers { margin-block: 26px; }
+}
+@media (min-width: 760px) and (max-width: 960px) {
+  main .numbers:has(> :nth-child(5)) { grid-template-columns: repeat(5,minmax(0,1fr)); }
+  main .numbers:has(> :nth-child(5)) > div:nth-child(n) { grid-column: auto; }
+  main .numbers:has(> :nth-child(5)) > div:nth-child(3) { border-inline-start: 1px solid #e0d9c6; }
+}
+@media (max-width: 760px) {
+  .service-grid { gap: 18px; }
+  .service-grid article + article { border-top: 1px solid #dedacc; padding-top: 20px; }
+  .service-grid .service-cta { margin-top: 6px; min-height: 42px; }
+  .service-grid .service-card-link { grid-template-columns: 44px minmax(0,1fr); gap: 0 12px; }
+  .service-card-link .service-icon { width: 44px; height: 44px; object-position: center; }
+  .service-card-link h3 { font-size: clamp(1.25rem, 5.2vw, 1.45rem); }
+  .catalog-offer .catalog-downloads { align-items: stretch; }
+  .catalog-offer .catalog-downloads .button { max-width: none; width: 100%; }
+  .range-grid .product:has(.product-image) h3, .catalog-grid .product:has(.product-image) h3 { margin-top: 0; }
+}
+@media (max-width: 600px) {
+  main .numbers:not(:has(> :nth-child(4))) dt { font-size: clamp(1rem, 4.65vw, 1.375rem); }
+  main .numbers:not(:has(> :nth-child(4))) dd { font-size: .875rem; hyphens: manual; }
+  main .numbers:not(:has(> :nth-child(4))) > div { padding-inline: 3px; }
+  .products .product-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .products .product:first-child { grid-column: 1 / -1; }
+  .products .product:first-child .product-image { aspect-ratio: 1.82; }
+  .products .product h3 { margin-top: 8px; font-size: 1.25rem; }
+  .products > .button, .certifications > .button, .plant-requests .button { width: 100%; }
+  .certifications .certification-grid {
+    display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px;
+    margin: 30px 0 0; align-items: center;
+  }
+  .certifications .certification-logos { gap: 8px; align-items: center; }
+  .certifications .certification-logos img:nth-child(n) {
+    width: calc(50% - 4px); height: 70px; object-fit: contain; object-position: center; margin: 0;
+  }
+  .certifications .membership { gap: 4px; display: grid; justify-items: center; }
+  .certifications .membership p { font-size: .88rem; margin: 0; }
+  .certifications .membership img { height: auto; width: min(100%,108px); margin: 0; }
+  .certifications .membership a { width: 100%; }
+  .company-cta .button, .contact-inner .button { align-self: flex-start; }
+  .plant-requests { gap: 8px; }
+  .plant-detail-layout .plant-gallery {
+    width: 100%; margin: 0; justify-self: stretch; max-width: none;
+  }
+  .plant-gallery .plant-gallery-photo { display: flex; align-items: center; gap: 8px; background: var(--ink); }
+  .plant-gallery .plant-gallery-photo img { width: 56px; }
+  .plant-gallery .plant-gallery-photo span { background: transparent; color: white; }
+  .plant-gallery .plant-gallery-photo span::after { content: '  ↗'; }
+  .plant-detail-layout { gap: 16px; }
+  .contact-inner { gap: 16px; }
+  .contact-inner > div { border: 0; padding: 0; }
+  .category-shortcuts { gap: 0 12px; }
+  .category-content .category-shortcuts a { font-size: .9rem; }
+  .site-footer .footer-inner { gap: 22px; }
+  .site-footer .footer-nav {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 12px; align-items: start;
+  }
+  .site-footer .footer-nav a { overflow-wrap: anywhere; }
+  .site-footer .footer-legal { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+  .site-footer .footer-social .newsletter { max-width: none; }
+  .plant-requests .plant-category-link { margin: 0; }
+  .section-index { margin-top: 20px; }
+}

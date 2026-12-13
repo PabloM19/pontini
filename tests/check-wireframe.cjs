@@ -94,7 +94,14 @@ function check(value, message) { assert.ok(value, message); }
           cardColumns: document.querySelector('.product-grid') ? getComputedStyle(document.querySelector('.product-grid')).gridTemplateColumns.split(' ').length : null
         }));
         check(!state.overflow && !state.broken, `${file}: layout/assets at ${width}`);
-        if (width <= 600 && state.cardColumns) assert.equal(state.cardColumns, 1, `${file}: mobile plant cards`);
+        if (width <= 600 && state.cardColumns) {
+          const columns = file === 'index.html' ? 2 : 1;
+          assert.equal(state.cardColumns, columns, `${file}: mobile plant cards`);
+          if (file === 'index.html') {
+            assert.equal(await p.locator('.products .product:first-child').evaluate(card =>
+              getComputedStyle(card).gridColumn), '1 / -1', 'Featured plant spans both columns');
+          }
+        }
         if (state.sidebar) {
           assert.equal(state.sidebar, 'sticky', `${file}: sidebar at ${width}`);
           assert.equal(await p.locator('.sidebar-brand').isVisible(), width > 960);
@@ -122,7 +129,9 @@ function check(value, message) { assert.ok(value, message); }
         if (width <= 600) {
           check(await p.locator('.numbers').evaluateAll(groups => groups.every(group => {
             const rows = [...group.children].map(el => el.getBoundingClientRect());
-            return rows.every((row, i) => i === 0 || row.top >= rows[i - 1].bottom - 1);
+            return rows.every((card, index) => rows.slice(0, index).every(previous =>
+              card.left >= previous.right - 1 || previous.left >= card.right - 1 ||
+              card.top >= previous.bottom - 1 || previous.top >= card.bottom - 1));
           })), `${file}: metric rows overlap at ${width}`);
         }
         await p.evaluate(() => scrollTo(0, 0));
