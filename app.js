@@ -129,6 +129,10 @@ document.querySelectorAll('[data-info]').forEach(button => button.addEventListen
 dialog.addEventListener('close', () => content.querySelector('video')?.pause());
 document.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => {
+  if (dialog.classList.contains('gallery-dialog') && event.target.matches('#lightbox-media, #dialog-content, dialog')) {
+    dialog.close();
+    return;
+  }
   const rect = dialog.getBoundingClientRect();
   if (event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) dialog.close();
 });
@@ -139,104 +143,51 @@ dialog.addEventListener('close', () => {
   returnFocus?.focus();
 });
 
-// A single accessible lightbox covers real photographs and missing-image slots.
+// The same viewer serves category galleries and individual plant photographs.
 let lightboxItems = [];
 let lightboxIndex = 0;
-const lightboxSize = new ResizeObserver(updateLightboxZoom);
-dialog.addEventListener('close', () => lightboxSize.disconnect());
-
-function updateLightboxZoom() {
-  const media = document.getElementById('lightbox-media');
-  if (!dialog.open || !media) return;
-  const image = media.querySelector('img');
-  const zoom = dialog.querySelector('.lightbox-zoom');
-  zoom.disabled = !image?.naturalWidth ||
-    (image.naturalWidth <= media.clientWidth && image.naturalHeight <= media.clientHeight);
-  if (zoom.disabled) setLightboxZoom(false);
-}
-
-function setLightboxZoom(active) {
-  const media = document.getElementById('lightbox-media');
-  const zoom = dialog.querySelector('.lightbox-zoom');
-  media.classList.toggle('is-zoomed', active);
-  zoom.setAttribute('aria-pressed', String(active));
-  media.tabIndex = active ? 0 : -1;
-  const image = media.querySelector('img');
-  if (active) {
-    image.style.width = `${image.naturalWidth}px`;
-    media.scrollLeft = (media.scrollWidth - media.clientWidth) / 2;
-    media.scrollTop = (media.scrollHeight - media.clientHeight) / 2;
-  } else {
-    image?.style.removeProperty('width');
-    media.scrollTo(0, 0);
-    if (document.activeElement === media) dialog.querySelector('.dialog-close').focus();
-  }
-}
 
 function showLightboxItem() {
   const item = lightboxItems[lightboxIndex];
-  const media = document.getElementById('lightbox-media');
-  setLightboxZoom(false);
-  media.replaceChildren();
-  if (item.image) {
-    const img = document.createElement('img');
-    img.alt = item.name;
-    img.addEventListener('load', updateLightboxZoom);
-    img.src = item.image;
-    media.append(img);
-  } else {
-    const placeholder = document.createElement('div');
-    placeholder.className = 'catalog-placeholder lightbox-placeholder';
-    const leaf = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    leaf.setAttribute('aria-hidden', 'true');
-    const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-    use.setAttribute('href', '#i-leaf');
-    leaf.append(use);
-    const label = document.createElement('span');
-    label.textContent = 'Immagine da inserire';
-    placeholder.append(leaf, label);
-    media.append(placeholder);
-  }
-  document.getElementById('dialog-title').textContent = item.name;
-  const counter = document.getElementById('lightbox-counter');
-  if (counter) counter.textContent = `${lightboxIndex + 1} / ${lightboxItems.length}`;
-  updateLightboxZoom();
+  const photo = dialog.querySelector('#lightbox-media img');
+  photo.alt = item.name;
+  photo.src = item.image;
+  dialog.querySelector('#dialog-title').textContent = item.name;
 }
+
 function moveLightbox(step) {
   lightboxIndex = (lightboxIndex + step + lightboxItems.length) % lightboxItems.length;
   showLightboxItem();
 }
+
 function openLightbox(items, index, trigger) {
   lightboxItems = items;
   lightboxIndex = index;
-  const note = trigger.closest('[data-lightbox-note]')?.dataset.lightboxNote;
-  const controls = items.length > 1 ? `<div class="lightbox-controls">
-    <button type="button" aria-label="Immagine precedente" data-lightbox-step="-1">‹</button>
-    <p id="lightbox-counter" role="status"></p>
-    <button type="button" aria-label="Immagine successiva" data-lightbox-step="1">›</button>
-  </div>` : '';
-  openDialog(`<div id="lightbox-media" role="region" aria-label="Fotografia" tabindex="-1"></div>
-    <div class="lightbox-bar">
-      <div class="lightbox-caption"><h2 id="dialog-title"></h2>${note ? '<p></p>' : ''}</div>
-      <div class="lightbox-tools">
-        ${controls}
-        <button type="button" class="lightbox-zoom" aria-controls="lightbox-media" aria-pressed="false" disabled>Ingrandisci 1:1</button>
-      </div>
-    </div>`, trigger, { gallery: true });
-  if (note) dialog.querySelector('.lightbox-caption p').textContent = note;
-  const media = document.getElementById('lightbox-media');
-  const zoom = dialog.querySelector('.lightbox-zoom');
-  zoom.addEventListener('click', () => {
-    setLightboxZoom(zoom.getAttribute('aria-pressed') === 'false');
-  });
-  media.addEventListener('click', event => {
-    if (event.target.matches('img') && !zoom.disabled && zoom.getAttribute('aria-pressed') === 'false') {
-      setLightboxZoom(true);
-    }
-  });
-  dialog.querySelectorAll('[data-lightbox-step]').forEach(button => button.addEventListener('click', () => moveLightbox(Number(button.dataset.lightboxStep))));
+  const controls = items.length > 1 ? `
+    <button type="button" aria-label="Immagine precedente" data-lightbox-step="-1"></button>
+    <button type="button" aria-label="Immagine successiva" data-lightbox-step="1"></button>` : '';
+  openDialog(`<div id="lightbox-media"><img alt="" draggable="false">${controls}</div>
+    <h2 id="dialog-title" aria-live="polite"></h2>`, trigger, { gallery: true });
   showLightboxItem();
-  lightboxSize.observe(media);
+  if (items.length < 2) return;
+  const media = dialog.querySelector('#lightbox-media');
+  media.querySelectorAll('[data-lightbox-step]').forEach(button => {
+    button.addEventListener('click', () => moveLightbox(Number(button.dataset.lightboxStep)));
+  });
+  let start;
+  media.addEventListener('touchstart', event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, { passive: true });
+  media.addEventListener('touchcancel', () => { start = null; });
+  media.addEventListener('touchend', event => {
+    if (!start) return;
+    const dx = event.changedTouches[0].clientX - start.clientX;
+    const dy = event.changedTouches[0].clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      moveLightbox(dx < 0 ? 1 : -1);
+    }
+  }, { passive: true });
 }
 document.querySelectorAll('[data-lightbox-group]').forEach(button => {
   button.addEventListener('click', () => {
@@ -248,77 +199,11 @@ document.querySelectorAll('[data-gallery-image]').forEach(button => {
   button.addEventListener('click', () => openLightbox([{ name: button.dataset.galleryAlt, image: button.dataset.galleryImage }], 0, button));
 });
 dialog.addEventListener('keydown', event => {
-  if (lightboxItems.length < 2 || event.target.matches('#lightbox-media.is-zoomed')) return;
+  if (lightboxItems.length < 2) return;
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
     event.preventDefault();
     moveLightbox(event.key === 'ArrowLeft' ? -1 : 1);
   }
-});
-
-document.querySelectorAll('[data-photo-carousel]').forEach(carousel => {
-  const track = carousel.querySelector('[data-carousel-track]');
-  const navigation = carousel.querySelector('[data-carousel-nav]');
-  const previous = carousel.querySelector('[data-carousel-prev]');
-  const next = carousel.querySelector('[data-carousel-next]');
-  const count = carousel.querySelector('[data-carousel-count]');
-  const slides = [...track.children];
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const maxScroll = () => Math.max(0, track.scrollWidth - track.clientWidth);
-
-  function updateNavigation() {
-    const scrollable = maxScroll() > 2;
-    if (navigation.hidden === scrollable) {
-      navigation.hidden = !scrollable;
-      if (scrollable) {
-        carousel.setAttribute('aria-roledescription', 'carosello');
-        track.tabIndex = 0;
-      } else {
-        carousel.removeAttribute('aria-roledescription');
-        track.removeAttribute('tabindex');
-      }
-    }
-    if (!scrollable) return;
-    const left = track.scrollLeft;
-    const right = left + track.clientWidth;
-    const visible = slides.flatMap((slide, index) =>
-      slide.offsetLeft >= left - 2 && slide.offsetLeft + slide.offsetWidth <= right + 2
-        ? [index + 1]
-        : []
-    );
-    if (visible.length) {
-      const range = visible.length > 1 ? `${visible[0]}–${visible.at(-1)}` : visible[0];
-      const label = `${range} / ${slides.length}`;
-      if (count.textContent !== label) count.textContent = label;
-    }
-    previous.setAttribute('aria-disabled', String(left <= 2));
-    next.setAttribute('aria-disabled', String(left >= maxScroll() - 2));
-  }
-
-  function goTo(left) {
-    track.scrollTo({ left, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
-  }
-
-  function step(direction) {
-    const stops = slides.map(slide => Math.min(slide.offsetLeft, maxScroll()));
-    const target = direction > 0
-      ? stops.find(left => left > track.scrollLeft + 2)
-      : stops.findLast(left => left < track.scrollLeft - 2);
-    if (target !== undefined) goTo(target);
-  }
-
-  previous.addEventListener('click', () => step(-1));
-  next.addEventListener('click', () => step(1));
-  track.addEventListener('keydown', event => {
-    if (event.target !== track) return;
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-      event.preventDefault();
-      step(event.key === 'ArrowRight' ? 1 : -1);
-    }
-  });
-  track.addEventListener('scroll', updateNavigation, { passive: true });
-  const resizeObserver = new ResizeObserver(updateNavigation);
-  resizeObserver.observe(track);
-  updateNavigation();
 });
 
 document.querySelector('#load-map')?.addEventListener('click', event => {
@@ -344,6 +229,12 @@ if (contactForm) {
   const draft = contactForm.querySelector('#mail-draft');
   const launch = contactForm.querySelector('.mail-launch');
   const status = contactForm.querySelector('.form-status');
+  function setMailStatus(before, after = '.') {
+    const link = document.createElement('a');
+    link.href = contactForm.action;
+    link.textContent = link.href.slice('mailto:'.length);
+    status.replaceChildren(before, link, after);
+  }
   contactForm.addEventListener('input', () => {
     preview.hidden = true;
     status.textContent = '';
@@ -361,16 +252,15 @@ if (contactForm) {
     const uri = 'mailto:info@vivaipontini.it?subject=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
     const long = uri.length > 1900;
     launch.href = long ? uri.split('&body=')[0] : uri;
-    status.textContent = long
-      ? 'Copia il testo e incollalo nella tua app di posta. Invia la richiesta a info@vivaipontini.it.'
-      : 'Bozza pronta. Apri la tua app di posta per inviarla a info@vivaipontini.it, oppure copia il testo.';
+    if (long) setMailStatus('Copia il testo e incollalo nella tua app di posta. Invia la richiesta a ');
+    else setMailStatus('Bozza pronta. Apri la tua app di posta per inviarla a ', ', oppure copia il testo.');
     preview.hidden = false;
     status.focus();
   });
   contactForm.querySelector('.copy-draft').addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(draft.value);
-      status.textContent = 'Testo copiato. Incollalo nella tua email a info@vivaipontini.it.';
+      setMailStatus('Testo copiato. Incollalo nella tua email a ');
     } catch {
       draft.select();
       status.textContent = 'Testo selezionato. Usa il comando Copia del dispositivo.';

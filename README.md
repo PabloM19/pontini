@@ -17,9 +17,9 @@ El PDF descargable en `assets/catalogo-pontini.pdf` recoge las 57 plantas fotogr
 
 ## Integraciones y material pendiente
 
-- El portal B2B enlaza al destino publicado por el Consorzio. El formulario compone un borrador en el navegador y permite abrir la aplicación de correo o copiar el texto. No existe almacenamiento de consultas en el sitio ni envío automático. Comprobar el destinatario con el cliente antes de configurar SMTP. La disponibilidad semanal se solicita por correo y los calendarios desplegables están identificados como ejemplos.
+- El portal B2B enlaza al destino publicado por el Consorzio. El formulario compone un borrador en el navegador y permite abrir la aplicación de correo o copiar el texto. No existe almacenamiento de consultas en el sitio ni envío automático. Comprobar el destinatario con el cliente antes de configurar SMTP. La disponibilidad semanal se solicita por correo y los seis calendarios son estáticos. Anthurium y Pothos tienen suministro anual confirmado. Los otros cuatro calendarios muestran meses de ejemplo.
 - Google Maps solo se carga por petición del visitante. Revisar la información de privacidad y los servicios con el cliente antes del lanzamiento. WhatsApp necesita número confirmado.
-- El mapa identifica el origen de la producción. Queda pendiente la cobertura por país. La cartografía base procede de Natural Earth, dominio público. Siguen en revisión los banners de categoría, las fotos de equipo, textos de las cuatro fichas breves, iconos complementarios y tipografía. Playfair Display Bold sustituye a Acta Display temporalmente.
+- El mapa identifica el origen de la producción. Queda pendiente la cobertura por país. La cartografía base procede de Natural Earth, dominio público. Siguen en revisión los banners de categoría, las fotos de equipo, textos de Monstera y Phalaenopsis, iconos complementarios y tipografía. Playfair Display Bold sustituye a Acta Display temporalmente.
 - La integración con el CMS y la traducción son fases posteriores. El entorno de WordPress de pruebas se documenta en `staging/estado-servidor.md`.
 
 Los documentos de `docs/` e `investigacion/` recogen las decisiones y referencias de las fases previas.

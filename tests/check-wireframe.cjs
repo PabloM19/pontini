@@ -94,6 +94,53 @@ function check(value, message) { assert.ok(value, message); }
           cardColumns: document.querySelector('.product-grid') ? getComputedStyle(document.querySelector('.product-grid')).gridTemplateColumns.split(' ').length : null
         }));
         check(!state.overflow && !state.broken, `${file}: layout/assets at ${width}`);
+        const issues = await p.evaluate(() => {
+          const problems = [];
+          const rect = el => el.getBoundingClientRect();
+          const style = el => getComputedStyle(el);
+          const gold = 'rgb(176, 148, 61)';
+          const white = 'rgb(255, 255, 255)';
+          for (const link of document.querySelectorAll('a[href^="tel:"], a[href^="mailto:"]')) {
+            if (link.target || (link.protocol === 'tel:' && !/^tel:\+\d+$/.test(link.href))) problems.push(link.href);
+          }
+          for (const icon of document.querySelectorAll('.footer-contact .navigation-icon')) {
+            if (style(icon).color !== white || !icon.closest('a')) problems.push('footer icon');
+          }
+          for (const text of document.querySelectorAll('.banner-ink :is(h2,p), .catalog-offer-content :is(h2,p)')) {
+            if (style(text).color !== white || style(text).textShadow !== 'none') problems.push('banner text');
+          }
+          for (const label of document.querySelectorAll('.category-plant-name')) {
+            if (style(label).color !== white || style(label).textAlign !== 'center') problems.push('plant caption');
+            if (label.closest('.category-green') && style(label.parentElement).backgroundColor !== gold) problems.push('green plant caption band');
+          }
+          for (const title of document.querySelectorAll('.section-title')) {
+            if (style(title).color !== gold) problems.push('section heading color');
+          }
+          const offer = document.querySelector('.catalog-offer');
+          if (offer) {
+            if (style(offer.firstElementChild).backgroundColor !== gold) problems.push('offer color');
+            for (const row of offer.children) {
+              const [title, actions] = [...row.children].map(rect);
+              if (rect(offer).width > 680 && (!actions || actions.left < title.right - 1)) problems.push('offer columns');
+              if (!actions || actions.right > rect(offer).right + 1) problems.push('offer actions overflow');
+            }
+          }
+          const intro = document.querySelector('.audience-hero + .catalog-intro');
+          if (intro) {
+            const ratio = rect(intro.firstElementChild).width / rect(intro).width;
+            if (Math.abs(ratio - (innerWidth > 700 ? .8 : 1)) > .025 || style(intro).columnCount !== 'auto') problems.push('service intro');
+          }
+          const closing = document.querySelector('.company-closing');
+          if (closing && innerWidth > 720) {
+            const photo = document.querySelector('.gallery-portraits figure:nth-child(2)');
+            if (Math.abs(rect(photo).left - rect(closing.lastElementChild).left) > 1) problems.push('closing grid');
+          }
+          for (const month of document.querySelectorAll('.availability-month')) {
+            if (month.scrollWidth > month.clientWidth || rect(month).height < 20) problems.push('month dimensions');
+          }
+          return problems;
+        });
+        assert.deepEqual(issues, [], `${file}: visual checks at ${width}`);
         if (width <= 600 && state.cardColumns) {
           const columns = file === 'index.html' ? 2 : 1;
           assert.equal(state.cardColumns, columns, `${file}: mobile plant cards`);
@@ -135,7 +182,10 @@ function check(value, message) { assert.ok(value, message); }
           })), `${file}: metric rows overlap at ${width}`);
         }
         await p.evaluate(() => scrollTo(0, 0));
-        if ([1440,390].includes(width)) await p.screenshot({ path: path.join(output, `${file.slice(0,-5)}-${width}.png`), fullPage:true });
+        if ([1440,390].includes(width)) {
+          await p.evaluate(() => document.activeElement.blur());
+          await p.screenshot({ path: path.join(output, `${file.slice(0,-5)}-${width}.png`), fullPage:true });
+        }
         report.layouts.push({ file, width, ...state });
       }
       process.stdout.write(`Layout OK: ${file}\n`);
@@ -157,21 +207,26 @@ function check(value, message) { assert.ok(value, message); }
           await trigger.click();
           check(await p.locator('dialog').isVisible(), `${file}: lightbox ${i}`);
           assert.equal(await p.locator('#dialog-title').innerText(), name);
-          assert.equal(await p.locator('#lightbox-counter').innerText(), `${i+1} / ${total}`);
+          assert.equal(await p.locator('#lightbox-counter, .lightbox-zoom').count(), 0);
           assert.equal(await p.locator('dialog img').getAttribute('src'), image);
           await p.keyboard.press('Escape');
           check(await trigger.evaluate(e => e===document.activeElement), `${file}: return focus`);
         }
+        async function verifyPhoto(index) {
+          const card = cards.nth(index);
+          assert.equal(await p.locator('#lightbox-media img').getAttribute('src'), await card.getAttribute('data-lightbox-image'));
+          assert.equal(await p.locator('#dialog-title').innerText(), await card.getAttribute('data-lightbox-name'));
+        }
         await cards.first().click();
         await p.getByRole('button',{name:'Immagine successiva',exact:true}).click();
-        assert.equal(await p.locator('#lightbox-counter').innerText(),`2 / ${total}`);
+        await verifyPhoto(1);
         await p.keyboard.press('ArrowRight');
-        assert.equal(await p.locator('#lightbox-counter').innerText(),`3 / ${total}`);
+        await verifyPhoto(2);
         await p.keyboard.press('ArrowLeft');
         await p.getByRole('button',{name:'Immagine precedente',exact:true}).click();
-        assert.equal(await p.locator('#lightbox-counter').innerText(),`1 / ${total}`);
+        await verifyPhoto(0);
         await p.getByRole('button',{name:'Immagine precedente',exact:true}).click();
-        assert.equal(await p.locator('#lightbox-counter').innerText(),`${total} / ${total}`);
+        await verifyPhoto(total - 1);
         await p.screenshot({path:path.join(output,`${file.slice(0,-5)}-lightbox-${width}.png`)});
         await p.getByRole('button',{name:'Chiudi finestra',exact:true}).click();
       }
@@ -180,6 +235,12 @@ function check(value, message) { assert.ok(value, message); }
     // Months communicate availability as static, accessible list items.
     for(const slug of ['pothos','ortensia','anthurium','dipladenia','monstera','phalaenopsis']) {
       await p.goto(base+slug+'.html');
+      assert.equal(await p.locator('.plant-requests,.plant-category-link').count(), 0);
+      assert.equal(await p.locator('.plant-main-photo + .plant-availability + .plant-description').count(), 1);
+      assert.equal(await p.locator('.plant-gallery + .catalog-offer').count(), 1);
+      if (coverage[slug + '.html'].sections['.plant-numbers>div']) {
+        assert.equal(await p.locator('.plant-numbers + .plant-main-photo').count(), 1);
+      }
       const mainPhoto = p.locator('.plant-main-photo img');
       assert.equal(await mainPhoto.getAttribute('src'), `assets/prodotti/schede/${slug}.jpg`);
       await mainPhoto.evaluate(img => img.decode());
@@ -187,9 +248,17 @@ function check(value, message) { assert.ok(value, message); }
         const bounds = img.getBoundingClientRect();
         return Math.abs(bounds.height - bounds.width * img.naturalHeight / img.naturalWidth) < 1;
       }), `${slug}: product image keeps its native proportions`);
-      await p.locator('.plant-availability summary').click();
+      assert.equal(await p.locator('details.plant-availability, .plant-availability summary').count(), 0);
+      assert.equal(await p.locator('.plant-availability h2').innerText(), 'Calendario indicativo di disponibilità');
+      const labels = 'GEN FEB MAR APR MAG GIU LUG AGO SET OTT NOV DIC'.split(' ');
+      if (['pothos','anthurium'].includes(slug)) {
+        assert.equal(await p.locator('.availability-month.is-available').count(), 12);
+      }
       for(let i=0;i<12;i++) {
         const month=p.locator('.availability-month').nth(i);
+        check(await month.isVisible(), slug + ': month visible without interaction');
+        assert.equal(await month.locator('[aria-hidden]').textContent(), labels[i]);
+        assert.equal(await month.evaluate(el => getComputedStyle(el).borderTopStyle), 'solid');
         check(await month.locator('.sr-only').textContent(), `${slug}: missing month label ${i}`);
         assert.equal(await month.evaluate(el => el.tagName), 'LI');
         assert.equal(await month.evaluate(el => el.tabIndex), -1);
@@ -219,7 +288,14 @@ function check(value, message) { assert.ok(value, message); }
       check(!/Lorem ipsum|Immagine da inserire|Foto da inserire|Video in preparazione/i.test(await p.locator('main').innerText()), file + ': placeholder');
       if (coverage[file].sections['.catalog-downloads']) {
         assert.equal(await p.locator('.catalog-downloads a[download]').getAttribute('href'), 'assets/catalogo-pontini.pdf');
-        assert.equal(await p.locator('.catalog-downloads a.gold-button').getAttribute('href'), 'contatti.html?richiesta=disponibilita#scrivici');
+        const query = p.locator('.catalog-downloads a:not([download])');
+        const plant = await p.locator('.plant-content h1').count() ? await p.locator('.plant-content h1').textContent() : null;
+        const suffix = plant ? '&pianta=' + plant : '';
+        assert.equal(await query.getAttribute('href'), 'contatti.html?richiesta=disponibilita'+suffix+'#scrivici');
+        if (plant) {
+          await query.click();
+          assert.equal(await p.locator('#contact-subject').inputValue(), 'Disponibilità settimanale · ' + plant);
+        }
       }
     }
     await p.goto(base+'contatti.html?richiesta=disponibilita&pianta=Ortensia#scrivici');
@@ -276,7 +352,10 @@ function check(value, message) { assert.ok(value, message); }
 
     await p.setViewportSize({width:667,height:375});
     await p.goto(base+'capolavoro.html');
-    const galleryCard = p.locator('.cap-gallery-card').first();
+    const mosaic = await p.locator('.cap-mosaic img').evaluateAll(imgs => imgs.map(img => img.getBoundingClientRect()));
+    check(mosaic.every((rect, i) => !i || Math.abs(rect.left - mosaic[i-1].right) < 1), 'Continuous mosaic');
+    await p.goto(base+'piante-verdi.html');
+    const galleryCard = p.locator('.category-plant').first();
     await galleryCard.click();
     const galleryDialog = p.locator('.gallery-dialog');
     const galleryClose = galleryDialog.getByRole('button', {name:'Chiudi finestra', exact:true});
@@ -289,7 +368,8 @@ function check(value, message) { assert.ok(value, message); }
       }), 'Short-screen gallery controls fit inside the dialog');
     }
     await galleryNext.click();
-    assert.equal(await galleryDialog.getByRole('status').textContent(), '2 / 3');
+    assert.equal(await galleryDialog.locator('img').getAttribute('src'),
+      await p.locator('.category-plant').nth(1).getAttribute('data-lightbox-image'));
     await galleryClose.click();
     check(await galleryCard.evaluate(el => el === document.activeElement), 'Gallery close restores focus');
     await p.goto(base+'ortensia.html');

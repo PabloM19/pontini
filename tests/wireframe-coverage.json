@@ -23,7 +23,10 @@
       ".company-cta": 1,
       ".company-overview": 1,
       ".company-history": 1
-    }
+    },
+    "headings": [
+      "La stessa passione, uno sguardo al futuro."
+    ]
   },
   "tecnologie.html": {
     "source": "W 3",
@@ -51,7 +54,8 @@
       ".tech-block": 4,
       ".tech-video": 0,
       ".company-cta": 1,
-      ".eco-logos": 1
+      ".eco-logos": 1,
+      ".eco-logos section img": 2
     },
     "headings": [
       "ECO investimenti",
@@ -68,7 +72,8 @@
       ".team-intro": 1,
       ".team-card": 3,
       ".team-contacts a[href^=mailto]": 3,
-      ".company-cta": 1
+      ".company-cta": 1,
+      ".team-contacts a[href^=tel]": 2
     }
   },
   "contatti.html": {
@@ -118,29 +123,34 @@
   "pothos.html": {
     "source": "W 8: plantilla Featured",
     "sections": {
-      ".botanical-name": 0,
-      ".plant-numbers>div": 0,
+      ".botanical-name": 1,
+      ".plant-numbers>div": 3,
       ".plant-main-photo": 1,
       ".availability-month": 12,
       ".plant-description": 1,
       ".plant-gallery>*": 1,
       ".catalog-downloads": 1,
       ".catalog-certifications": 1,
-      ".plant-gallery [data-gallery-image]": 1
+      ".plant-gallery [data-gallery-image]": 1,
+      ".plant-data .plant-lines": 1,
+      ".plant-formats section": 4,
+      ".plant-formats li": 5
     }
   },
   "anthurium.html": {
     "source": "W 8: plantilla Featured",
     "sections": {
-      ".botanical-name": 0,
-      ".plant-numbers>div": 0,
+      ".botanical-name": 1,
+      ".plant-numbers>div": 3,
       ".plant-main-photo": 1,
       ".availability-month": 12,
       ".plant-description": 1,
       ".plant-gallery>*": 1,
       ".catalog-downloads": 1,
       ".catalog-certifications": 1,
-      ".plant-gallery [data-gallery-image]": 1
+      ".plant-gallery [data-gallery-image]": 1,
+      ".plant-data .plant-lines": 2,
+      ".plant-sizes li": 3
     }
   },
   "dipladenia.html": {
@@ -268,9 +278,10 @@
       ".cap-video-button": 1,
       ".catalog-intro": 1,
       ".cap-materials .tech-block": 1,
-      ".cap-gallery .cap-gallery-card": 3,
       ".company-cta": 1,
-      "[data-info=\"video-capolavoro\"]": 1
+      "[data-info=\"video-capolavoro\"]": 1,
+      ".cap-gallery .cap-mosaic img": 3,
+      ".cap-gallery :is(button, a)": 0
     },
     "headings": [
       "Capolavoro! The Art of Italian Plants",
