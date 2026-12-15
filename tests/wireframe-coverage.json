@@ -184,11 +184,13 @@
   "phalaenopsis.html": {
     "source": "W 9: plantilla Speciale",
     "sections": {
-      ".botanical-name": 0,
+      ".botanical-name": 1,
       ".plant-numbers>div": 0,
       ".plant-main-photo": 1,
       ".availability-month": 12,
+      ".availability-month.is-available": 9,
       ".plant-description": 1,
+      ".plant-data .plant-lines": 1,
       ".plant-gallery>*": 1,
       ".catalog-downloads": 1,
       ".catalog-certifications": 1,

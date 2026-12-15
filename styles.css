@@ -779,6 +779,7 @@ html {
 .icon-facebook { --icon: url('assets/navigation/facebook.svg'); }
 .icon-instagram { --icon: url('assets/navigation/instagram.svg'); }
 .icon-linkedin { --icon: url('assets/navigation/linkedin.svg'); }
+.icon-youtube { --icon: url('assets/navigation/youtube.svg'); }
 .icon-telefono { --icon: url('assets/navigation/telefono.svg'); }
 .icon-email { --icon: url('assets/navigation/email.svg'); }
 
@@ -787,11 +788,13 @@ html {
   place-items: center;
   border: 0;
   width: 44px;
+  min-width: 0;
   height: 44px;
 }
 
 :is(.sidebar-social, .footer-social .socials) .navigation-icon {
   width: 44px;
+  max-width: 100%;
   height: 44px;
 }
 
@@ -799,6 +802,8 @@ html {
   gap: 5px;
   border-top-color: #ffffff3d;
 }
+
+.footer-social .socials { gap: 5px; }
 
 a:is([href^="mailto:"], [href^="tel:"]):is(:hover, :focus-visible),
 .contact-methods a:is(:hover, :focus-visible) .contact-icon {
@@ -895,8 +900,7 @@ main, .site-footer, dialog {
     margin-inline-start: 12px;
   }
   .sidebar-toggle[aria-expanded="true"]::after { transform: rotate(225deg); }
-  .sidebar-toggle[aria-expanded="false"] + .sidebar-panel,
-  .company-sidebar .sidebar-social { display: none; }
+  .sidebar-toggle[aria-expanded="false"] + .sidebar-panel { display: none; }
   .company-sidebar .sidebar-panel { padding: 0 20px 16px; }
   .company-sidebar nav a { min-height: 44px; display: flex; align-items: center; }
   .company-sidebar :is(nav, .plant-sidebar-group) { gap: 0; }
@@ -1402,9 +1406,26 @@ main, .site-footer, dialog {
 #contact-form .form-grid :is(input,textarea) { border-color:#85857d; }
 #scrivici { scroll-margin-block-start:18px; }
 .cap-film { display:block; background:#101921; width:100%; height:auto; aspect-ratio:16/9; }
-dialog:has(.cap-film) { width:min(96vw, 1024px); max-width:none; padding:clamp(16px,3vw,36px); }
-dialog:has(.cap-film) video { max-height:65dvh; }
-dialog:has(.cap-film) h2 { margin-right:40px; }
+dialog:has(.capolavoro-youtube) {
+  width: min(96vw, 1024px);
+  max-width: none;
+  max-height: 95dvh;
+  padding: clamp(16px, 3vw, 36px);
+}
+dialog:has(.capolavoro-youtube) h2 { margin-right: 40px; }
+.capolavoro-youtube {
+  display: block;
+  width: min(100%, max(230px, calc(177.78dvh - 240px)));
+  aspect-ratio: 16 / 9;
+  border: 0;
+  background: #101921;
+  margin-inline: auto;
+}
+.video-source-link {
+  margin: 12px 0 0;
+  text-align: center;
+  text-decoration: underline;
+}
 .footer-social .newsletter { max-width:190px; }
 
 /* Product families: preserve the entire portrait, including the watermark. */

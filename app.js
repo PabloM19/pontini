@@ -99,7 +99,7 @@ const dialog = document.getElementById('preview-dialog');
 const content = document.getElementById('dialog-content');
 const info = {
   privacy: ['Informativa sulla privacy', 'Il modulo prepara una bozza nel browser. I dati non vengono inviati dal modulo al server di questo sito. Se invii l’email, il Consorzio Vivai Pontini riceverà il nome, l’azienda, l’indirizzo email e il messaggio per rispondere alla richiesta.', 'Per informazioni sul trattamento dei dati o per esercitare i tuoi diritti, contatta il Consorzio Vivai Pontini, Via Migliara 53 1/2 DX n°245, 04014 Pontinia (LT).'],
-  cookies: ['Cookie e servizi esterni', 'Queste pagine non utilizzano cookie pubblicitari o di analisi. Le immagini, i video e i caratteri sono ospitati sul sito.', 'La mappa in Contatti si collega a Google solo se scegli di mostrarla. Google, il portale B2B e i social network gestiscono i dati secondo le proprie informative.']
+  cookies: ['Cookie e servizi esterni', 'Il sito non installa direttamente cookie pubblicitari o di analisi.', 'La mappa in Contatti si collega a Google se scegli di mostrarla. Il video di Capolavoro! si collega a YouTube quando apri il lettore. Google, YouTube, il portale B2B e i social network gestiscono i dati secondo le proprie informative.']
 };
 let returnFocus;
 function openDialog(html, trigger, { gallery = false } = {}) {
@@ -116,17 +116,16 @@ function openDialog(html, trigger, { gallery = false } = {}) {
 document.querySelectorAll('[data-info]').forEach(button => button.addEventListener('click', () => {
   if (button.dataset.info === 'video-capolavoro') {
     openDialog(`<h2 id="dialog-title">Capolavoro!</h2>
-      <video class="cap-film" controls playsinline preload="metadata" poster="assets/capolavoro-poster.jpg" aria-label="Capolavoro! Dalle serre al punto vendita, video senza audio">
-        <source src="assets/capolavoro.mp4" type="video/mp4"><source src="assets/capolavoro.webm" type="video/webm">
-        <a href="assets/capolavoro.mp4">Guarda il video</a>
-      </video><p>Dalle serre al punto vendita, le piante di Capolavoro! si riconoscono dalle etichette con il motivo del marmo e la finitura dorata.</p>`, button);
-    content.querySelector('video').play().catch(() => {});
+      <iframe class="capolavoro-youtube" src="https://www.youtube-nocookie.com/embed/wQzjx8AQGCE?autoplay=1&amp;playsinline=1"
+        title="Capolavoro! The Art of Italian Plants" referrerpolicy="strict-origin-when-cross-origin"
+        allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+      <p class="video-source-link"><a href="https://www.youtube.com/watch?v=wQzjx8AQGCE" target="_blank" rel="noopener noreferrer">Apri su YouTube</a></p>`, button);
     return;
   }
   const [title, lead, description] = info[button.dataset.info];
   openDialog(`<p class="eyebrow">Vivai Pontini</p><h2 id="dialog-title">${title}</h2><p>${lead}</p><p>${description}</p><div class="dialog-links"><a href="mailto:info@vivaipontini.it">Scrivici</a><a href="tel:+390773852003">+39 0773 852003</a></div>`, button);
 }));
-dialog.addEventListener('close', () => content.querySelector('video')?.pause());
+dialog.addEventListener('close', () => content.querySelector('.capolavoro-youtube')?.remove());
 document.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => {
   if (dialog.classList.contains('gallery-dialog') && event.target.matches('#lightbox-media, #dialog-content, dialog')) {
