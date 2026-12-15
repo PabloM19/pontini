@@ -101,8 +101,10 @@
       ".catalog-downloads": 1,
       ".catalog-certifications": 1,
       "#piante-verdi .category-banner": 1,
+      "#piante-verdi .category-banner img[src='assets/prodotti/schede/monstera.jpg']": 1,
       "#piante-verdi .category-banner a": 1,
       "#piante-da-fiore .category-banner": 1,
+      "#piante-da-fiore .category-banner img[src='assets/prodotti/schede/ortensia.jpg']": 1,
       "#piante-da-fiore .category-banner a": 1
     }
   },
@@ -202,6 +204,7 @@
     "sections": {
       ".company-numbers>div": 3,
       ".category-intro": 1,
+      ".category-varieties > li": 6,
       ".category-plant": 29,
       ".category-plant-name": 29,
       ".catalog-downloads": 1,
@@ -213,6 +216,7 @@
     "sections": {
       ".company-numbers>div": 0,
       ".category-intro": 1,
+      ".category-varieties > li > a": 4,
       ".category-plant": 28,
       ".catalog-downloads": 1,
       ".catalog-certifications": 1
@@ -243,6 +247,7 @@
     "sections": {
       ".catalog-hero": 1,
       ".catalog-intro": 1,
+      ".catalog-intro > p": 2,
       ".service-specialty a[href='capolavoro.html']": 1,
       ".range-grid .product": 3,
       ".testimonials": 0,
@@ -261,7 +266,10 @@
     "sections": {
       ".catalog-hero": 1,
       ".catalog-intro": 1,
+      ".catalog-intro > p": 2,
       ".service-map": 1,
+      ".service-map-key li": 2,
+      ".service-map + .service-logistics > p": 4,
       ".range-grid .product": 3,
       ".testimonials": 0,
       ".catalog-downloads": 1,
