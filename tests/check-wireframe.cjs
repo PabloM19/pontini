@@ -294,6 +294,7 @@ function check(value, message) { assert.ok(value, message); }
         assert.equal(await query.getAttribute('href'), 'contatti.html?richiesta=disponibilita'+suffix+'#scrivici');
         if (plant) {
           await query.click();
+          await p.waitForLoadState('domcontentloaded');
           assert.equal(await p.locator('#contact-subject').inputValue(), 'Disponibilità settimanale · ' + plant);
         }
       }
