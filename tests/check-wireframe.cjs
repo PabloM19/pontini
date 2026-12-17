@@ -40,6 +40,7 @@ function check(value, message) { assert.ok(value, message); }
       const trail = p.locator('.breadcrumbs');
       assert.equal(await trail.count(), file === 'index.html' ? 0 : 1);
       if (file !== 'index.html') {
+        assert.equal(await p.locator('.site-header + .breadcrumbs ~ main').count(), 1, file + ': breadcrumbs between header and content');
         const breadcrumbs = JSON.parse(await p.locator('script[type="application/ld+json"]').textContent());
         assert.equal(breadcrumbs['@type'], 'BreadcrumbList');
         assert.equal(breadcrumbs.itemListElement.length, await trail.locator('li').count());
@@ -169,6 +170,14 @@ function check(value, message) { assert.ok(value, message); }
               const sidebar = document.querySelector('.company-sidebar').getBoundingClientRect();
               return header.top === 0 && Math.abs(sidebar.top - header.bottom - 16) < 2;
             }), `${file}: sticky position below header`);
+            if (file === 'team.html' && width === 1440) {
+              await p.evaluate(() => scrollTo({top:500,behavior:'instant'}));
+              await p.waitForFunction(() => {
+                const header = document.querySelector('.site-header').getBoundingClientRect();
+                const panel = document.querySelector('.sidebar-panel').getBoundingClientRect();
+                return panel.top >= header.bottom && panel.height > 0;
+              });
+            }
             await p.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
             check(await p.evaluate(() => document.querySelector('.company-sidebar').getBoundingClientRect().bottom <= document.querySelector('footer').getBoundingClientRect().top), `${file}: sidebar overlaps footer`);
           }

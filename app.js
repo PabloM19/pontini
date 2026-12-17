@@ -93,6 +93,33 @@ if (sidebar) {
     document.documentElement.style.setProperty('--section-toggle-height', toggle.offsetHeight + 'px');
     if (!toggle.offsetHeight) collapse();
   }).observe(toggle);
+
+  // Give the navigation priority when the footer starts to enter the viewport.
+  const layout = sidebar.closest('.company-layout');
+  const desktop = matchMedia('(min-width: 961px)');
+  let sidebarFrame = 0;
+  const fitSidebar = () => {
+    sidebarFrame = 0;
+    if (!desktop.matches) return;
+    const gap = parseFloat(getComputedStyle(sidebar).getPropertyValue('--sidebar-gap'));
+    const top = header.getBoundingClientRect().bottom + gap;
+    const layoutEnd = layout.getBoundingClientRect().bottom - parseFloat(getComputedStyle(layout).paddingBottom);
+    const available = Math.max(0, Math.floor(layoutEnd - top));
+    const nearFooter = available < innerHeight - top - gap;
+    sidebar.classList.toggle('sidebar-near-footer', nearFooter);
+    sidebar.classList.toggle('sidebar-prioritize-menu', nearFooter && available < panel.scrollHeight + gap + 96);
+    sidebar.classList.toggle('sidebar-out-of-room', nearFooter && available < 44);
+    sidebar.style.setProperty('--sidebar-footer-room', available + 'px');
+  };
+  const queueSidebarFit = () => {
+    if (!sidebarFrame) sidebarFrame = requestAnimationFrame(fitSidebar);
+  };
+  window.addEventListener('scroll', queueSidebarFit, { passive: true });
+  window.addEventListener('resize', queueSidebarFit);
+  const sidebarObserver = new ResizeObserver(queueSidebarFit);
+  sidebarObserver.observe(layout);
+  sidebarObserver.observe(header);
+  queueSidebarFit();
 }
 
 const dialog = document.getElementById('preview-dialog');
@@ -125,6 +152,61 @@ document.querySelectorAll('[data-info]').forEach(button => button.addEventListen
   const [title, lead, description] = info[button.dataset.info];
   openDialog(`<p class="eyebrow">Vivai Pontini</p><h2 id="dialog-title">${title}</h2><p>${lead}</p><p>${description}</p><div class="dialog-links"><a href="mailto:info@vivaipontini.it">Scrivici</a><a href="tel:+390773852003">+39 0773 852003</a></div>`, button);
 }));
+
+// Opt-in browser preview until the two downloads are connected to WordPress.
+if (new URLSearchParams(location.search).get('anteprima-cataloghi') === '1') {
+  const generalTitle = 'Scarica il nostro catalogo';
+  const hydrangeaTitle = 'Scarica il catalogo delle ortensie';
+  for (const link of document.querySelectorAll('main a[download][href="assets/catalogo-pontini.pdf"]')) {
+    link.dataset.catalogPreview = generalTitle;
+    link.setAttribute('aria-haspopup', 'dialog');
+  }
+  if (location.pathname.endsWith('/ortensia.html')) {
+    document.querySelector('.catalog-offer')?.insertAdjacentHTML('beforebegin', `
+      <section class="catalog-preview-offer" aria-labelledby="hydrangea-catalog-title">
+        <h2 id="hydrangea-catalog-title">Catalogo delle ortensie</h2>
+        <a class="button gold-button" href="assets/catalogo-pontini.pdf" download
+          data-catalog-preview="${hydrangeaTitle}" aria-haspopup="dialog">${hydrangeaTitle}</a>
+      </section>`);
+  }
+  for (const trigger of document.querySelectorAll('[data-catalog-preview]')) {
+    trigger.addEventListener('click', event => {
+      event.preventDefault();
+      openDialog(`<h2 id="dialog-title">${trigger.dataset.catalogPreview}</h2>
+        <p>Anteprima per la revisione. Usa dati di prova. Il PDF è provvisorio.</p>
+        <form class="catalog-preview-form" method="dialog">
+          <div class="catalog-preview-fields">
+            <label>Nome<input name="nome" required autocomplete="given-name"></label>
+            <label>Cognome<input name="cognome" required autocomplete="family-name"></label>
+            <label>Azienda<input name="azienda" required autocomplete="organization"></label>
+            <label>E-mail<input name="email" type="email" required autocomplete="email"></label>
+          </div>
+          <details>
+            <summary>Informativa sulla privacy dell’anteprima</summary>
+            <p>I dati inseriti sono usati solo per provare il modulo. Restano nel browser fino alla chiusura della finestra e non vengono salvati né inviati.</p>
+          </details>
+          <label class="catalog-preview-choice"><input type="checkbox" required> Dichiaro di aver letto l’informativa sulla privacy.</label>
+          <label class="catalog-preview-choice"><input type="checkbox"> Acconsento a ricevere comunicazioni commerciali, aggiornamenti e novità.</label>
+          <button type="submit" class="button gold-button">Scarica il catalogo</button>
+        </form>
+        <div class="catalog-preview-confirmation" hidden>
+          <p tabindex="-1">Grazie per il tuo interesse! Il download del PDF di prova si avvierà automaticamente.</p>
+          <a href="assets/catalogo-pontini.pdf" download>Scarica il PDF di prova</a>
+        </div>`, trigger);
+      const form = content.querySelector('.catalog-preview-form');
+      dialog.addEventListener('close', () => form.reset(), { once: true });
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        form.reset();
+        form.hidden = true;
+        const confirmation = content.querySelector('.catalog-preview-confirmation');
+        confirmation.hidden = false;
+        confirmation.querySelector('p').focus();
+        confirmation.querySelector('a').click();
+      });
+    });
+  }
+}
 dialog.addEventListener('close', () => content.querySelector('.capolavoro-youtube')?.remove());
 document.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => {

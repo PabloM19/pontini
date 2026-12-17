@@ -4,7 +4,7 @@ Vista italiana de 19 páginas en HTML, CSS y JavaScript. La versión de revisió
 
 ## Desarrollo y pruebas
 
-- `npm run dev` sirve la raíz en http://127.0.0.1:4173/ para desarrollo local.
+- `npm run build && npm run dev` sirve la compilación local en http://127.0.0.1:4173/. Ejecutar el build después de editar los archivos de origen.
 - `npm run check` comprueba la sintaxis de JavaScript.
 - `npm run qa` recorre las páginas, comprueba los enlaces, el menú, el contenido de galerías, el calendario y la composición de consultas. Requiere el servidor, Playwright y Chromium disponibles en Node. Se puede definir `PONTINI_PREVIEW` para otra URL de prueba. Resultados en `tmp/qa/`.
 - `npm run build` genera `dist/` con las páginas, estilos, scripts y assets públicos. El resto de los documentos y las auditorías quedan fuera. Vercel usa este directorio.
@@ -21,5 +21,6 @@ El PDF descargable en `assets/catalogo-pontini.pdf` recoge las 57 plantas fotogr
 - Google Maps solo se carga por petición del visitante. Revisar la información de privacidad y los servicios con el cliente antes del lanzamiento. WhatsApp necesita número confirmado.
 - El mapa identifica el origen de la producción. Queda pendiente la cobertura por país. La cartografía base procede de Natural Earth, dominio público. Siguen en revisión los banners de categoría, las fotos de equipo, el texto de Monstera, los iconos complementarios y la tipografía. Playfair Display Bold sustituye a Acta Display temporalmente.
 - La integración con el CMS y la traducción son fases posteriores. El entorno de WordPress de pruebas se documenta en `staging/estado-servidor.md`.
+- La interfaz de descarga se puede probar con `?anteprima-cataloghi=1` en la portada y en `ortensia.html`. Ambos formularios usan el mismo PDF provisional y permanecen en el navegador. El registro, las notificaciones y el enlace a la política definitiva corresponden a la integración con WordPress.
 
 Los documentos de `docs/` e `investigacion/` recogen las decisiones y referencias de las fases previas.

@@ -34,11 +34,10 @@ export function breadcrumbs(file, html) {
   });
   const data = JSON.stringify({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:list});
   const schema = '<script type="application/ld+json">'+data+'</script>';
-  const beforeHero = /<section class="(?:hero catalog-hero|cap-brand-hero)/.test(html);
-  const nav = '<nav class="breadcrumbs '+(beforeHero?'container breadcrumbs-top':'breadcrumbs-inline')+'" aria-label="'+(en?'Breadcrumb':'Percorso di navigazione')+'"><ol>'+links.join('')+'</ol></nav>';
+  const nav = '<nav class="breadcrumbs container breadcrumbs-top" aria-label="'+(en?'Breadcrumb':'Percorso di navigazione')+'"><ol>'+links.join('')+'</ol></nav>';
   const pattern = /<nav class="breadcrumbs [^"]+"[^>]*>[\s\S]*?<\/nav>/;
   if (!pattern.test(html)) throw new Error('Missing breadcrumb slot in '+file);
   html = html.replace(/<script type="application\/ld\+json">[^<]*<\/script>/,schema);
-  if (!beforeHero) return html.replace(pattern,nav);
-  return html.replace(pattern,'').replace('<main id="contenuto">','<main id="contenuto">'+nav);
+  if (!html.includes('</header>')) throw new Error('Missing header in '+file);
+  return html.replace(pattern,'').replace('</header>','</header>\n'+nav);
 }

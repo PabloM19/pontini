@@ -73,13 +73,16 @@
       ".team-card": 3,
       ".team-contacts a[href^=mailto]": 3,
       ".company-cta": 1,
-      ".team-contacts a[href^=tel]": 2
+      ".team-contacts a[href^=tel]": 2,
+      ".team-contacts a[href='tel:+393468746721']": 1,
+      ".team-contacts a[href='tel:+393407043121']": 1
     }
   },
   "contatti.html": {
     "source": "W 6",
     "sections": {
       ".contact-methods": 1,
+      ".contact-methods a .icon-ubicazione": 1,
       ".location-map": 1,
       ".location-address": 1,
       "#contact-name": 1,
