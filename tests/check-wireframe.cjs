@@ -326,6 +326,58 @@ function check(value, message) { assert.ok(value, message); }
     await p.goto(base+'contatti.html?richiesta=disponibilita&pianta=Ortensia#scrivici');
     assert.equal(await p.locator('#contact-subject').inputValue(), 'Disponibilità settimanale · Ortensia');
     report.interactions.push('B2B, catalogue downloads and weekly availability enquiries');
+
+    // Wireframe of the lead form: no catalogue is downloaded before valid data, and nothing is sent.
+    for (const [file, trigger, filename] of [
+      ['index.html', 'main a[download]', 'catalogo-pontini.pdf'],
+      ['pothos.html', '.catalog-downloads a[download]', 'catalogo-pontini.pdf'],
+      ['ortensia.html', '[data-catalog-preview="ortensia"]', 'catalogo-ortensia-anteprima.pdf'],
+    ]) {
+      await p.goto(base + file);
+      const downloads = [];
+      const writes = [];
+      const onDownload = download => downloads.push(download.suggestedFilename());
+      const onRequest = request => { if (request.method() !== 'GET') writes.push(request.url()); };
+      p.on('download', onDownload);
+      p.on('request', onRequest);
+      await p.locator(trigger).first().click();
+      const form = p.locator('dialog .catalog-preview-form');
+      const submit = form.getByRole('button', { name: 'Scarica il catalogo' });
+      await submit.click();
+      assert.equal(await form.locator('input:invalid').count(), 5, file + ': required fields');
+      for (const name of ['nome', 'cognome', 'azienda']) await form.locator(`[name="${name}"]`).fill('Prova');
+      await form.locator('[name="email"]').fill('non-valida');
+      await form.locator('[name="privacy"]').check();
+      await submit.click();
+      assert.equal(await form.locator('[name="email"]').evaluate(input => input.validationMessage), 'Inserisci un indirizzo e-mail valido.');
+      assert.deepEqual(downloads, [], file + ': no download before a valid form');
+      await form.locator('[name="email"]').fill('prova@example.com');
+      const [download] = await Promise.all([p.waitForEvent('download'), submit.click()]);
+      assert.equal(download.suggestedFilename(), filename);
+      check(await p.getByText('Grazie per il tuo interesse!').isVisible(), file + ': confirmation');
+      assert.deepEqual(writes, [], file + ': no data is sent');
+      p.off('download', onDownload);
+      p.off('request', onRequest);
+    }
+    report.interactions.push('Catalogue form wireframe');
+
+    // The open section menu fits the screen before and after it becomes sticky.
+    for (const [width, height] of [[844, 390], [320, 568]]) {
+      await p.setViewportSize({ width, height });
+      for (const y of [0, 900]) {
+        await p.goto(base + 'ortensia.html');
+        await p.evaluate(top => scrollTo(0, top), y);
+        await p.locator('.sidebar-toggle').click();
+        await p.waitForFunction(() => document.querySelector('.sidebar-panel').getBoundingClientRect().bottom <= innerHeight + 1);
+      }
+    }
+    report.interactions.push('Section menu fits low screens');
+
+    // The Monstera copy and assortment share the width of the main photograph.
+    await p.setViewportSize({ width: 1440, height: 900 });
+    await p.goto(base + 'monstera.html');
+    const monsteraWidths = await p.locator('.plant-main-photo, .monstera-intro > p, .monstera-variety > :is(p, ul, figure), .plant-assortment').evaluateAll(blocks => blocks.map(block => Math.round(block.getBoundingClientRect().width)));
+    assert.equal(new Set(monsteraWidths).size, 1, 'Monstera widths: ' + monsteraWidths);
     for(const file of expectedFiles) {
       await p.setViewportSize({width:390,height:844}); await p.goto(base+file);
       await p.locator('.menu-toggle').click();

@@ -871,7 +871,7 @@ main, .site-footer, dialog {
   .sidebar-toggle + .sidebar-panel {
     position: absolute;
     inset: 100% 0 auto;
-    max-height: calc(100dvh - var(--header-height) - var(--section-toggle-height, 52px));
+    max-height: calc(100dvh - var(--section-panel-top, calc(var(--header-height) + var(--section-toggle-height, 52px))));
     overflow-y: auto;
     overscroll-behavior: contain;
     box-shadow: 0 12px 20px #0002;
@@ -1078,16 +1078,33 @@ main, .site-footer, dialog {
   font: 700 var(--type-h2)/1.15 var(--serif);
   text-wrap: balance;
 }
+.monstera-photo {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 2;
+  max-block-size: 420px;
+  inline-size: 100%;
+  margin: 20px 0 24px;
+  border: 1px solid #d8d0bc;
+  background:
+    linear-gradient(to top right, transparent calc(50% - .5px), #d8d0bc 50%, transparent calc(50% + .5px)),
+    linear-gradient(to bottom right, transparent calc(50% - .5px), #d8d0bc 50%, transparent calc(50% + .5px)),
+    var(--gold-tint);
+}
+.monstera-photo figcaption {
+  margin: 16px;
+  padding: 8px 14px;
+  background: #fff;
+  font-size: var(--type-caption);
+  text-align: center;
+}
 .monstera-variety > h3 { margin-block: 24px 8px; }
 .monstera-variety-lead { font-weight: 600; }
-.monstera-intro > p,
-.monstera-variety > :is(p, ul),
-.plant-assortment-note p { max-inline-size: 70ch; }
+.company-copy.monstera-variety :is(p, ul) { max-inline-size: none; }
 .monstera-variety .plant-sizes { padding-inline-start: 1.25em; }
 .monstera-variety .plant-sizes li { margin-block: 8px; }
 .plant-assortment {
   margin-block: 24px;
-  max-inline-size: 54rem;
   padding: clamp(12px, 3vw, 28px);
   background: #f5f5f2;
 }
@@ -1460,7 +1477,7 @@ main, .site-footer, dialog {
   padding: 28px clamp(24px, 7%, 84px);
   text-align: left;
 }
-.category-banner-content h2 { font: 700 var(--type-h2)/1.1 var(--serif); color: #fff; }
+.category-banner-content h2 { font: 700 var(--type-h1)/1.1 var(--serif); color: #fff; }
 .category-banner-content p {
   inline-size: min(100%, 42ch);
   margin: 18px 0 24px;
@@ -1469,7 +1486,7 @@ main, .site-footer, dialog {
   font-size: var(--type-body);
   line-height: 1.45;
 }
-.category-banner-content .gold-button { color: #fff; }
+.category-banner-content .gold-button { min-inline-size: min(100%, 297px); color: #fff; }
 .service-split-vertical { display: flex; flex-direction: column; gap: 30px; }
 .service-split-vertical > * { width: 100%; }
 .service-split-vertical .tech-video { max-height: none; aspect-ratio: 16/9; }
@@ -1546,7 +1563,7 @@ dialog:has(.capolavoro-youtube) h2 { margin-right: 40px; }
 .catalog-preview-form[hidden] { display: none; }
 .catalog-preview-fields {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
   gap: 12px;
 }
 .catalog-preview-fields label { display: grid; gap: 4px; }
@@ -1559,7 +1576,11 @@ dialog:has(.capolavoro-youtube) h2 { margin-right: 40px; }
 }
 .catalog-preview-choice { display: flex; align-items: flex-start; gap: 8px; }
 .catalog-preview-choice input { margin-top: .35em; }
+.catalog-preview-choice a,
 .catalog-preview-confirmation a { text-decoration: underline; }
+.catalog-preview-note { color: #64645d; font-size: var(--type-caption); }
+:is(.catalog-preview-intro, .catalog-preview-note)[hidden] { display: none; }
+.catalog-preview-note + .catalog-preview-form { margin-block-start: 18px; }
 .footer-social .newsletter { max-width:190px; }
 
 /* Product families: preserve the entire portrait, including the watermark. */

@@ -100,7 +100,11 @@ if (sidebar) {
   let sidebarFrame = 0;
   const fitSidebar = () => {
     sidebarFrame = 0;
-    if (!desktop.matches) return;
+    if (!desktop.matches) {
+      // Above its sticky position the bar sits lower, so measure the room that is really left below it.
+      sidebar.style.setProperty('--section-panel-top', Math.round(toggle.getBoundingClientRect().bottom) + 'px');
+      return;
+    }
     const gap = parseFloat(getComputedStyle(sidebar).getPropertyValue('--sidebar-gap'));
     const top = header.getBoundingClientRect().bottom + gap;
     const layoutEnd = layout.getBoundingClientRect().bottom - parseFloat(getComputedStyle(layout).paddingBottom);
@@ -157,21 +161,31 @@ document.querySelectorAll('[data-info]').forEach(button => button.addEventListen
 const cataloguePreviews = {
   general: {
     title: 'Scarica il nostro catalogo',
+    intro: 'Compila il modulo per scaricare il nostro catalogo e scoprire la nostra offerta di piante ornamentali.',
+    note: 'Anteprima: usa dati di prova. Il modulo non salva né invia i dati.',
     file: 'assets/catalogo-pontini.pdf',
     filename: 'catalogo-pontini.pdf',
   },
   ortensia: {
     title: 'Scarica il catalogo Ortensia',
+    intro: 'Compila il modulo per scaricare il catalogo Ortensia.',
+    note: 'Anteprima: usa dati di prova. Il modulo non salva né invia i dati e il PDF è provvisorio.',
     file: 'assets/catalogo-ortensia-anteprima.pdf',
     filename: 'catalogo-ortensia-anteprima.pdf',
   },
 };
 
-if (new URLSearchParams(location.search).get('anteprima-cataloghi') === '1') {
-  for (const link of document.querySelectorAll(`main a[download][href="${cataloguePreviews.general.file}"]`)) {
-    link.dataset.catalogPreview = 'general';
-    link.setAttribute('aria-haspopup', 'dialog');
+// Every general catalogue button opens the form. Without scripting the link still downloads the PDF.
+for (const link of document.querySelectorAll(`main a[download][href="${cataloguePreviews.general.file}"]`)) {
+  link.dataset.catalogPreview = 'general';
+  link.setAttribute('aria-haspopup', 'dialog');
+}
+
+function catalogueFieldMessage(field) {
+  if (field.validity.valueMissing) {
+    return field.type === 'checkbox' ? 'Conferma di aver letto l’informativa sulla privacy.' : 'Compila questo campo.';
   }
+  return field.validity.typeMismatch ? 'Inserisci un indirizzo e-mail valido.' : '';
 }
 
 for (const trigger of document.querySelectorAll('[data-catalog-preview]')) {
@@ -179,7 +193,8 @@ for (const trigger of document.querySelectorAll('[data-catalog-preview]')) {
   trigger.addEventListener('click', event => {
     event.preventDefault();
     openDialog(`<h2 id="dialog-title">${catalogue.title}</h2>
-        <p>Anteprima per la revisione. Usa dati di prova. Il PDF è provvisorio.</p>
+        <p class="catalog-preview-intro">${catalogue.intro}</p>
+        <p class="catalog-preview-note">${catalogue.note}</p>
         <form class="catalog-preview-form" method="dialog">
           <div class="catalog-preview-fields">
             <label>Nome<input name="nome" required autocomplete="given-name"></label>
@@ -187,24 +202,34 @@ for (const trigger of document.querySelectorAll('[data-catalog-preview]')) {
             <label>Azienda<input name="azienda" required autocomplete="organization"></label>
             <label>E-mail<input name="email" type="email" required autocomplete="email"></label>
           </div>
-          <details>
+          <details id="informativa-catalogo">
             <summary>Informativa sulla privacy dell’anteprima</summary>
             <p>I dati inseriti sono usati solo per provare il modulo. Restano nel browser fino alla chiusura della finestra e non vengono salvati né inviati.</p>
           </details>
-          <label class="catalog-preview-choice"><input type="checkbox" required> Dichiaro di aver letto l’informativa sulla privacy.</label>
-          <label class="catalog-preview-choice"><input type="checkbox"> Acconsento a ricevere comunicazioni commerciali, aggiornamenti e novità.</label>
+          <label class="catalog-preview-choice"><input type="checkbox" name="privacy" required><span>Dichiaro di aver letto l’<a href="#informativa-catalogo">informativa sulla privacy</a>.</span></label>
+          <label class="catalog-preview-choice"><input type="checkbox" name="comunicazioni"><span>Acconsento a ricevere comunicazioni commerciali, aggiornamenti e novità da parte del Consorzio Vivai Pontini.</span></label>
           <button type="submit" class="button gold-button">Scarica il catalogo</button>
         </form>
         <div class="catalog-preview-confirmation" hidden>
-          <p tabindex="-1">Grazie per il tuo interesse! Il download del PDF di prova si avvierà automaticamente.</p>
-          <a href="${catalogue.file}" download="${catalogue.filename}">Scarica il PDF di prova</a>
+          <p tabindex="-1">Grazie per il tuo interesse! Il download del catalogo si avvierà automaticamente.</p>
+          <p>Se il download non si avvia, <a href="${catalogue.file}" download="${catalogue.filename}">clicca qui</a> per scaricare il catalogo.</p>
         </div>`, trigger);
     const form = content.querySelector('.catalog-preview-form');
     dialog.addEventListener('close', () => form.reset(), { once: true });
+    form.querySelector('a[href="#informativa-catalogo"]').addEventListener('click', event => {
+      event.preventDefault();
+      form.querySelector('details').open = true;
+      form.querySelector('summary').focus();
+    });
+    for (const field of form.querySelectorAll('[required]')) {
+      field.addEventListener('invalid', () => field.setCustomValidity(catalogueFieldMessage(field)));
+      field.addEventListener('input', () => field.setCustomValidity(''));
+    }
     form.addEventListener('submit', event => {
       event.preventDefault();
       form.reset();
       form.hidden = true;
+      for (const text of content.querySelectorAll('.catalog-preview-intro, .catalog-preview-note')) text.hidden = true;
       const confirmation = content.querySelector('.catalog-preview-confirmation');
       confirmation.hidden = false;
       confirmation.querySelector('p').focus();
