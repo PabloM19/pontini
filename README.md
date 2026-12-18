@@ -13,7 +13,7 @@ Vista italiana de 19 páginas en HTML, CSS y JavaScript. La versión de revisió
 
 Los HTML de la raíz contienen los textos e imágenes. Para la oferta común de doce páginas, editar `components/catalog-offer.html` y ejecutar `python3 scripts/sync-catalog-offer.py`. Verificar con `python3 scripts/sync-catalog-offer.py --check`. Las migas y el JSON-LD se regeneran en el build desde `scripts/breadcrumbs.mjs`. Los textos de los niveles contemplan italiano e inglés. La web actual está en italiano. El anterior generador de esquemas de wireframe queda para referencia histórica y no debe sobrescribir el contenido editorial.
 
-El PDF descargable en `assets/catalogo-pontini.pdf` recoge las 57 plantas fotografiadas de las dos familias. Capolavoro! carga el spot oficial de YouTube al abrir el reproductor. Garden Center conserva el montaje local en MP4 y WebM.
+El catálogo general entregado por Floramedia se descarga desde `assets/catalogo-pontini.pdf`. Capolavoro! carga el spot oficial de YouTube al abrir el reproductor. Garden Center conserva el montaje local en MP4 y WebM.
 
 ## Integraciones y material pendiente
 
@@ -21,6 +21,6 @@ El PDF descargable en `assets/catalogo-pontini.pdf` recoge las 57 plantas fotogr
 - Google Maps solo se carga por petición del visitante. Revisar la información de privacidad y los servicios con el cliente antes del lanzamiento. WhatsApp necesita número confirmado.
 - El mapa identifica el origen de la producción. Queda pendiente la cobertura por país. La cartografía base procede de Natural Earth, dominio público. Siguen en revisión los banners de categoría, las fotos de equipo, el texto de Monstera, los iconos complementarios y la tipografía. Playfair Display Bold sustituye a Acta Display temporalmente.
 - La integración con el CMS y la traducción son fases posteriores. El entorno de WordPress de pruebas se documenta en `staging/estado-servidor.md`.
-- La ficha de Ortensia permite probar su módulo de descarga. Para activar también la demo del catálogo general, añade `?anteprima-cataloghi=1` a la URL. Ambos formularios usan el mismo PDF provisional y permanecen en el navegador. El registro, las notificaciones y el enlace a la política definitiva corresponden a la integración con WordPress.
+- La ficha de Ortensia permite probar su módulo de descarga con `assets/catalogo-ortensia-anteprima.pdf`. Para probar el formulario con el catálogo general, añade `?anteprima-cataloghi=1` a la URL. Los formularios permanecen en el navegador. El registro, las notificaciones y el enlace a la política definitiva corresponden a la integración con WordPress.
 
 Los documentos de `docs/` e `investigacion/` recogen las decisiones y referencias de las fases previas.
