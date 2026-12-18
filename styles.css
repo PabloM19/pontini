@@ -1002,6 +1002,16 @@ main, .site-footer, dialog {
   list-style: none;
 }
 
+.availability-type {
+  margin: 0 0 10px;
+  font: 600 var(--type-h4)/1.3 var(--sans);
+}
+.availability-calendar + .availability-type {
+  margin-block-start: 20px;
+  padding-block-start: 16px;
+  border-block-start: 1px solid #e8e1d1;
+}
+
 .availability-month,
 .availability-legend i {
   border: 1px solid var(--gold);
@@ -1028,7 +1038,7 @@ main, .site-footer, dialog {
   display: flex;
   flex-wrap: wrap;
   gap: 6px 16px;
-  margin-top: 12px;
+  margin-top: 16px;
   font-size: 14px;
 }
 
@@ -1056,6 +1066,71 @@ main, .site-footer, dialog {
 
 .plant-description > p {
   max-inline-size: none;
+}
+
+.monstera-variety {
+  margin-block: clamp(32px, 5vw, 56px);
+  padding-block-start: clamp(20px, 3vw, 32px);
+  border-block-start: 1px solid var(--gold);
+}
+.monstera-variety > h2 {
+  margin: 0 0 10px;
+  font: 700 var(--type-h2)/1.15 var(--serif);
+  text-wrap: balance;
+}
+.monstera-variety > h3 { margin-block: 24px 8px; }
+.monstera-variety-lead { font-weight: 600; }
+.monstera-intro > p,
+.monstera-variety > :is(p, ul),
+.plant-assortment-note p { max-inline-size: 70ch; }
+.monstera-variety .plant-sizes { padding-inline-start: 1.25em; }
+.monstera-variety .plant-sizes li { margin-block: 8px; }
+.plant-assortment {
+  margin-block: 24px;
+  max-inline-size: 54rem;
+  padding: clamp(12px, 3vw, 28px);
+  background: #f5f5f2;
+}
+.plant-assortment table {
+  inline-size: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font: 400 var(--type-body)/1.4 var(--sans);
+}
+.plant-assortment caption {
+  padding-block-end: 16px;
+  text-align: left;
+  font: 700 var(--type-h3)/1.2 var(--serif);
+}
+.plant-assortment :is(th, td) {
+  padding: 10px clamp(8px, 2vw, 18px);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.plant-assortment thead {
+  background: var(--ink);
+  color: #fff;
+  border-block-end: 2px solid var(--gold);
+}
+.plant-assortment thead th {
+  font-size: var(--type-caption);
+  font-weight: 600;
+}
+.plant-assortment thead th:first-child { width: 52%; }
+.plant-assortment tbody tr { border-block-end: 1px solid #d5d3ca; }
+.plant-assortment tbody tr:nth-child(odd) { background: white; }
+.plant-assortment tbody th { font-weight: 600; }
+.plant-assortment-note {
+  margin-block-start: 24px;
+  padding-inline-start: 14px;
+  border-inline-start: 3px solid var(--gold);
+}
+.plant-assortment-note h3 { margin-block-end: 8px; }
+.plant-assortment-note p:last-child { margin-block-end: 0; }
+@media (max-width: 960px) {
+  /* Fragment navigation can run before the sticky menu height is measured. */
+  .plant-availability[id],
+  .plant-assortment[id] { scroll-margin-block-start: 48px; }
 }
 
 .catalog-offer {
@@ -1366,17 +1441,10 @@ main, .site-footer, dialog {
   position: relative;
   display: flex;
   align-items: center;
-  justify-content: center;
-  min-height: clamp(340px, 31.25vw, 360px);
+  min-height: clamp(320px, 31.25vw, 360px);
   overflow: hidden;
   background: #30382a;
   color: #fff;
-}
-.category-banner::after {
-  position: absolute;
-  inset: 0;
-  content: "";
-  background: radial-gradient(ellipse at center, #000c 8%, #0009 65%, #0004);
 }
 .category-banner-image {
   position: absolute;
@@ -1384,22 +1452,37 @@ main, .site-footer, dialog {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: left center;
 }
 .category-banner-content {
   position: relative;
   z-index: 1;
-  padding: clamp(24px, 4vw, 50px);
-  max-width: 720px;
-  text-align: center;
+  padding: 28px clamp(24px, 7%, 84px);
+  text-align: left;
 }
 .category-banner-content h2 { font: 700 var(--type-h2)/1.1 var(--serif); color: #fff; }
-.category-banner-content p { margin: 18px 0 24px; font-size: var(--type-body); line-height: 1.45; }
+.category-banner-content p {
+  inline-size: min(100%, 42ch);
+  margin: 18px 0 24px;
+  padding-block-start: 18px;
+  border-block-start: 2px solid var(--gold);
+  font-size: var(--type-body);
+  line-height: 1.45;
+}
+.category-banner-content .gold-button { color: #fff; }
 .service-split-vertical { display: flex; flex-direction: column; gap: 30px; }
 .service-split-vertical > * { width: 100%; }
 .service-split-vertical .tech-video { max-height: none; aspect-ratio: 16/9; }
 @media (max-width: 600px) {
   .category-banner { min-height: 300px; }
-  .category-banner::after { background: rgba(0,0,0,.68); }
+  .category-banner-image { object-position: 14% center; }
+  .category-banner::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background: linear-gradient(90deg, #0008, #0004);
+  }
+  .category-banner-content { padding-inline: 20px; }
   .category-banner-content .button { max-width: 100%; }
 }
 
@@ -1437,8 +1520,28 @@ dialog:has(.capolavoro-youtube) h2 { margin-right: 40px; }
   text-align: center;
   text-decoration: underline;
 }
-.catalog-preview-offer { margin-block-start: 28px; }
-.catalog-preview-offer .button { margin-block-start: 12px; }
+.plant-catalog {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(18px, 3vw, 34px);
+  margin-block: 36px;
+  padding: clamp(16px, 3vw, 30px);
+  background: #f5f5f2;
+}
+.plant-catalog img { display: block; width: 100%; height: auto; }
+.plant-catalog h2 { font: 700 var(--type-h2)/1.15 var(--serif); }
+.plant-catalog p { margin-block: 12px 18px; }
+.plant-catalog .button {
+  max-inline-size: 100%;
+  background: var(--black);
+  color: #fff;
+}
+.plant-catalog .download-icon { stroke: currentColor; fill: none; stroke-width: 2; }
+@media (max-width: 600px) {
+  .plant-catalog { grid-template-columns: minmax(0, 1fr); }
+  .plant-catalog img { max-inline-size: 240px; justify-self: center; }
+}
 .catalog-preview-form { display: grid; gap: 12px; }
 .catalog-preview-form[hidden] { display: none; }
 .catalog-preview-fields {
@@ -1688,52 +1791,17 @@ dialog:has(.capolavoro-youtube) h2 { margin-right: 40px; }
 .range-grid .product-image { aspect-ratio: 3/2; }
 .range-grid .product:hover img { transform: none; }
 .range-grid .product:hover h3 { text-decoration: underline; text-underline-offset: .2em; }
-.service-map-art { position: relative; }
-.service-map-art span {
-  position: absolute;
-  top: 67.5%;
-  right: 63.3%;
-  transform: translateY(-50%);
-  padding: .3em .65em;
-  color: white;
-  background: var(--ink);
-  font-weight: 500;
-  font-size: clamp(14px, 1.6vw, 22px);
-}
-.service-map figcaption a { color: #72591b; text-decoration: underline; text-underline-offset: .15em; }
+.service-map figcaption a { color: var(--gold); text-decoration: underline; text-underline-offset: .15em; }
 .logistics-layout { gap: clamp(24px, 3vw, 38px); }
-.service-logistics { max-inline-size: 76ch; }
+.service-logistics { max-inline-size: none; }
 .service-map figcaption {
   display: grid;
   gap: 8px;
   padding-block-start: 12px;
+  font-size: var(--type-h4);
+  color: var(--ink);
 }
 .service-map figcaption p { margin: 0; }
-.service-map-key {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 20px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 14px;
-}
-.service-map-key li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.service-map-key li::before {
-  content: "";
-  width: 10px;
-  height: 10px;
-  flex: none;
-  background: var(--gold);
-}
-.service-map-key .map-key-origin::before {
-  border-radius: 50%;
-  background: var(--ink);
-}
 .cap-materials .tech-row { align-items: center; }
 .cap-materials .tech-media { aspect-ratio: auto; max-height: none; }
 .cap-label-image img { height: clamp(315px, 32vw, 465px); padding: 0; }
@@ -1749,7 +1817,6 @@ dialog:has(.capolavoro-youtube) h2 { margin-right: 40px; }
   .audience-hero .hero-content { padding-block: 36px clamp(115px, 38vw, 205px); }
   .audience-hero h1 { max-width: 19ch; text-wrap: pretty; }
   .audience-hero .hero-rule { width: min(75%, 320px); margin-block: 18px; }
-  .service-map-art span { max-width: 35%; overflow-wrap: anywhere; }
   .cap-materials .tech-block { padding: 0; }
   .cap-materials .tech-media { grid-row: 1; }
   .range-links .button { width: 100%; }

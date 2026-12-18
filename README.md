@@ -21,6 +21,6 @@ El PDF descargable en `assets/catalogo-pontini.pdf` recoge las 57 plantas fotogr
 - Google Maps solo se carga por petición del visitante. Revisar la información de privacidad y los servicios con el cliente antes del lanzamiento. WhatsApp necesita número confirmado.
 - El mapa identifica el origen de la producción. Queda pendiente la cobertura por país. La cartografía base procede de Natural Earth, dominio público. Siguen en revisión los banners de categoría, las fotos de equipo, el texto de Monstera, los iconos complementarios y la tipografía. Playfair Display Bold sustituye a Acta Display temporalmente.
 - La integración con el CMS y la traducción son fases posteriores. El entorno de WordPress de pruebas se documenta en `staging/estado-servidor.md`.
-- La interfaz de descarga se puede probar con `?anteprima-cataloghi=1` en la portada y en `ortensia.html`. Ambos formularios usan el mismo PDF provisional y permanecen en el navegador. El registro, las notificaciones y el enlace a la política definitiva corresponden a la integración con WordPress.
+- La ficha de Ortensia permite probar su módulo de descarga. Para activar también la demo del catálogo general, añade `?anteprima-cataloghi=1` a la URL. Ambos formularios usan el mismo PDF provisional y permanecen en el navegador. El registro, las notificaciones y el enlace a la política definitiva corresponden a la integración con WordPress.
 
 Los documentos de `docs/` e `investigacion/` recogen las decisiones y referencias de las fases previas.

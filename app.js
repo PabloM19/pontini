@@ -153,26 +153,32 @@ document.querySelectorAll('[data-info]').forEach(button => button.addEventListen
   openDialog(`<p class="eyebrow">Vivai Pontini</p><h2 id="dialog-title">${title}</h2><p>${lead}</p><p>${description}</p><div class="dialog-links"><a href="mailto:info@vivaipontini.it">Scrivici</a><a href="tel:+390773852003">+39 0773 852003</a></div>`, button);
 }));
 
-// Opt-in browser preview until the two downloads are connected to WordPress.
+// The catalogue previews share a form and can point to separate PDFs.
+const cataloguePreviews = {
+  general: {
+    title: 'Scarica il nostro catalogo',
+    file: 'assets/catalogo-pontini.pdf',
+    filename: 'catalogo-pontini.pdf',
+  },
+  ortensia: {
+    title: 'Scarica il catalogo Ortensia',
+    file: 'assets/catalogo-pontini.pdf',
+    filename: 'catalogo-ortensia-anteprima.pdf',
+  },
+};
+
 if (new URLSearchParams(location.search).get('anteprima-cataloghi') === '1') {
-  const generalTitle = 'Scarica il nostro catalogo';
-  const hydrangeaTitle = 'Scarica il catalogo delle ortensie';
-  for (const link of document.querySelectorAll('main a[download][href="assets/catalogo-pontini.pdf"]')) {
-    link.dataset.catalogPreview = generalTitle;
+  for (const link of document.querySelectorAll(`main a[download][href="${cataloguePreviews.general.file}"]`)) {
+    link.dataset.catalogPreview = 'general';
     link.setAttribute('aria-haspopup', 'dialog');
   }
-  if (location.pathname.endsWith('/ortensia.html')) {
-    document.querySelector('.catalog-offer')?.insertAdjacentHTML('beforebegin', `
-      <section class="catalog-preview-offer" aria-labelledby="hydrangea-catalog-title">
-        <h2 id="hydrangea-catalog-title">Catalogo delle ortensie</h2>
-        <a class="button gold-button" href="assets/catalogo-pontini.pdf" download
-          data-catalog-preview="${hydrangeaTitle}" aria-haspopup="dialog">${hydrangeaTitle}</a>
-      </section>`);
-  }
-  for (const trigger of document.querySelectorAll('[data-catalog-preview]')) {
-    trigger.addEventListener('click', event => {
-      event.preventDefault();
-      openDialog(`<h2 id="dialog-title">${trigger.dataset.catalogPreview}</h2>
+}
+
+for (const trigger of document.querySelectorAll('[data-catalog-preview]')) {
+  const catalogue = cataloguePreviews[trigger.dataset.catalogPreview];
+  trigger.addEventListener('click', event => {
+    event.preventDefault();
+    openDialog(`<h2 id="dialog-title">${catalogue.title}</h2>
         <p>Anteprima per la revisione. Usa dati di prova. Il PDF è provvisorio.</p>
         <form class="catalog-preview-form" method="dialog">
           <div class="catalog-preview-fields">
@@ -191,21 +197,20 @@ if (new URLSearchParams(location.search).get('anteprima-cataloghi') === '1') {
         </form>
         <div class="catalog-preview-confirmation" hidden>
           <p tabindex="-1">Grazie per il tuo interesse! Il download del PDF di prova si avvierà automaticamente.</p>
-          <a href="assets/catalogo-pontini.pdf" download>Scarica il PDF di prova</a>
+          <a href="${catalogue.file}" download="${catalogue.filename}">Scarica il PDF di prova</a>
         </div>`, trigger);
-      const form = content.querySelector('.catalog-preview-form');
-      dialog.addEventListener('close', () => form.reset(), { once: true });
-      form.addEventListener('submit', event => {
-        event.preventDefault();
-        form.reset();
-        form.hidden = true;
-        const confirmation = content.querySelector('.catalog-preview-confirmation');
-        confirmation.hidden = false;
-        confirmation.querySelector('p').focus();
-        confirmation.querySelector('a').click();
-      });
+    const form = content.querySelector('.catalog-preview-form');
+    dialog.addEventListener('close', () => form.reset(), { once: true });
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      form.reset();
+      form.hidden = true;
+      const confirmation = content.querySelector('.catalog-preview-confirmation');
+      confirmation.hidden = false;
+      confirmation.querySelector('p').focus();
+      confirmation.querySelector('a').click();
     });
-  }
+  });
 }
 dialog.addEventListener('close', () => content.querySelector('.capolavoro-youtube')?.remove());
 document.querySelector('.dialog-close').addEventListener('click', () => dialog.close());

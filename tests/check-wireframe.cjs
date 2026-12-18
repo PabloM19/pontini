@@ -242,7 +242,16 @@ function check(value, message) { assert.ok(value, message); }
     }
     report.interactions.push('57 gallery cards at desktop/mobile; previous, next, wrap, arrows, Escape and focus restoration');
     // Months communicate availability as static, accessible list items.
-    for(const slug of ['pothos','ortensia','anthurium','dipladenia','monstera','phalaenopsis']) {
+    const labels = 'GEN FEB MAR APR MAG GIU LUG AGO SET OTT NOV DIC'.split(' ');
+    const availableByPlant = {
+      pothos: [labels],
+      ortensia: [labels.slice(2, 11), labels.slice(0, 3)],
+      anthurium: [labels],
+      dipladenia: [labels.slice(0, 9), labels.slice(0, 2)],
+      monstera: [labels],
+      phalaenopsis: [[...labels.slice(1, 5), ...labels.slice(8, 11)]],
+    };
+    for (const [slug, expectedCalendars] of Object.entries(availableByPlant)) {
       await p.goto(base+slug+'.html');
       assert.equal(await p.locator('.plant-requests,.plant-category-link').count(), 0);
       assert.equal(await p.locator('.plant-main-photo + .plant-availability + .plant-description').count(), 1);
@@ -259,16 +268,22 @@ function check(value, message) { assert.ok(value, message); }
       }), `${slug}: product image keeps its native proportions`);
       assert.equal(await p.locator('details.plant-availability, .plant-availability summary').count(), 0);
       assert.equal(await p.locator('.plant-availability h2').innerText(), 'Calendario indicativo di disponibilità');
-      const labels = 'GEN FEB MAR APR MAG GIU LUG AGO SET OTT NOV DIC'.split(' ');
-      if (['pothos','anthurium'].includes(slug)) {
-        assert.equal(await p.locator('.availability-month.is-available').count(), 12);
-      }
-      for(let i=0;i<12;i++) {
-        const month=p.locator('.availability-month').nth(i);
+      const calendars = p.locator('.availability-calendar');
+      const available = await calendars.evaluateAll(lists => lists.map(list =>
+        [...list.querySelectorAll('.is-available [aria-hidden]')].map(month => month.textContent)
+      ));
+      assert.deepEqual(available, expectedCalendars, `${slug}: available months by plant type`);
+      const months = p.locator('.availability-month');
+      const monthCount = await months.count();
+      assert.equal(monthCount, expectedCalendars.length * labels.length);
+      for (let i = 0; i < monthCount; i++) {
+        const month = months.nth(i);
+        const label = labels[i % labels.length];
+        const status = expectedCalendars[Math.floor(i / labels.length)].includes(label) ? 'disponibile' : 'non disponibile';
         check(await month.isVisible(), slug + ': month visible without interaction');
-        assert.equal(await month.locator('[aria-hidden]').textContent(), labels[i]);
+        assert.equal(await month.locator('[aria-hidden]').textContent(), label);
         assert.equal(await month.evaluate(el => getComputedStyle(el).borderTopStyle), 'solid');
-        check(await month.locator('.sr-only').textContent(), `${slug}: missing month label ${i}`);
+        check((await month.locator('.sr-only').textContent()).endsWith(`: ${status}`), `${slug}: availability label for ${label}`);
         assert.equal(await month.evaluate(el => el.tagName), 'LI');
         assert.equal(await month.evaluate(el => el.tabIndex), -1);
         const color = await month.evaluate(el => getComputedStyle(el).backgroundColor);
@@ -276,7 +291,7 @@ function check(value, message) { assert.ok(value, message); }
         assert.equal(await month.evaluate(el => getComputedStyle(el).backgroundColor), color, `${slug}: month ${i} must stay static on hover`);
       }
     }
-    report.interactions.push('72 static month indicators with accessible labels and no hover color changes');
+    report.interactions.push('Static month indicators with accessible labels and no hover color changes');
     // Exercise all remaining modal controls.
     let actions=0;
     for(const file of expectedFiles) {
