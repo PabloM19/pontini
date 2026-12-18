@@ -162,7 +162,7 @@ const cataloguePreviews = {
   },
   ortensia: {
     title: 'Scarica il catalogo Ortensia',
-    file: 'assets/catalogo-pontini.pdf',
+    file: 'assets/catalogo-ortensia-anteprima.pdf',
     filename: 'catalogo-ortensia-anteprima.pdf',
   },
 };

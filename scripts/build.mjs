@@ -1,5 +1,5 @@
 import { breadcrumbs } from "./breadcrumbs.mjs";
-import { readFileSync, writeFileSync, cpSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, cpSync, copyFileSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 
@@ -18,4 +18,6 @@ for (const file of [...pages, 'styles.css', 'app.js', 'assets']) {
     cpSync(join(root, file), join(output, file), { recursive: true });
   }
 }
+// Serve the provisional Ortensia download with its own URL and filename.
+copyFileSync(join(output, 'assets/catalogo-pontini.pdf'), join(output, 'assets/catalogo-ortensia-anteprima.pdf'));
 console.log(`Built ${pages.length} static pages and their assets in dist/`);
